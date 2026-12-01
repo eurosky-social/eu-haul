@@ -355,6 +355,20 @@ ga:
       missing_files_detail: "Baintear triail eile astu go huathoibríoch sa chúlra, fiú tar éis don aistriú a bheith críochnaithe, agus is féidir leat triail eile a bhaint astu anois. Is féidir leat leanúint ar aghaidh leis an aistriú; beidh cuma bhriste ar na híomhánna nó na físeáin lena mbaineann go dtí go sroicheann na comhaid."
       missing_files_completed: "Tá d'aistriú críochnaithe, ach tá na comhaid seo á n-aistriú fós sa chúlra. Tá cuma bhriste ar na híomhánna nó na físeáin lena mbaineann go dtí go sroicheann siad. Is féidir leat triail eile a bhaint astu anois freisin. NÁ hathraigh pasfhocal do chuntais nua go dtí go bhfaighidh tú ár ríomhphost deiridh a dheimhníonn gur shroich na comhaid go léir — má athraíonn tú níos luaithe é, gearrtar an t-aistriú."
       missing_files_daily_limit: "Ní ghlacann %{server} ach le líon teoranta comhad in aghaidh an chuntais gach lá, mar sin dhiúltófaí d'iarracht eile anois. Seolfar na comhaid eile go huathoibríoch ó %{time}."
+      spaces_moving_title: "Do spásanna á mbogadh"
+      spaces_moving_detail: "%{count} spás: a socruithe, do thaifid iontu agus a gcuid comhad."
+      spaces_moved_label: "Spásanna bogtha"
+      space_files_label: "Comhaid spáis"
+      destination_only_spaces_title: "Spásanna ar %{server} amháin: %{count}"
+      destination_only_spaces_detail: "Tá na spásanna seo fós ag do chuntas ar %{server} ó roimhe seo, agus níl siad ag do chuntas ar %{old_server}. Fágann an t-aistriú seo iad mar atá siad."
+      spaces_rescue_title: "Spásanna fágtha ar %{old_server}?"
+      spaces_rescue_detail: "Má d’úsáid tú spásanna atproto roimh an aistriú seo, d’fhéadfadh cuid acu a bheith fós ar %{old_server}. Sínigh isteach sa dá chuntas uair amháin agus cóipeálfaimid na spásanna nach bhfuil ag do chuntas nua fós. Fágtar na spásanna atá aige cheana mar atá siad. Ní stóráiltear do phasfhocail."
+      spaces_rescue_old_password: "Pasfhocal do sheanchuntais (%{old_server})"
+      spaces_rescue_new_password: "Pasfhocal do chuntais nua (%{server})"
+      spaces_rescue_submit: "Bog mo spásanna"
+      spaces_rescue_running: "Na spásanna a fágadh ina ndiaidh á mbogadh…"
+      spaces_rescue_done: "Spásanna bogtha: %{moved}. Ar %{server} cheana: %{skipped}."
+      spaces_rescue_failed: "Níorbh fhéidir na spásanna a bhogadh: %{error}"
       preparing_blobs: "Ag ullmhú chun <strong>%{count}</strong> blob a aistriú..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ ga:
         what_to_do:
           use_latest: "Ná húsáid ach an cód ón ríomhphost is déanaí: cuireann gach iarratas nua an cód roimhe sin ar ceal, agus téann cód in éag 15 nóiméad tar éis a sheolta"
           copy_exactly: "Cóipeáil an cód iomlán san fhoirm XXXXX-XXXXX, gan spásanna ná carachtair eile"
+      plc_kem_key_rejected:
+        title: "Dhiúltaigh an freastalaí nua don nuashonrú PLC"
+        what_happened: "Dhiúltaigh %{new_pds} don nuashonrú PLC: níor mheaitseáil an eochair chriptithe spásanna ann leis an gceann atá aige do do chuntas. Níor athraíodh an t-eolaire PLC — tá do chuntas fós ar %{old_pds}. Úsáideadh an cód deimhnithe, mar sin tá ceann nua ag teastáil uait."
+        what_to_do:
+          contact_support: "Má tharlaíonn sé arís le cód nua, déan teagmháil le %{support_email}"
       plc_pre_submission_failure:
         title: "Níorbh fhéidir an nuashonrú PLC a chríochnú"
         what_happened: "Níorbh fhéidir nuashonrú an eolaire PLC a chríochnú, ach tá do chuntas slán. Níor athraíodh an t-eolaire PLC — tá do chuntas fós ar %{old_pds}."
@@ -816,6 +835,9 @@ ga:
       pds_connect_check: "Níorbh fhéidir ceangal leis an PDS. Seiceáil an URL le do thoil."
       migration_not_found: "Imirce gan aimsiú"
       password_required_short: "Tá pasfhocal ag teastáil."
+      spaces_rescue_not_available: "Níl bogadh spásanna ar fáil don aistriú seo."
+      spaces_rescue_started: "Sínithe isteach sa dá chuntas. Tá do spásanna á mbogadh; taispeánfaidh an leathanach seo nuair a bheidh sé déanta."
+      spaces_rescue_login_failed: "Theip ar shíniú isteach ar %{server}: %{error}"
       reauth_success_plc_valid: "D'éirigh le hathfhíordheimhniú! Tá do chomhartha PLC fós bailí — ag déanamh athiarrachta ar an nuashonrú PLC anois."
       reauth_success_plc_requested: "D'éirigh le hathfhíordheimhniú! Iarradh comhartha PLC nua — seiceáil do ríomhphost ó %{pds}."
       reauth_success_plc_failed: "D'éirigh le hathfhíordheimhniú, ach níorbh fhéidir comhartha PLC a iarraidh go huathoibríoch (%{error}). Is féidir leat é a iarraidh de láimh trí shocruithe do shean-soláthraí PDS, ansin cuir isteach thíos é."

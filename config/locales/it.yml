@@ -355,6 +355,20 @@ it:
       missing_files_detail: "Vengono ritentati automaticamente in background, anche dopo il completamento della migrazione, e puoi riprovare ora. Puoi continuare con la migrazione; le immagini o i video interessati appariranno danneggiati finché i file non saranno arrivati."
       missing_files_completed: "La migrazione è completata, ma questi file sono ancora in trasferimento in background. Le immagini o i video interessati appaiono danneggiati finché non arrivano. Puoi anche riprovare ora. NON cambiare la password del nuovo account finché non ricevi la nostra e-mail finale che conferma l'arrivo di tutti i file: cambiarla prima interrompe il trasferimento."
       missing_files_daily_limit: "%{server} accetta solo un numero limitato di file per account al giorno, quindi un nuovo tentativo ora verrebbe rifiutato. I file rimanenti verranno inviati automaticamente a partire da %{time}."
+      spaces_moving_title: "Spostamento dei tuoi spazi"
+      spaces_moving_detail: "%{count} spazi: le loro impostazioni, i tuoi record al loro interno e i loro file."
+      spaces_moved_label: "Spazi spostati"
+      space_files_label: "File degli spazi"
+      destination_only_spaces_title: "Spazi solo su %{server}: %{count}"
+      destination_only_spaces_detail: "Il tuo account su %{server} ha ancora questi spazi da prima, mentre il tuo account su %{old_server} non li ha. Questo trasferimento li lascia come sono."
+      spaces_rescue_title: "Spazi rimasti su %{old_server}?"
+      spaces_rescue_detail: "Se usavi gli spazi atproto prima di questo trasferimento, alcuni potrebbero essere ancora su %{old_server}. Accedi una volta a entrambi gli account e copieremo gli spazi che il nuovo account non ha ancora. Quelli che ha già restano come sono. Le tue password non vengono salvate."
+      spaces_rescue_old_password: "Password del tuo vecchio account (%{old_server})"
+      spaces_rescue_new_password: "Password del tuo nuovo account (%{server})"
+      spaces_rescue_submit: "Sposta i miei spazi"
+      spaces_rescue_running: "Spostamento degli spazi rimasti indietro…"
+      spaces_rescue_done: "Spazi spostati: %{moved}. Già su %{server}: %{skipped}."
+      spaces_rescue_failed: "Non è stato possibile spostare gli spazi: %{error}"
       preparing_blobs: "Preparazione al trasferimento di <strong>%{count}</strong> blob..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ it:
         what_to_do:
           use_latest: "Usa solo il codice dell'e-mail più recente: ogni nuova richiesta sostituisce il codice precedente e un codice scade 15 minuti dopo l'invio"
           copy_exactly: "Copia il codice completo, nella forma XXXXX-XXXXX, senza spazi o altri caratteri"
+      plc_kem_key_rejected:
+        title: "Il nuovo server ha rifiutato l'aggiornamento PLC"
+        what_happened: "%{new_pds} ha rifiutato l'aggiornamento PLC: la chiave di cifratura degli spazi contenuta non corrispondeva a quella che conserva per il tuo account. La directory PLC non è stata modificata — il tuo account è ancora su %{old_pds}. Il codice di conferma è stato usato, quindi te ne serve uno nuovo."
+        what_to_do:
+          contact_support: "Se succede di nuovo con un nuovo codice, contatta %{support_email}"
       plc_pre_submission_failure:
         title: "Impossibile completare l'aggiornamento PLC"
         what_happened: "Non è stato possibile completare l'aggiornamento della directory PLC, ma il tuo account è al sicuro. La directory PLC non è stata modificata — il tuo account è ancora su %{old_pds}."
@@ -816,6 +835,9 @@ it:
       pds_connect_check: "Impossibile connettersi al PDS. Verifica l'URL."
       migration_not_found: "Migrazione non trovata"
       password_required_short: "La password è obbligatoria."
+      spaces_rescue_not_available: "Lo spostamento degli spazi non è disponibile per questa migrazione."
+      spaces_rescue_started: "Accesso effettuato a entrambi gli account. I tuoi spazi vengono spostati; questa pagina mostrerà quando è finito."
+      spaces_rescue_login_failed: "Accesso a %{server} non riuscito: %{error}"
       reauth_success_plc_valid: "Riautenticazione riuscita! Il tuo token PLC è ancora valido — nuovo tentativo di aggiornamento PLC in corso."
       reauth_success_plc_requested: "Riautenticazione riuscita! Un nuovo token PLC è stato richiesto — controlla la tua e-mail da %{pds}."
       reauth_success_plc_failed: "Riautenticazione riuscita, ma la richiesta automatica del token PLC non è andata a buon fine (%{error}). Puoi richiederlo manualmente tramite le impostazioni del vecchio fornitore PDS, poi inseriscilo qui sotto."

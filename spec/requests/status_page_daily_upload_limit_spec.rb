@@ -42,7 +42,7 @@ RSpec.describe 'Status page while files wait for the daily upload limit', type: 
   context 'when only space files are missing' do
     before do
       migration.merge_progress!('failed_blobs' => [], 'blobs_quota_retry_at' => nil,
-                                'failed_space_blobs' => [{ 'space' => 'at://x/space/a/b', 'cid' => 'bafys' }])
+                                'failed_space_blobs' => [{ 'space' => 'at:space/x/a/b', 'cid' => 'bafys' }])
     end
 
     it 'shows them and offers the retry' do

@@ -355,6 +355,20 @@ ro:
       missing_files_detail: "Sunt reîncercate automat în fundal, inclusiv după finalizarea migrării, și le puteți reîncerca acum. Puteți continua migrarea; imaginile sau videoclipurile afectate apar defecte până la sosirea fișierelor."
       missing_files_completed: "Migrarea dvs. este finalizată, dar aceste fișiere sunt încă în curs de transfer în fundal. Imaginile sau videoclipurile afectate apar defecte până la sosirea lor. Le puteți reîncerca și acum. NU schimbați parola noului cont până nu primiți emailul nostru final care confirmă că au sosit toate fișierele — schimbarea ei mai devreme întrerupe transferul."
       missing_files_daily_limit: "%{server} acceptă doar un număr limitat de fișiere pe cont pe zi, așa că o reîncercare acum ar fi refuzată. Fișierele rămase vor fi trimise automat începând cu %{time}."
+      spaces_moving_title: "Se mută spațiile tale"
+      spaces_moving_detail: "%{count} spații: setările lor, înregistrările tale din ele și fișierele lor."
+      spaces_moved_label: "Spații mutate"
+      space_files_label: "Fișiere din spații"
+      destination_only_spaces_title: "Spații doar pe %{server}: %{count}"
+      destination_only_spaces_detail: "Contul tău de pe %{server} are încă aceste spații de dinainte, iar contul tău de pe %{old_server} nu le are. Această mutare le lasă așa cum sunt."
+      spaces_rescue_title: "Au rămas spații pe %{old_server}?"
+      spaces_rescue_detail: "Dacă ai folosit spații atproto înainte de această mutare, unele pot fi încă pe %{old_server}. Conectează-te o dată la ambele conturi și copiem spațiile pe care noul tău cont nu le are încă. Cele pe care le are deja rămân așa cum sunt. Parolele tale nu sunt păstrate."
+      spaces_rescue_old_password: "Parola contului vechi (%{old_server})"
+      spaces_rescue_new_password: "Parola contului nou (%{server})"
+      spaces_rescue_submit: "Mută spațiile mele"
+      spaces_rescue_running: "Se mută spațiile rămase…"
+      spaces_rescue_done: "Spații mutate: %{moved}. Deja pe %{server}: %{skipped}."
+      spaces_rescue_failed: "Spațiile nu au putut fi mutate: %{error}"
       preparing_blobs: "Se pregătesc <strong>%{count}</strong> blob-uri pentru transfer..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ ro:
         what_to_do:
           use_latest: "Folosiți doar codul din cel mai recent email: fiecare cerere nouă înlocuiește codul anterior, iar un cod expiră la 15 minute după trimitere"
           copy_exactly: "Copiați codul complet, în forma XXXXX-XXXXX, fără spații sau alte caractere"
+      plc_kem_key_rejected:
+        title: "Noul server a refuzat actualizarea PLC"
+        what_happened: "%{new_pds} a refuzat actualizarea PLC: cheia de criptare a spațiilor din ea nu se potrivea cu cea pe care o păstrează pentru contul tău. Directorul PLC nu a fost modificat — contul tău este încă pe %{old_pds}. Codul de confirmare a fost folosit, așa că ai nevoie de unul nou."
+        what_to_do:
+          contact_support: "Dacă se întâmplă din nou cu un cod nou, contactează %{support_email}"
       plc_pre_submission_failure:
         title: "Actualizarea PLC nu a putut fi finalizată"
         what_happened: "Actualizarea directorului PLC nu a putut fi finalizată, dar contul dumneavoastră este în siguranță. Directorul PLC nu a fost modificat — contul este încă pe %{old_pds}."
@@ -816,6 +835,9 @@ ro:
       pds_connect_check: "Nu s-a putut conecta la PDS. Vă rugăm să verificați URL-ul."
       migration_not_found: "Migrare negăsită"
       password_required_short: "Parola este obligatorie."
+      spaces_rescue_not_available: "Mutarea spațiilor nu este disponibilă pentru această migrare."
+      spaces_rescue_started: "Conectat la ambele conturi. Spațiile tale sunt mutate; această pagină arată când s-a terminat."
+      spaces_rescue_login_failed: "Conectarea la %{server} a eșuat: %{error}"
       reauth_success_plc_valid: "Reautentificare reușită! Token-ul PLC este încă valid — se reîncearcă actualizarea PLC acum."
       reauth_success_plc_requested: "Reautentificare reușită! Un token PLC nou a fost solicitat — verificați emailul de la %{pds}."
       reauth_success_plc_failed: "Reautentificare reușită, dar nu s-a putut solicita automat token-ul PLC (%{error}). Puteți solicita unul manual prin setările furnizorului PDS vechi, apoi introduceți-l mai jos."

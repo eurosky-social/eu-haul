@@ -355,6 +355,20 @@ mt:
       missing_files_detail: "Jerġgħu jiġu ppruvati awtomatikament fl-isfond, anke wara li l-migrazzjoni tkun lesta, u tista' terġa' tippruvahom issa. Tista' tkompli bil-migrazzjoni; l-istampi jew il-vidjows affettwati jidhru mkissrin sakemm jaslu l-fajls."
       missing_files_completed: "Il-migrazzjoni tiegħek lesta, iżda dawn il-fajls għadhom qed jiġu trasferiti fl-isfond. L-istampi jew il-vidjows affettwati jidhru mkissrin sakemm jaslu. Tista' wkoll terġa' tippruvahom issa. TIBDILX il-password tal-kont il-ġdid tiegħek qabel ma tirċievi l-email finali tagħna li tikkonferma li l-fajls kollha waslu — bidla qabel taqta' t-trasferiment."
       missing_files_daily_limit: "%{server} jaċċetta biss numru limitat ta' fajls għal kull kont kuljum, għalhekk tentattiv ieħor issa jiġi miċħud. Il-fajls li fadal jintbagħtu awtomatikament minn %{time}."
+      spaces_moving_title: "Qed jinġarru l-ispazji tiegħek"
+      spaces_moving_detail: "%{count} spazji: is-settings tagħhom, ir-rekords tiegħek fihom u l-fajls tagħhom."
+      spaces_moved_label: "Spazji mġarrba"
+      space_files_label: "Fajls tal-ispazji"
+      destination_only_spaces_title: "Spazji fuq %{server} biss: %{count}"
+      destination_only_spaces_detail: "Il-kont tiegħek fuq %{server} għad għandu dawn l-ispazji minn qabel, u l-kont tiegħek fuq %{old_server} m'għandux. Dan il-ġarr iħallihom kif inhuma."
+      spaces_rescue_title: "Fadal spazji fuq %{old_server}?"
+      spaces_rescue_detail: "Jekk użajt spazji atproto qabel dan il-ġarr, xi wħud jistgħu jkunu għadhom fuq %{old_server}. Idħol darba fiż-żewġ kontijiet u nikkupjaw l-ispazji li l-kont il-ġdid tiegħek għad m'għandux. L-ispazji li diġà għandu jitħallew kif inhuma. Il-passwords tiegħek ma jinħażnux."
+      spaces_rescue_old_password: "Password tal-kont il-qadim tiegħek (%{old_server})"
+      spaces_rescue_new_password: "Password tal-kont il-ġdid tiegħek (%{server})"
+      spaces_rescue_submit: "Ġorr l-ispazji tiegħi"
+      spaces_rescue_running: "Qed jinġarru l-ispazji li fadlu…"
+      spaces_rescue_done: "Spazji mġarrba: %{moved}. Diġà fuq %{server}: %{skipped}."
+      spaces_rescue_failed: "L-ispazji ma setgħux jinġarru: %{error}"
       preparing_blobs: "Qed jipprepara biex jittrasferixxi <strong>%{count}</strong> blobs..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ mt:
         what_to_do:
           use_latest: "Uża biss il-kodiċi mill-email l-aktar riċenti: kull talba ġdida tissostitwixxi l-kodiċi preċedenti, u kodiċi jiskadi 15-il minuta wara li jintbagħat"
           copy_exactly: "Ikkopja l-kodiċi sħiħ fil-forma XXXXX-XXXXX, mingħajr spazji jew karattri oħra"
+      plc_kem_key_rejected:
+        title: "Is-server il-ġdid irrifjuta l-aġġornament tal-PLC"
+        what_happened: "%{new_pds} irrifjuta l-aġġornament tal-PLC: iċ-ċavetta tal-kriptaġġ tal-ispazji fih ma qablitx ma' dik li għandu għall-kont tiegħek. Id-direttorju PLC ma nbidilx — il-kont tiegħek għadu fuq %{old_pds}. Il-kodiċi ta' konferma ntuża, għalhekk għandek bżonn wieħed ġdid."
+        what_to_do:
+          contact_support: "Jekk jerġa' jiġri b'kodiċi ġdid, ikkuntattja lil %{support_email}"
       plc_pre_submission_failure:
         title: "L-aġġornament PLC ma setax jitlesta"
         what_happened: "L-aġġornament tad-direttorju PLC ma setax jitlesta, iżda l-kont tiegħek huwa sigur. Id-direttorju PLC ma nbidilx — il-kont tiegħek għadu fuq %{old_pds}."
@@ -816,6 +835,9 @@ mt:
       pds_connect_check: "Ma stajniex nikkonnettjaw mal-PDS. Jekk jogħġbok iċċekkja l-URL."
       migration_not_found: "Il-migrazzjoni ma nstabietx"
       password_required_short: "Il-password hija meħtieġa."
+      spaces_rescue_not_available: "Il-ġarr tal-ispazji mhux disponibbli għal din il-migrazzjoni."
+      spaces_rescue_started: "Dħalt fiż-żewġ kontijiet. L-ispazji tiegħek qed jinġarru; din il-paġna turi meta jkun lest."
+      spaces_rescue_login_failed: "Id-dħul f'%{server} falla: %{error}"
       reauth_success_plc_valid: "Awtentikazzjoni mill-ġdid b'suċċess! It-token PLC tiegħek għadu validu — qed jerġa' jipprova l-aġġornament PLC issa."
       reauth_success_plc_requested: "Awtentikazzjoni mill-ġdid b'suċċess! Token PLC ġdid intalab — iċċekkja l-email tiegħek minn %{pds}."
       reauth_success_plc_failed: "Awtentikazzjoni mill-ġdid b'suċċess, imma ma stajniex nitolbu token PLC awtomatikament (%{error}). Tista' titolbu manwalment permezz tas-settings tal-fornitur tal-PDS l-antik tiegħek, imbagħad daħħlu hawn taħt."

@@ -355,6 +355,20 @@ fi:
       missing_files_detail: "Niitä yritetään automaattisesti uudelleen taustalla, myös siirron valmistumisen jälkeen, ja voit yrittää uudelleen nyt. Voit jatkaa siirtoa; kyseiset kuvat tai videot näkyvät rikkinäisinä, kunnes tiedostot ovat saapuneet."
       missing_files_completed: "Siirtosi on valmis, mutta näitä tiedostoja siirretään yhä taustalla. Kyseiset kuvat tai videot näkyvät rikkinäisinä, kunnes ne ovat saapuneet. Voit myös yrittää uudelleen nyt. ÄLÄ vaihda uuden tilisi salasanaa ennen kuin olet saanut viimeisen sähköpostimme, jossa vahvistetaan kaikkien tiedostojen saapuneen — aikaisempi vaihto katkaisee siirron."
       missing_files_daily_limit: "%{server} ottaa vastaan vain rajallisen määrän tiedostoja tiliä kohden päivässä, joten uusi yritys hylättäisiin nyt. Loput tiedostot lähetetään automaattisesti %{time} alkaen."
+      spaces_moving_title: "Tilojasi siirretään"
+      spaces_moving_detail: "%{count} tilaa: niiden asetukset, tietueesi niissä ja niiden tiedostot."
+      spaces_moved_label: "Siirretyt tilat"
+      space_files_label: "Tilojen tiedostot"
+      destination_only_spaces_title: "Tilat vain palvelimella %{server}: %{count}"
+      destination_only_spaces_detail: "Tililläsi palvelimella %{server} on yhä nämä tilat aiemmalta ajalta, mutta tililläsi palvelimella %{old_server} niitä ei ole. Tämä siirto jättää ne ennalleen."
+      spaces_rescue_title: "Jäikö tiloja palvelimelle %{old_server}?"
+      spaces_rescue_detail: "Jos käytit atproto-tiloja ennen siirtoa, osa voi olla yhä palvelimella %{old_server}. Kirjaudu kerran molemmille tileille, niin kopioimme tilat, joita uudella tililläsi ei vielä ole. Tilat, jotka uudella tililläsi jo on, jätetään ennalleen. Salasanojasi ei tallenneta."
+      spaces_rescue_old_password: "Vanhan tilisi salasana (%{old_server})"
+      spaces_rescue_new_password: "Uuden tilisi salasana (%{server})"
+      spaces_rescue_submit: "Siirrä tilani"
+      spaces_rescue_running: "Jääneitä tiloja siirretään…"
+      spaces_rescue_done: "Siirretyt tilat: %{moved}. Jo palvelimella %{server}: %{skipped}."
+      spaces_rescue_failed: "Tiloja ei voitu siirtää: %{error}"
       preparing_blobs: "Valmistellaan <strong>%{count}</strong> blobin siirtoa..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ fi:
         what_to_do:
           use_latest: "Käytä vain uusimman sähköpostin koodia: jokainen uusi pyyntö korvaa edellisen koodin, ja koodi vanhenee 15 minuuttia lähettämisen jälkeen"
           copy_exactly: "Kopioi koko koodi muodossa XXXXX-XXXXX ilman välilyöntejä tai muita merkkejä"
+      plc_kem_key_rejected:
+        title: "Uusi palvelin hylkäsi PLC-päivityksen"
+        what_happened: "%{new_pds} hylkäsi PLC-päivityksen: siinä ollut tilojen (spaces) salausavain ei vastannut avainta, jota palvelin säilyttää tilillesi. PLC-hakemistoa ei muutettu — tilisi on yhä palvelimella %{old_pds}. Vahvistuskoodi on käytetty, joten tarvitset uuden."
+        what_to_do:
+          contact_support: "Jos näin käy uudelleen uudella koodilla, ota yhteyttä: %{support_email}"
       plc_pre_submission_failure:
         title: "PLC-päivitystä ei voitu viimeistellä"
         what_happened: "PLC-hakemiston päivitystä ei voitu viimeistellä, mutta tilisi on turvassa. PLC-hakemistoa ei muutettu — tilisi on edelleen palvelimella %{old_pds}."
@@ -816,6 +835,9 @@ fi:
       pds_connect_check: "PDS:ään ei saatu yhteyttä. Tarkista URL."
       migration_not_found: "Siirtoa ei löytynyt"
       password_required_short: "Salasana vaaditaan."
+      spaces_rescue_not_available: "Tilojen siirto ei ole käytettävissä tälle siirrolle."
+      spaces_rescue_started: "Kirjauduttu molemmille tileille. Tilojasi siirretään; tämä sivu näyttää, kun se on valmis."
+      spaces_rescue_login_failed: "Kirjautuminen palvelimelle %{server} epäonnistui: %{error}"
       reauth_success_plc_valid: "Uudelleentunnistautuminen onnistui! PLC-tokenisi on edelleen voimassa — yritetään PLC-päivitystä uudelleen nyt."
       reauth_success_plc_requested: "Uudelleentunnistautuminen onnistui! Uusi PLC-token on pyydetty — tarkista sähköpostisi palvelimelta %{pds}."
       reauth_success_plc_failed: "Uudelleentunnistautuminen onnistui, mutta PLC-tokenin automaattinen pyyntö epäonnistui (%{error}). Voit pyytää sen manuaalisesti vanhan PDS-palveluntarjoajasi asetuksista ja syöttää sen sitten alle."

@@ -696,6 +696,8 @@ class MigrationJobsErrorTest < ActiveSupport::TestCase
     service.stubs(:sign_plc_operation).returns('/tmp/signed.json')
     service.stubs(:submit_plc_operation)
     GoatService.stubs(:new).returns(service)
+    # The DID document check after submitting (KEM key)
+    GoatService.stubs(:plc_document_data).returns({ 'verificationMethods' => {} })
     File.stubs(:read).returns('{"rotationKeys": []}')
 
     job.perform(@migration.id)

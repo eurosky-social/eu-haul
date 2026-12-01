@@ -355,6 +355,20 @@ et:
       missing_files_detail: "Neid proovitakse taustal automaatselt uuesti, ka pärast migratsiooni lõppu, ja võite kohe uuesti proovida. Võite migratsiooniga jätkata; mõjutatud pildid või videod paistavad katkisena, kuni failid on kohale jõudnud."
       missing_files_completed: "Teie migratsioon on lõpetatud, kuid neid faile kantakse taustal veel üle. Mõjutatud pildid või videod paistavad katkisena, kuni need on kohale jõudnud. Võite ka kohe uuesti proovida. ÄRGE muutke oma uue konto parooli enne, kui olete saanud meie lõpliku e-kirja, mis kinnitab, et kõik failid on kohale jõudnud — varasem muutmine katkestab ülekande."
       missing_files_daily_limit: "%{server} võtab ühe konto kohta päevas vastu ainult piiratud arvu faile, seega lükataks uus katse praegu tagasi. Ülejäänud failid saadetakse automaatselt alates %{time}."
+      spaces_moving_title: "Sinu ruumide teisaldamine"
+      spaces_moving_detail: "%{count} ruumi: nende seaded, sinu kirjed neis ja nende failid."
+      spaces_moved_label: "Teisaldatud ruumid"
+      space_files_label: "Ruumide failid"
+      destination_only_spaces_title: "Ruumid ainult serveris %{server}: %{count}"
+      destination_only_spaces_detail: "Sinu kontol serveris %{server} on need ruumid veel varasemast ajast, kontol serveris %{old_server} neid pole. See kolimine jätab need nii, nagu nad on."
+      spaces_rescue_title: "Kas ruume jäi serverisse %{old_server}?"
+      spaces_rescue_detail: "Kui kasutasid enne kolimist atproto ruume, võivad mõned olla endiselt serveris %{old_server}. Logi korra mõlemasse kontosse sisse ja me kopeerime ruumid, mida uuel kontol veel pole. Ruumid, mis uuel kontol juba on, jäävad nii, nagu on. Su paroole ei salvestata."
+      spaces_rescue_old_password: "Vana konto parool (%{old_server})"
+      spaces_rescue_new_password: "Uue konto parool (%{server})"
+      spaces_rescue_submit: "Teisalda minu ruumid"
+      spaces_rescue_running: "Mahajäänud ruumide teisaldamine…"
+      spaces_rescue_done: "Teisaldatud ruumid: %{moved}. Juba serveris %{server}: %{skipped}."
+      spaces_rescue_failed: "Ruume ei õnnestunud teisaldada: %{error}"
       preparing_blobs: "<strong>%{count}</strong> blobi ülekandmiseks valmistumine..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ et:
         what_to_do:
           use_latest: "Kasutage ainult kõige uuema e-kirja koodi: iga uus taotlus asendab eelmise koodi ja kood aegub 15 minutit pärast saatmist"
           copy_exactly: "Kopeerige kogu kood kujul XXXXX-XXXXX, ilma tühikute ja muude märkideta"
+      plc_kem_key_rejected:
+        title: "Uus server lükkas PLC uuenduse tagasi"
+        what_happened: "%{new_pds} lükkas PLC uuenduse tagasi: selles olev ruumide (spaces) krüpteerimisvõti ei vastanud sellele, mida server sinu konto jaoks hoiab. PLC kataloogi ei muudetud — sinu konto on endiselt serveris %{old_pds}. Kinnituskood on kasutatud, seega vajad uut."
+        what_to_do:
+          contact_support: "Kui see juhtub uue koodiga uuesti, võta ühendust: %{support_email}"
       plc_pre_submission_failure:
         title: "PLC uuendamist ei õnnestunud lõpule viia"
         what_happened: "PLC kataloogi uuendamist ei õnnestunud lõpule viia, kuid teie konto on kaitstud. PLC kataloogi ei muudetud — teie konto on endiselt serveris %{old_pds}."
@@ -816,6 +835,9 @@ et:
       pds_connect_check: "PDS-iga ei õnnestunud ühendust luua. Palun kontrollige URL-i."
       migration_not_found: "Migreerimist ei leitud"
       password_required_short: "Parool on nõutud."
+      spaces_rescue_not_available: "Ruumide teisaldamine pole selle kolimise jaoks saadaval."
+      spaces_rescue_started: "Mõlemasse kontosse sisse logitud. Sinu ruume teisaldatakse; see leht näitab, kui see on valmis."
+      spaces_rescue_login_failed: "Sisselogimine serverisse %{server} ebaõnnestus: %{error}"
       reauth_success_plc_valid: "Taasautentimine õnnestus! Teie PLC token on endiselt kehtiv — PLC uuendamise korduskatse käimas."
       reauth_success_plc_requested: "Taasautentimine õnnestus! Uus PLC token on taotletud — kontrollige oma e-posti serverilt %{pds}."
       reauth_success_plc_failed: "Taasautentimine õnnestus, kuid PLC tokeni automaatne taotlemine ebaõnnestus (%{error}). Saate selle käsitsi taotleda oma vana PDS-i pakkuja seadetes, seejärel sisestage see allpool."

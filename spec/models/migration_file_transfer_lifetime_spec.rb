@@ -59,7 +59,7 @@ RSpec.describe Migration, 'while files are still being sent' do
 
     it 'is true while only space files wait for a pass' do
       migration.merge_progress!('failed_blobs' => [],
-                                'failed_space_blobs' => [{ 'space' => 'at://x/space/a/b', 'cid' => 'bafys' }])
+                                'failed_space_blobs' => [{ 'space' => 'at:space/x/a/b', 'cid' => 'bafys' }])
 
       expect(migration.files_still_transferring?).to be(true)
     end

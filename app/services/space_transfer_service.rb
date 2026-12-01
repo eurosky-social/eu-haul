@@ -25,7 +25,7 @@
 #
 # Usage:
 #   result = SpaceTransferService.new(migration, goat: goat).transfer(goat.list_spaces(:old))
-#   result.failed_blobs # => [{ 'space' => 'at://...', 'cid' => 'bafy...' }]
+#   result.failed_blobs # => [{ 'space' => 'at:space/...', 'cid' => 'bafy...' }]
 #   result.quota_error  # => the GoatService::QuotaExhaustedError, or nil
 class SpaceTransferService
   BLOB_ATTEMPTS = 3
@@ -52,7 +52,7 @@ class SpaceTransferService
     @logger = logger
   end
 
-  # spaces: listSpaces entries from the old PDS ({ 'space' => 'at://...' }).
+  # spaces: listSpaces entries from the old PDS ({ 'space' => 'at:space/...' }).
   # Raises GoatService::SpaceImportRejectedError when the new PDS refuses a
   # space's data, and the usual GoatService errors when a call keeps failing.
   # Files that keep failing are reported in the result, not raised.
@@ -108,6 +108,14 @@ class SpaceTransferService
       still_missing << entry if @quota_error || !send_left_over_file(entry['space'], entry['cid'])
     end
     [still_missing, @quota_error]
+  end
+
+  # Imports again the settings of spaces the account runs (refs), without
+  # their repos or files. Settings carry no revision that survives a move,
+  # so a check can't tell whether they changed; this is cheap enough to
+  # simply repeat.
+  def refresh_settings(refs)
+    refs.each { |ref| move_settings(ref) }
   end
 
   private

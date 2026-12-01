@@ -355,6 +355,20 @@ de:
       missing_files_detail: "Sie werden im Hintergrund automatisch erneut übertragen, auch nach Abschluss der Migration, und Sie können es jetzt erneut versuchen. Sie können mit der Migration fortfahren; betroffene Bilder oder Videos erscheinen defekt, bis die Dateien angekommen sind."
       missing_files_completed: "Ihre Migration ist abgeschlossen, aber diese Dateien werden noch im Hintergrund übertragen. Betroffene Bilder oder Videos erscheinen defekt, bis sie angekommen sind. Sie können es auch jetzt erneut versuchen. Ändern Sie das Passwort Ihres neuen Kontos NICHT, bevor Sie unsere abschließende E-Mail erhalten haben, die bestätigt, dass alle Dateien angekommen sind — eine frühere Änderung bricht die Übertragung ab."
       missing_files_daily_limit: "%{server} nimmt pro Konto und Tag nur eine begrenzte Zahl von Dateien an, ein erneuter Versuch würde jetzt abgelehnt. Die übrigen Dateien werden ab %{time} automatisch übertragen."
+      spaces_moving_title: "Deine Spaces werden verschoben"
+      spaces_moving_detail: "%{count} Spaces: ihre Einstellungen, deine Einträge darin und ihre Dateien."
+      spaces_moved_label: "Verschobene Spaces"
+      space_files_label: "Dateien in Spaces"
+      destination_only_spaces_title: "Spaces nur auf %{server}: %{count}"
+      destination_only_spaces_detail: "Dein Konto auf %{server} hat diese Spaces noch von früher, dein Konto auf %{old_server} nicht. Dieser Umzug lässt sie, wie sie sind."
+      spaces_rescue_title: "Spaces auf %{old_server} zurückgeblieben?"
+      spaces_rescue_detail: "Wenn du vor dem Umzug atproto-Spaces genutzt hast, sind manche vielleicht noch auf %{old_server}. Melde dich einmal bei beiden Konten an, dann kopieren wir die Spaces, die dein neues Konto noch nicht hat. Spaces, die dein neues Konto schon hat, bleiben, wie sie sind. Deine Passwörter werden nicht gespeichert."
+      spaces_rescue_old_password: "Passwort deines alten Kontos (%{old_server})"
+      spaces_rescue_new_password: "Passwort deines neuen Kontos (%{server})"
+      spaces_rescue_submit: "Meine Spaces verschieben"
+      spaces_rescue_running: "Die zurückgebliebenen Spaces werden verschoben…"
+      spaces_rescue_done: "Verschobene Spaces: %{moved}. Schon auf %{server}: %{skipped}."
+      spaces_rescue_failed: "Die Spaces konnten nicht verschoben werden: %{error}"
       preparing_blobs: "Vorbereitung der Übertragung von <strong>%{count}</strong> Blobs..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ de:
         what_to_do:
           use_latest: "Verwenden Sie nur den Code aus der neuesten E-Mail: Jede neue Anforderung ersetzt den vorherigen Code, und ein Code läuft 15 Minuten nach dem Versand ab"
           copy_exactly: "Kopieren Sie den vollständigen Code in der Form XXXXX-XXXXX, ohne Leerzeichen oder andere Zeichen"
+      plc_kem_key_rejected:
+        title: "Der neue Server hat die PLC-Aktualisierung abgelehnt"
+        what_happened: "%{new_pds} hat die PLC-Aktualisierung abgelehnt: Der Verschlüsselungsschlüssel für Spaces darin stimmte nicht mit dem überein, den der Server für dein Konto hat. Das PLC-Verzeichnis wurde nicht geändert — dein Konto ist weiterhin auf %{old_pds}. Der Bestätigungscode ist verbraucht, du brauchst einen neuen."
+        what_to_do:
+          contact_support: "Wenn es mit einem neuen Code wieder passiert, wende dich an %{support_email}"
       plc_pre_submission_failure:
         title: "PLC-Aktualisierung konnte nicht abgeschlossen werden"
         what_happened: "Die Aktualisierung des PLC-Verzeichnisses konnte nicht abgeschlossen werden, aber Ihr Konto ist sicher. Das PLC-Verzeichnis wurde nicht geändert — Ihr Konto liegt weiterhin auf %{old_pds}."
@@ -816,6 +835,9 @@ de:
       pds_connect_check: "Verbindung zum PDS nicht möglich. Bitte überprüfen Sie die URL."
       migration_not_found: "Migration nicht gefunden"
       password_required_short: "Passwort ist erforderlich."
+      spaces_rescue_not_available: "Das Verschieben von Spaces ist für diese Migration nicht verfügbar."
+      spaces_rescue_started: "Bei beiden Konten angemeldet. Deine Spaces werden verschoben; diese Seite zeigt, wann es fertig ist."
+      spaces_rescue_login_failed: "Anmeldung bei %{server} fehlgeschlagen: %{error}"
       reauth_success_plc_valid: "Erneute Authentifizierung erfolgreich! Ihr PLC-Token ist noch gültig — die PLC-Aktualisierung wird jetzt wiederholt."
       reauth_success_plc_requested: "Erneute Authentifizierung erfolgreich! Ein neues PLC-Token wurde angefordert — überprüfen Sie Ihre E-Mails von %{pds}."
       reauth_success_plc_failed: "Erneute Authentifizierung erfolgreich, aber PLC-Token konnte nicht automatisch angefordert werden (%{error}). Sie können es manuell über die Einstellungen Ihres alten PDS-Anbieters anfordern und dann unten eingeben."

@@ -355,6 +355,20 @@ sk:
       missing_files_detail: "Na pozadí sa automaticky opakujú, aj po dokončení migrácie, a môžete ich zopakovať hneď. V migrácii môžete pokračovať; dotknuté obrázky alebo videá sa zobrazujú ako poškodené, kým súbory nedorazia."
       missing_files_completed: "Vaša migrácia je dokončená, ale tieto súbory sa stále prenášajú na pozadí. Dotknuté obrázky alebo videá sa zobrazujú ako poškodené, kým nedorazia. Môžete ich zopakovať aj hneď. NEMEŇTE heslo svojho nového účtu, kým nedostanete náš záverečný e-mail potvrdzujúci, že všetky súbory dorazili — skoršia zmena prenos preruší."
       missing_files_daily_limit: "%{server} prijíma len obmedzený počet súborov na účet za deň, takže nový pokus by teraz bol odmietnutý. Zvyšné súbory sa automaticky odošlú od %{time}."
+      spaces_moving_title: "Presun vašich priestorov"
+      spaces_moving_detail: "%{count} priestorov: ich nastavenia, vaše záznamy v nich a ich súbory."
+      spaces_moved_label: "Presunuté priestory"
+      space_files_label: "Súbory v priestoroch"
+      destination_only_spaces_title: "Priestory len na %{server}: %{count}"
+      destination_only_spaces_detail: "Váš účet na %{server} má tieto priestory ešte z minulosti a váš účet na %{old_server} ich nemá. Tento presun ich ponechá bez zmeny."
+      spaces_rescue_title: "Zostali priestory na %{old_server}?"
+      spaces_rescue_detail: "Ak ste pred presunom používali priestory atproto, niektoré môžu byť stále na %{old_server}. Raz sa prihláste do oboch účtov a skopírujeme priestory, ktoré nový účet ešte nemá. Priestory, ktoré nový účet už má, zostanú bez zmeny. Heslá neukladáme."
+      spaces_rescue_old_password: "Heslo starého účtu (%{old_server})"
+      spaces_rescue_new_password: "Heslo nového účtu (%{server})"
+      spaces_rescue_submit: "Presunúť moje priestory"
+      spaces_rescue_running: "Presúvame zostávajúce priestory…"
+      spaces_rescue_done: "Presunuté priestory: %{moved}. Už na %{server}: %{skipped}."
+      spaces_rescue_failed: "Priestory sa nepodarilo presunúť: %{error}"
       preparing_blobs: "Príprava <strong>%{count}</strong> blobov na prenos..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ sk:
         what_to_do:
           use_latest: "Použite iba kód z najnovšieho e-mailu: každá nová žiadosť nahradí predchádzajúci kód a kód vyprší 15 minút po odoslaní"
           copy_exactly: "Skopírujte celý kód v tvare XXXXX-XXXXX, bez medzier a iných znakov"
+      plc_kem_key_rejected:
+        title: "Nový server odmietol aktualizáciu PLC"
+        what_happened: "%{new_pds} odmietol aktualizáciu PLC: šifrovací kľúč pre priestory v nej nezodpovedal kľúču, ktorý pre váš účet uchováva. Adresár PLC sa nezmenil — váš účet je stále na %{old_pds}. Potvrdzovací kód bol použitý, takže potrebujete nový."
+        what_to_do:
+          contact_support: "Ak sa to s novým kódom stane znova, kontaktujte %{support_email}"
       plc_pre_submission_failure:
         title: "Aktualizáciu PLC sa nepodarilo dokončiť"
         what_happened: "Aktualizáciu adresára PLC sa nepodarilo dokončiť, ale váš účet je v bezpečí. Adresár PLC sa nezmenil — váš účet je stále na %{old_pds}."
@@ -816,6 +835,9 @@ sk:
       pds_connect_check: "Nepodarilo sa pripojiť k PDS. Prosím, skontrolujte URL."
       migration_not_found: "Migrácia nenájdená"
       password_required_short: "Heslo je povinné."
+      spaces_rescue_not_available: "Presun priestorov nie je pre túto migráciu dostupný."
+      spaces_rescue_started: "Prihlásenie do oboch účtov prebehlo. Priestory sa presúvajú; táto stránka ukáže, keď bude hotovo."
+      spaces_rescue_login_failed: "Prihlásenie do %{server} zlyhalo: %{error}"
       reauth_success_plc_valid: "Opätovné overenie úspešné! Váš token PLC je stále platný — opakuje sa aktualizácia PLC."
       reauth_success_plc_requested: "Opätovné overenie úspešné! Nový token PLC bol vyžiadaný — skontrolujte e-mail od %{pds}."
       reauth_success_plc_failed: "Opätovné overenie úspešné, ale nepodarilo sa automaticky vyžiadať token PLC (%{error}). Môžete si ho vyžiadať manuálne cez nastavenia starého poskytovateľa PDS a potom ho zadať nižšie."

@@ -6,8 +6,8 @@ RSpec.describe GoatService, 'spaces' do
   let(:old_host) { 'https://old.pds.example' }
   let(:new_host) { 'https://new.pds.example' }
   let(:did) { "did:plc:spaces#{SecureRandom.hex(4)}" }
-  let(:own_space) { "at://#{did}/space/com.example.forum/general" }
-  let(:other_space) { 'at://did:plc:someoneelse/space/com.example.forum/main' }
+  let(:own_space) { "at:space/#{did}/com.example.forum/general" }
+  let(:other_space) { 'at:space/did:plc:someoneelse/com.example.forum/main' }
   let(:migration) do
     Migration.create!(
       email: 'test@example.com',
@@ -318,6 +318,14 @@ RSpec.describe GoatService, 'spaces' do
     it 'reads the authority DID from a space reference' do
       expect(described_class.space_authority(own_space)).to eq(did)
       expect(described_class.space_authority('not a space')).to be_nil
+    end
+
+    it 'still reads the alpha-branch form' do
+      expect(described_class.space_authority("at://#{did}/space/com.example.forum/general")).to eq(did)
+    end
+
+    it 'ignores a public record URI' do
+      expect(described_class.space_authority("at://#{did}/app.bsky.feed.post/abc")).to be_nil
     end
   end
 end

@@ -355,6 +355,20 @@ fr:
       missing_files_detail: "Ils sont automatiquement retentés en arrière-plan, y compris après la fin de la migration, et vous pouvez réessayer maintenant. Vous pouvez poursuivre la migration ; les images ou vidéos concernées apparaîtront cassées jusqu'à l'arrivée des fichiers."
       missing_files_completed: "Votre migration est terminée, mais ces fichiers sont encore en cours de transfert en arrière-plan. Les images ou vidéos concernées apparaissent cassées jusqu'à leur arrivée. Vous pouvez aussi réessayer maintenant. Ne changez PAS le mot de passe de votre nouveau compte avant d'avoir reçu notre e-mail final confirmant que tous les fichiers sont arrivés — le changer plus tôt interrompt le transfert."
       missing_files_daily_limit: "%{server} n'accepte qu'un nombre limité de fichiers par compte et par jour : une nouvelle tentative serait refusée maintenant. Les fichiers restants seront envoyés automatiquement à partir de %{time}."
+      spaces_moving_title: "Déplacement de vos espaces"
+      spaces_moving_detail: "%{count} espaces : leurs paramètres, vos enregistrements dans ces espaces et leurs fichiers."
+      spaces_moved_label: "Espaces déplacés"
+      space_files_label: "Fichiers des espaces"
+      destination_only_spaces_title: "Espaces uniquement sur %{server} : %{count}"
+      destination_only_spaces_detail: "Votre compte sur %{server} a encore ces espaces d’avant, et votre compte sur %{old_server} ne les a pas. Ce déplacement les laisse tels quels."
+      spaces_rescue_title: "Des espaces restés sur %{old_server} ?"
+      spaces_rescue_detail: "Si vous utilisiez des espaces atproto avant ce déplacement, certains sont peut-être encore sur %{old_server}. Connectez-vous une fois aux deux comptes et nous copierons les espaces que votre nouveau compte n’a pas encore. Ceux qu’il a déjà restent tels quels. Vos mots de passe ne sont pas conservés."
+      spaces_rescue_old_password: "Mot de passe de votre ancien compte (%{old_server})"
+      spaces_rescue_new_password: "Mot de passe de votre nouveau compte (%{server})"
+      spaces_rescue_submit: "Déplacer mes espaces"
+      spaces_rescue_running: "Déplacement des espaces restés en arrière…"
+      spaces_rescue_done: "Espaces déplacés : %{moved}. Déjà sur %{server} : %{skipped}."
+      spaces_rescue_failed: "Les espaces n’ont pas pu être déplacés : %{error}"
       preparing_blobs: "Préparation du transfert de <strong>%{count}</strong> objets binaires..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ fr:
         what_to_do:
           use_latest: "N'utilisez que le code de l'e-mail le plus récent : chaque nouvelle demande remplace le code précédent, et un code expire 15 minutes après son envoi"
           copy_exactly: "Copiez le code complet, de la forme XXXXX-XXXXX, sans espaces ni autres caractères"
+      plc_kem_key_rejected:
+        title: "Le nouveau serveur a refusé la mise à jour PLC"
+        what_happened: "%{new_pds} a refusé la mise à jour PLC : la clé de chiffrement des espaces qu’elle contenait ne correspondait pas à celle qu’il détient pour votre compte. L’annuaire PLC n’a pas été modifié — votre compte est toujours sur %{old_pds}. Le code de confirmation a été utilisé, il vous en faut un nouveau."
+        what_to_do:
+          contact_support: "Si cela se reproduit avec un nouveau code, contactez %{support_email}"
       plc_pre_submission_failure:
         title: "La mise à jour PLC n'a pas pu aboutir"
         what_happened: "La mise à jour du répertoire PLC n'a pas pu être effectuée, mais votre compte est en sécurité. Le répertoire PLC n'a pas été modifié — votre compte est toujours sur %{old_pds}."
@@ -816,6 +835,9 @@ fr:
       pds_connect_check: "Impossible de se connecter au PDS. Veuillez vérifier l'URL."
       migration_not_found: "Migration introuvable"
       password_required_short: "Le mot de passe est requis."
+      spaces_rescue_not_available: "Le déplacement des espaces n’est pas disponible pour cette migration."
+      spaces_rescue_started: "Connecté aux deux comptes. Vos espaces sont en cours de déplacement ; cette page indiquera quand c’est terminé."
+      spaces_rescue_login_failed: "Échec de la connexion à %{server} : %{error}"
       reauth_success_plc_valid: "Ré-authentification réussie ! Votre jeton PLC est toujours valide — nouvelle tentative de mise à jour PLC en cours."
       reauth_success_plc_requested: "Ré-authentification réussie ! Un nouveau jeton PLC a été demandé — consultez votre e-mail de %{pds}."
       reauth_success_plc_failed: "Ré-authentification réussie, mais impossible de demander automatiquement le jeton PLC (%{error}). Vous pouvez le demander manuellement via les paramètres de votre ancien fournisseur PDS, puis le saisir ci-dessous."

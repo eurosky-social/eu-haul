@@ -355,6 +355,20 @@ nl:
       missing_files_detail: "Ze worden automatisch op de achtergrond opnieuw geprobeerd, ook nadat de migratie is afgerond, en u kunt het nu opnieuw proberen. U kunt doorgaan met de migratie; de betreffende afbeeldingen of video's lijken kapot totdat de bestanden zijn aangekomen."
       missing_files_completed: "Uw migratie is afgerond, maar deze bestanden worden nog op de achtergrond overgezet. De betreffende afbeeldingen of video's lijken kapot totdat ze zijn aangekomen. U kunt het ook nu opnieuw proberen. Wijzig het wachtwoord van uw nieuwe account NIET voordat u onze laatste e-mail hebt ontvangen die bevestigt dat alle bestanden zijn aangekomen — eerder wijzigen breekt de overdracht af."
       missing_files_daily_limit: "%{server} accepteert per account maar een beperkt aantal bestanden per dag, dus een nieuwe poging zou nu worden geweigerd. De overige bestanden worden vanaf %{time} automatisch verstuurd."
+      spaces_moving_title: "Je spaces worden verhuisd"
+      spaces_moving_detail: "%{count} spaces: hun instellingen, jouw records erin en hun bestanden."
+      spaces_moved_label: "Verhuisde spaces"
+      space_files_label: "Bestanden in spaces"
+      destination_only_spaces_title: "Spaces alleen op %{server}: %{count}"
+      destination_only_spaces_detail: "Je account op %{server} heeft deze spaces nog van eerder, en je account op %{old_server} niet. Deze verhuizing laat ze zoals ze zijn."
+      spaces_rescue_title: "Spaces achtergebleven op %{old_server}?"
+      spaces_rescue_detail: "Gebruikte je atproto-spaces vóór deze verhuizing, dan staan sommige misschien nog op %{old_server}. Log één keer in op beide accounts en we kopiëren de spaces die je nieuwe account nog niet heeft. Spaces die je nieuwe account al heeft, blijven zoals ze zijn. Je wachtwoorden worden niet bewaard."
+      spaces_rescue_old_password: "Wachtwoord van je oude account (%{old_server})"
+      spaces_rescue_new_password: "Wachtwoord van je nieuwe account (%{server})"
+      spaces_rescue_submit: "Mijn spaces verhuizen"
+      spaces_rescue_running: "De achtergebleven spaces worden verhuisd…"
+      spaces_rescue_done: "Verhuisde spaces: %{moved}. Al op %{server}: %{skipped}."
+      spaces_rescue_failed: "De spaces konden niet worden verhuisd: %{error}"
       preparing_blobs: "Voorbereiden op overdracht van <strong>%{count}</strong> blobs..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ nl:
         what_to_do:
           use_latest: "Gebruik alleen de code uit de meest recente e-mail: elke nieuwe aanvraag vervangt de vorige code, en een code verloopt 15 minuten na verzending"
           copy_exactly: "Kopieer de volledige code in de vorm XXXXX-XXXXX, zonder spaties of andere tekens"
+      plc_kem_key_rejected:
+        title: "De nieuwe server heeft de PLC-update geweigerd"
+        what_happened: "%{new_pds} heeft de PLC-update geweigerd: de versleutelingssleutel voor spaces erin kwam niet overeen met de sleutel die de server voor je account heeft. De PLC-directory is niet gewijzigd — je account staat nog op %{old_pds}. De bevestigingscode is gebruikt, dus je hebt een nieuwe nodig."
+        what_to_do:
+          contact_support: "Gebeurt het opnieuw met een nieuwe code, neem dan contact op met %{support_email}"
       plc_pre_submission_failure:
         title: "PLC-update kon niet worden voltooid"
         what_happened: "De update van de PLC-catalogus kon niet worden voltooid, maar uw account is veilig. De PLC-catalogus is niet gewijzigd — uw account staat nog op %{old_pds}."
@@ -816,6 +835,9 @@ nl:
       pds_connect_check: "Kon geen verbinding maken met PDS. Controleer de URL."
       migration_not_found: "Migratie niet gevonden"
       password_required_short: "Wachtwoord is vereist."
+      spaces_rescue_not_available: "Spaces verhuizen is niet beschikbaar voor deze migratie."
+      spaces_rescue_started: "Ingelogd op beide accounts. Je spaces worden verhuisd; deze pagina laat zien wanneer het klaar is."
+      spaces_rescue_login_failed: "Inloggen op %{server} mislukt: %{error}"
       reauth_success_plc_valid: "Opnieuw authenticeren gelukt! Uw PLC-token is nog geldig — PLC-update wordt nu opnieuw geprobeerd."
       reauth_success_plc_requested: "Opnieuw authenticeren gelukt! Er is een nieuw PLC-token aangevraagd — controleer uw e-mail van %{pds}."
       reauth_success_plc_failed: "Opnieuw authenticeren gelukt, maar kon niet automatisch een PLC-token aanvragen (%{error}). U kunt er handmatig een aanvragen via de instellingen van uw oude PDS-provider en het hieronder invoeren."

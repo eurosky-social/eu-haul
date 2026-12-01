@@ -142,6 +142,73 @@
             </div>
           <% end %>
 
+          <%# Spaces (permissioned data): what ImportSpacesJob moved, and, returning to an  %>
+          <%# existing account, the spaces the new PDS still holds that the old one doesn't. %>
+          <% spaces_total = @migration.progress_data&.dig('spaces_total').to_i %>
+          <% destination_only_spaces = Array(@migration.progress_data&.dig('destination_only_spaces')) %>
+          <% if @migration.pending_spaces? && spaces_total > 0 %>
+            <div id="spaces-progress-section" class="eh-well">
+              <div class="eh-well-title"><%= t('migrations.show.spaces_moving_title') %></div>
+              <p class="eh-sm"><%= t('migrations.show.spaces_moving_detail', count: spaces_total) %></p>
+              <p class="eh-sm eh-muted"><%= t('migrations.show.page_auto_update') %></p>
+            </div>
+          <% elsif @migration.progress_data&.dig('spaces_completed_at') && spaces_total > 0 %>
+            <div id="spaces-summary-section" class="eh-metrics">
+              <div class="eh-metric">
+                <span class="eh-metric-label"><%= t('migrations.show.spaces_moved_label') %></span>
+                <span class="eh-metric-value"><span id="spaces-moved"><%= @migration.progress_data['spaces_moved'].to_i %></span> <small>/ <%= spaces_total %></small></span>
+              </div>
+              <div class="eh-metric">
+                <span class="eh-metric-label"><%= t('migrations.show.space_files_label') %></span>
+                <span class="eh-metric-value"><span id="space-files-moved"><%= @migration.progress_data['space_blobs_moved'].to_i %></span> <small><%= t('migrations.show.files') %></small></span>
+              </div>
+            </div>
+          <% end %>
+          <% if destination_only_spaces.any? %>
+            <div id="destination-only-spaces-notice" class="eh-warn eh-sm">
+              <div class="eh-label"><%= t('migrations.show.destination_only_spaces_title', count: destination_only_spaces.length, server: @migration.new_pds_host.to_s.sub(%r{\Ahttps?://}, '')) %></div>
+              <p class="eh-muted"><%= t('migrations.show.destination_only_spaces_detail', server: @migration.new_pds_host.to_s.sub(%r{\Ahttps?://}, ''), old_server: @migration.old_pds_host.to_s.sub(%r{\Ahttps?://}, '')) %></p>
+              <ul class="eh-mono eh-muted">
+                <% destination_only_spaces.first(20).each do |ref| %><li><%= ref %></li><% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <%# A spaces-only pass for a completed migration (RescueSpacesJob): spaces left on %>
+          <%# the old PDS, moved while the old account still exists. Needs both logins.   %>
+          <% if @migration.completed? && EuroskyConfig.move_spaces? && @migration.created_at >= EuroskyConfig::SPACES_RELEASED_AT %>
+            <% old_server = @migration.old_pds_host.to_s.sub(%r{\Ahttps?://}, '') %>
+            <% new_server = @migration.new_pds_host.to_s.sub(%r{\Ahttps?://}, '') %>
+            <details id="spaces-rescue-section" class="eh-details-quiet" <%= 'open' if @migration.progress_data&.dig('spaces_rescue_started_at') %>>
+              <summary><%= t('migrations.show.spaces_rescue_title', old_server: old_server) %></summary>
+              <div class="eh-stack-sm eh-sm">
+                <% if @migration.spaces_rescue_running? %>
+                  <p id="spaces-rescue-running"><%= t('migrations.show.spaces_rescue_running') %></p>
+                  <p class="eh-muted"><%= t('migrations.show.page_auto_update') %></p>
+                <% else %>
+                  <% if @migration.progress_data&.dig('spaces_rescue_error').present? %>
+                    <p id="spaces-rescue-failed" class="eh-warn"><%= t('migrations.show.spaces_rescue_failed', error: @migration.progress_data['spaces_rescue_error']) %></p>
+                  <% elsif @migration.progress_data&.dig('spaces_rescue_completed_at').present? %>
+                    <p id="spaces-rescue-done" class="eh-ok"><%= t('migrations.show.spaces_rescue_done', moved: @migration.progress_data['spaces_rescue_moved'].to_i, skipped: @migration.progress_data['spaces_rescue_skipped'].to_i, server: new_server) %></p>
+                  <% end %>
+                  <p><%= t('migrations.show.spaces_rescue_detail', old_server: old_server) %></p>
+                  <form action="<%= rescue_spaces_by_token_path(@migration.token) %>" method="post" class="eh-stack-sm">
+                    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+                    <div class="es-field">
+                      <label for="rescue_old_password" class="es-label"><%= t('migrations.show.spaces_rescue_old_password', old_server: old_server) %></label>
+                      <input type="password" name="old_password" id="rescue_old_password" required autocomplete="off" class="es-input">
+                    </div>
+                    <div class="es-field">
+                      <label for="rescue_new_password" class="es-label"><%= t('migrations.show.spaces_rescue_new_password', server: new_server) %></label>
+                      <input type="password" name="new_password" id="rescue_new_password" required autocomplete="current-password" class="es-input">
+                    </div>
+                    <div><button type="submit" class="es-btn eh-square"><%= t('migrations.show.spaces_rescue_submit') %></button></div>
+                  </form>
+                <% end %>
+              </div>
+            </details>
+          <% end %>
+
           <% if @migration.pending_blobs? %>
             <% blobs_completed = @migration.progress_data['blobs_completed'].to_i %>
             <% blobs_total = @migration.progress_data['blobs_total'].to_i %>

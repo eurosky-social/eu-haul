@@ -897,7 +897,7 @@ class GoatService
   SPACE_UNKNOWN_METHOD_ERRORS = %w[MethodNotImplemented XRPCNotSupported].freeze
 
   # Every space the account has written to or runs, on the old (:old) or new
-  # (:new) PDS, as listSpaces returns them ({ 'space' => 'at://...', ... }).
+  # (:new) PDS, as listSpaces returns them ({ 'space' => 'at:space/...', ... }).
   #
   # A spaces-capable PDS answers an account's own full-access session with a
   # 200, so any other answer to the first page is checked before it counts
@@ -972,9 +972,13 @@ class GoatService
                    work_dir.join('space_blobs', cid))
   end
 
-  # Authority DID of a space reference (at://<authority>/space/<type>/<skey>)
+  # Authority DID of a space ref. Released PDSes (0.6.0) write
+  # at:space/<authority>/<type>/<skey>; the alpha branch wrote
+  # at://<authority>/space/<type>/<skey>, still read so a ref from an older
+  # PDS isn't taken for someone else's space.
   def self.space_authority(space)
-    space.to_s[%r{\Aat://([^/]+)/space/}, 1]
+    ref = space.to_s
+    ref[%r{\Aat:space/(did:[^/]+)/}, 1] || ref[%r{\Aat://(did:[^/]+)/space/}, 1]
   end
 
   # Preferences Methods
@@ -1998,6 +2002,16 @@ class GoatService
 
   def self.network_error?(error)
     NETWORK_ERRORS.any? { |klass| error.is_a?(klass) }
+  end
+
+  # The current DID document data in PLC ({ 'verificationMethods' => ...,
+  # 'rotationKeys' => ..., 'alsoKnownAs' => ..., 'services' => ... })
+  def self.plc_document_data(did)
+    plc_host = ENV.fetch('ATP_PLC_HOST', 'https://plc.directory')
+    response = HTTParty.get("#{plc_host}/#{did}/data", timeout: 15)
+    raise NetworkError, "PLC answered #{response.code} for #{did}/data" unless response.success?
+
+    JSON.parse(response.body)
   end
 
   # Get the PDS host for a given DID by querying the PLC directory

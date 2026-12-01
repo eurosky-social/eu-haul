@@ -355,6 +355,20 @@ nb:
       missing_files_detail: "De prøves automatisk på nytt i bakgrunnen, også etter at migreringen er ferdig, og du kan prøve på nytt nå. Du kan fortsette migreringen; berørte bilder eller videoer ser ødelagte ut til filene har kommet frem."
       missing_files_completed: "Migreringen din er ferdig, men disse filene overføres fortsatt i bakgrunnen. Berørte bilder eller videoer ser ødelagte ut til de har kommet frem. Du kan også prøve på nytt nå. IKKE endre passordet til den nye kontoen din før du har mottatt vår siste e-post som bekrefter at alle filene har kommet frem — endrer du det tidligere, avbrytes overføringen."
       missing_files_daily_limit: "%{server} tar bare imot et begrenset antall filer per konto per dag, så et nytt forsøk nå ville blitt avvist. De resterende filene sendes automatisk fra %{time}."
+      spaces_moving_title: "Flytter dine spaces"
+      spaces_moving_detail: "%{count} spaces: innstillingene deres, postene dine i dem og filene deres."
+      spaces_moved_label: "Flyttede spaces"
+      space_files_label: "Filer i spaces"
+      destination_only_spaces_title: "Spaces bare på %{server}: %{count}"
+      destination_only_spaces_detail: "Kontoen din på %{server} har fortsatt disse spacene fra før, og kontoen din på %{old_server} har dem ikke. Flyttingen lar dem være som de er."
+      spaces_rescue_title: "Spaces igjen på %{old_server}?"
+      spaces_rescue_detail: "Hvis du brukte atproto-spaces før flyttingen, kan noen fortsatt ligge på %{old_server}. Logg inn på begge kontoene én gang, så kopierer vi spacene den nye kontoen din ikke har ennå. Spaces den nye kontoen allerede har, blir som de er. Passordene dine lagres ikke."
+      spaces_rescue_old_password: "Passordet til den gamle kontoen din (%{old_server})"
+      spaces_rescue_new_password: "Passordet til den nye kontoen din (%{server})"
+      spaces_rescue_submit: "Flytt mine spaces"
+      spaces_rescue_running: "Flytter spacene som ble igjen…"
+      spaces_rescue_done: "Flyttede spaces: %{moved}. Allerede på %{server}: %{skipped}."
+      spaces_rescue_failed: "Spacene kunne ikke flyttes: %{error}"
       preparing_blobs: "Forbereder overføring av <strong>%{count}</strong> blober..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ nb:
         what_to_do:
           use_latest: "Bruk bare koden fra den nyeste e-posten: hver nye forespørsel erstatter den forrige koden, og en kode utløper 15 minutter etter at den ble sendt"
           copy_exactly: "Kopier hele koden i formen XXXXX-XXXXX, uten mellomrom eller andre tegn"
+      plc_kem_key_rejected:
+        title: "Den nye serveren avviste PLC-oppdateringen"
+        what_happened: "%{new_pds} avviste PLC-oppdateringen: krypteringsnøkkelen for spaces i den stemte ikke med den serveren har for kontoen din. PLC-katalogen ble ikke endret — kontoen din er fortsatt på %{old_pds}. Bekreftelseskoden er brukt, så du trenger en ny."
+        what_to_do:
+          contact_support: "Hvis det skjer igjen med en ny kode, kontakt %{support_email}"
       plc_pre_submission_failure:
         title: "PLC-oppdateringen kunne ikke fullføres"
         what_happened: "Oppdateringen av PLC-katalogen kunne ikke fullføres, men kontoen din er trygg. PLC-katalogen ble ikke endret — kontoen din er fortsatt på %{old_pds}."
@@ -816,6 +835,9 @@ nb:
       pds_connect_check: "Kunne ikke koble til PDS. Vennligst sjekk URL-en."
       migration_not_found: "Migrering ikke funnet"
       password_required_short: "Passord er påkrevd."
+      spaces_rescue_not_available: "Flytting av spaces er ikke tilgjengelig for denne migreringen."
+      spaces_rescue_started: "Logget inn på begge kontoene. Spacene dine flyttes; denne siden viser når det er ferdig."
+      spaces_rescue_login_failed: "Innlogging på %{server} mislyktes: %{error}"
       reauth_success_plc_valid: "Ny autentisering vellykket! PLC-tokenet ditt er fortsatt gyldig — prøver PLC-oppdateringen nå."
       reauth_success_plc_requested: "Ny autentisering vellykket! Et nytt PLC-token er forespurt — sjekk e-posten din fra %{pds}."
       reauth_success_plc_failed: "Ny autentisering vellykket, men kunne ikke automatisk be om PLC-token (%{error}). Du kan be om et manuelt via innstillingene til din gamle PDS-leverandør, og deretter skrive det inn nedenfor."

@@ -355,6 +355,20 @@ hr:
       missing_files_detail: "Automatski se ponovno pokušavaju u pozadini, i nakon završetka migracije, a možete ih pokušati i sada. Možete nastaviti s migracijom; pogođene slike ili videozapisi izgledaju oštećeno dok datoteke ne stignu."
       missing_files_completed: "Vaša je migracija dovršena, ali ove se datoteke još prenose u pozadini. Pogođene slike ili videozapisi izgledaju oštećeno dok ne stignu. Možete ih pokušati i sada. NE mijenjajte lozinku novog računa dok ne primite našu završnu e-poštu koja potvrđuje da su sve datoteke stigle — ranija promjena prekida prijenos."
       missing_files_daily_limit: "%{server} prima samo ograničen broj datoteka po računu dnevno, pa bi novi pokušaj sada bio odbijen. Preostale datoteke šalju se automatski od %{time}."
+      spaces_moving_title: "Premještanje vaših prostora"
+      spaces_moving_detail: "%{count} prostora: njihove postavke, vaši zapisi u njima i njihove datoteke."
+      spaces_moved_label: "Premješteni prostori"
+      space_files_label: "Datoteke u prostorima"
+      destination_only_spaces_title: "Prostori samo na %{server}: %{count}"
+      destination_only_spaces_detail: "Vaš račun na %{server} još ima ove prostore od prije, a vaš račun na %{old_server} ih nema. Ovo ih premještanje ostavlja kakvi jesu."
+      spaces_rescue_title: "Ostali prostori na %{old_server}?"
+      spaces_rescue_detail: "Ako ste prije selidbe koristili atproto prostore, neki su možda još na %{old_server}. Jednom se prijavite na oba računa i kopirat ćemo prostore koje novi račun još nema. Prostori koje novi račun već ima ostaju kakvi jesu. Vaše lozinke ne spremamo."
+      spaces_rescue_old_password: "Lozinka starog računa (%{old_server})"
+      spaces_rescue_new_password: "Lozinka novog računa (%{server})"
+      spaces_rescue_submit: "Premjesti moje prostore"
+      spaces_rescue_running: "Premještanje zaostalih prostora…"
+      spaces_rescue_done: "Premješteni prostori: %{moved}. Već na %{server}: %{skipped}."
+      spaces_rescue_failed: "Prostore nije bilo moguće premjestiti: %{error}"
       preparing_blobs: "Priprema za prijenos <strong>%{count}</strong> blobova..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ hr:
         what_to_do:
           use_latest: "Koristite samo kod iz najnovije e-poruke: svaki novi zahtjev zamjenjuje prethodni kod, a kod istječe 15 minuta nakon slanja"
           copy_exactly: "Kopirajte cijeli kod u obliku XXXXX-XXXXX, bez razmaka ili drugih znakova"
+      plc_kem_key_rejected:
+        title: "Novi poslužitelj odbio je ažuriranje PLC-a"
+        what_happened: "%{new_pds} odbio je ažuriranje PLC-a: ključ za šifriranje prostora u njemu nije odgovarao onome koji poslužitelj čuva za vaš račun. PLC imenik nije promijenjen — vaš je račun i dalje na %{old_pds}. Kôd za potvrdu je iskorišten, pa vam treba novi."
+        what_to_do:
+          contact_support: "Ako se to ponovi s novim kodom, obratite se na %{support_email}"
       plc_pre_submission_failure:
         title: "PLC ažuriranje nije moglo završiti"
         what_happened: "Ažuriranje PLC direktorija nije se moglo dovršiti, ali vaš je račun siguran. PLC direktorij nije promijenjen — vaš je račun i dalje na %{old_pds}."
@@ -816,6 +835,9 @@ hr:
       pds_connect_check: "Nije moguće povezati se s PDS-om. Provjerite URL."
       migration_not_found: "Migracija nije pronađena"
       password_required_short: "Lozinka je obavezna."
+      spaces_rescue_not_available: "Premještanje prostora nije dostupno za ovu migraciju."
+      spaces_rescue_started: "Prijavljeni ste na oba računa. Vaši se prostori premještaju; ova stranica pokazat će kad bude gotovo."
+      spaces_rescue_login_failed: "Prijava na %{server} nije uspjela: %{error}"
       reauth_success_plc_valid: "Ponovna autentifikacija uspješna! Vaš PLC token je još valjan — ponovni pokušaj PLC ažuriranja sada."
       reauth_success_plc_requested: "Ponovna autentifikacija uspješna! Novi PLC token je zatražen — provjerite e-poštu od %{pds}."
       reauth_success_plc_failed: "Ponovna autentifikacija uspješna, ali automatski zahtjev za PLC token nije uspio (%{error}). Možete ga zatražiti ručno kroz postavke vašeg starog pružatelja PDS-a, zatim ga unesite ispod."

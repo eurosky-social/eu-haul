@@ -355,6 +355,20 @@ lt:
       missing_files_detail: "Jie automatiškai bandomi dar kartą fone, taip pat ir po perkėlimo pabaigos, o pabandyti galite ir dabar. Galite tęsti perkėlimą; paveikti vaizdai ar vaizdo įrašai atrodys sugadinti, kol failai nebus gauti."
       missing_files_completed: "Jūsų perkėlimas baigtas, tačiau šie failai vis dar perkeliami fone. Paveikti vaizdai ar vaizdo įrašai atrodo sugadinti, kol jie nebus gauti. Taip pat galite pabandyti dar kartą dabar. NEKEISKITE naujos paskyros slaptažodžio, kol negausite mūsų galutinio el. laiško, patvirtinančio, kad gauti visi failai — ankstesnis pakeitimas nutraukia perkėlimą."
       missing_files_daily_limit: "%{server} per dieną priima tik ribotą failų skaičių vienai paskyrai, todėl bandymas dabar būtų atmestas. Likę failai bus išsiųsti automatiškai nuo %{time}."
+      spaces_moving_title: "Perkeliamos jūsų erdvės"
+      spaces_moving_detail: "%{count} erdvės: jų nustatymai, jūsų įrašai jose ir jų failai."
+      spaces_moved_label: "Perkeltos erdvės"
+      space_files_label: "Erdvių failai"
+      destination_only_spaces_title: "Erdvės tik %{server}: %{count}"
+      destination_only_spaces_detail: "Jūsų paskyra %{server} vis dar turi šias erdves iš anksčiau, o jūsų paskyra %{old_server} jų neturi. Šis perkėlimas jas palieka tokias, kokios yra."
+      spaces_rescue_title: "Liko erdvių %{old_server}?"
+      spaces_rescue_detail: "Jei prieš perkėlimą naudojote atproto erdves, kai kurios gali vis dar būti %{old_server}. Vieną kartą prisijunkite prie abiejų paskyrų ir nukopijuosime erdves, kurių naujoji paskyra dar neturi. Jau turimos erdvės paliekamos tokios, kokios yra. Jūsų slaptažodžiai nesaugomi."
+      spaces_rescue_old_password: "Senosios paskyros slaptažodis (%{old_server})"
+      spaces_rescue_new_password: "Naujosios paskyros slaptažodis (%{server})"
+      spaces_rescue_submit: "Perkelti mano erdves"
+      spaces_rescue_running: "Perkeliamos likusios erdvės…"
+      spaces_rescue_done: "Perkeltos erdvės: %{moved}. Jau %{server}: %{skipped}."
+      spaces_rescue_failed: "Erdvių perkelti nepavyko: %{error}"
       preparing_blobs: "Ruošiamasi perkelti <strong>%{count}</strong> blob..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ lt:
         what_to_do:
           use_latest: "Naudokite tik naujausio el. laiško kodą: kiekviena nauja užklausa pakeičia ankstesnį kodą, o kodas nustoja galioti praėjus 15 minučių nuo išsiuntimo"
           copy_exactly: "Nukopijuokite visą kodą XXXXX-XXXXX forma, be tarpų ir kitų simbolių"
+      plc_kem_key_rejected:
+        title: "Naujasis serveris atmetė PLC atnaujinimą"
+        what_happened: "%{new_pds} atmetė PLC atnaujinimą: jame esantis erdvių (spaces) šifravimo raktas nesutapo su tuo, kurį serveris saugo jūsų paskyrai. PLC katalogas nepakeistas — jūsų paskyra vis dar yra %{old_pds}. Patvirtinimo kodas panaudotas, todėl jums reikia naujo."
+        what_to_do:
+          contact_support: "Jei tai pasikartos su nauju kodu, susisiekite su %{support_email}"
       plc_pre_submission_failure:
         title: "PLC atnaujinimo užbaigti nepavyko"
         what_happened: "PLC katalogo atnaujinimo užbaigti nepavyko, tačiau jūsų paskyra saugi. PLC katalogas nepakeistas — jūsų paskyra vis dar yra %{old_pds}."
@@ -816,6 +835,9 @@ lt:
       pds_connect_check: "Nepavyko prisijungti prie PDS. Patikrinkite URL."
       migration_not_found: "Perkėlimas nerastas"
       password_required_short: "Slaptažodis yra privalomas."
+      spaces_rescue_not_available: "Erdvių perkėlimas šiai migracijai negalimas."
+      spaces_rescue_started: "Prisijungta prie abiejų paskyrų. Jūsų erdvės perkeliamos; šiame puslapyje matysite, kai bus baigta."
+      spaces_rescue_login_failed: "Nepavyko prisijungti prie %{server}: %{error}"
       reauth_success_plc_valid: "Pakartotinė autentifikacija sėkminga! Jūsų PLC žetonas dar galioja — kartojamas PLC atnaujinimas."
       reauth_success_plc_requested: "Pakartotinė autentifikacija sėkminga! Naujas PLC žetonas paprašytas — patikrinkite el. paštą nuo %{pds}."
       reauth_success_plc_failed: "Pakartotinė autentifikacija sėkminga, bet automatiškai paprašyti PLC žetono nepavyko (%{error}). Galite paprašyti rankiniu būdu per senojo PDS teikėjo nustatymus, tada įveskite jį žemiau."

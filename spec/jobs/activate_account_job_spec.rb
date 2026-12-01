@@ -101,7 +101,7 @@ RSpec.describe ActivateAccountJob, type: :job do
   # with the new-PDS session.
   context 'when only space files are missing at completion' do
     before do
-      migration.merge_progress!('failed_space_blobs' => [{ 'space' => 'at://x/space/a/b', 'cid' => 'bafys' }])
+      migration.merge_progress!('failed_space_blobs' => [{ 'space' => 'at:space/x/a/b', 'cid' => 'bafys' }])
     end
 
     it 'keeps the new-PDS session and schedules the background retry' do
@@ -113,7 +113,7 @@ RSpec.describe ActivateAccountJob, type: :job do
   end
 
   describe 're-syncing spaces before activation' do
-    let(:space) { "at://#{migration.did}/space/com.example.forum/general" }
+    let(:space) { "at:space/#{migration.did}/com.example.forum/general" }
     let(:transfer) { instance_double(SpaceTransferService) }
     let(:calls) { [] }
 

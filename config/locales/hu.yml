@@ -355,6 +355,20 @@ hu:
       missing_files_detail: "A rendszer automatikusan újrapróbálja őket a háttérben, a költöztetés befejezése után is, és Ön most is újrapróbálhatja. Folytathatja a költöztetést; az érintett képek vagy videók hibásnak látszanak, amíg a fájlok meg nem érkeznek."
       missing_files_completed: "A költöztetése befejeződött, de ezek a fájlok még átvitel alatt állnak a háttérben. Az érintett képek vagy videók hibásnak látszanak, amíg meg nem érkeznek. Most is újrapróbálhatja őket. NE változtassa meg az új fiókja jelszavát, amíg meg nem kapja a záró e-mailünket, amely megerősíti, hogy minden fájl megérkezett — a korábbi módosítás megszakítja az átvitelt."
       missing_files_daily_limit: "A(z) %{server} fiókonként naponta csak korlátozott számú fájlt fogad, ezért egy újabb próbálkozást most elutasítana. A többi fájlt a rendszer %{time} időponttól automatikusan elküldi."
+      spaces_moving_title: "A tereid áthelyezése"
+      spaces_moving_detail: "%{count} tér: a beállításaik, a bennük lévő bejegyzéseid és a fájljaik."
+      spaces_moved_label: "Áthelyezett terek"
+      space_files_label: "Terek fájljai"
+      destination_only_spaces_title: "Csak a(z) %{server} szerveren lévő terek: %{count}"
+      destination_only_spaces_detail: "A fiókod a(z) %{server} szerveren még korábbról őrzi ezeket a tereket, a(z) %{old_server} szerveren lévő fiókodban viszont nincsenek meg. Ez az áthelyezés változatlanul hagyja őket."
+      spaces_rescue_title: "Maradtak terek a(z) %{old_server} szerveren?"
+      spaces_rescue_detail: "Ha az áthelyezés előtt atproto tereket használtál, némelyik még a(z) %{old_server} szerveren lehet. Jelentkezz be egyszer mindkét fiókba, és átmásoljuk azokat a tereket, amelyek az új fiókodban még nincsenek meg. A már meglévőket változatlanul hagyjuk. A jelszavaidat nem tároljuk."
+      spaces_rescue_old_password: "A régi fiókod jelszava (%{old_server})"
+      spaces_rescue_new_password: "Az új fiókod jelszava (%{server})"
+      spaces_rescue_submit: "Tereim áthelyezése"
+      spaces_rescue_running: "A hátramaradt terek áthelyezése…"
+      spaces_rescue_done: "Áthelyezett terek: %{moved}. Már a(z) %{server} szerveren: %{skipped}."
+      spaces_rescue_failed: "A tereket nem sikerült áthelyezni: %{error}"
       preparing_blobs: "<strong>%{count}</strong> blob átvitelének előkészítése..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ hu:
         what_to_do:
           use_latest: "Csak a legújabb e-mailben kapott kódot használja: minden új kérés lecseréli az előző kódot, és egy kód az elküldése után 15 perccel lejár"
           copy_exactly: "A teljes kódot másolja ki XXXXX-XXXXX alakban, szóközök és egyéb karakterek nélkül"
+      plc_kem_key_rejected:
+        title: "Az új szerver elutasította a PLC-frissítést"
+        what_happened: "A(z) %{new_pds} elutasította a PLC-frissítést: a benne lévő terek (spaces) titkosítási kulcsa nem egyezett azzal, amelyet a fiókodhoz tárol. A PLC-könyvtár nem változott — a fiókod továbbra is a(z) %{old_pds} szerveren van. A megerősítő kódot felhasználtuk, ezért újra van szükséged."
+        what_to_do:
+          contact_support: "Ha új kóddal is újra előfordul, írj ide: %{support_email}"
       plc_pre_submission_failure:
         title: "A PLC frissítés nem fejeződhetett be"
         what_happened: "A PLC könyvtár frissítése nem fejeződhetett be, de a fiókja biztonságban van. A PLC könyvtár nem változott — a fiókja továbbra is a(z) %{old_pds} szerveren van."
@@ -816,6 +835,9 @@ hu:
       pds_connect_check: "Nem sikerült csatlakozni a PDS-hez. Kérem, ellenőrizze az URL-t."
       migration_not_found: "Migráció nem található"
       password_required_short: "A jelszó megadása kötelező."
+      spaces_rescue_not_available: "A terek áthelyezése ennél a migrációnál nem érhető el."
+      spaces_rescue_started: "Bejelentkeztél mindkét fiókba. A tereid áthelyezése folyamatban; ez az oldal mutatja, ha kész."
+      spaces_rescue_login_failed: "Sikertelen bejelentkezés ide: %{server}: %{error}"
       reauth_success_plc_valid: "Újrahitelesítés sikeres! A PLC tokenje még érvényes — a PLC frissítés újrapróbálása most."
       reauth_success_plc_requested: "Újrahitelesítés sikeres! Új PLC tokent kértünk — ellenőrizze e-mailjeit a(z) %{pds} szervertől."
       reauth_success_plc_failed: "Újrahitelesítés sikeres, de az automatikus PLC token kérés nem sikerült (%{error}). Kérheti kézzel a régi PDS-szolgáltató beállításain keresztül, majd adja meg alább."

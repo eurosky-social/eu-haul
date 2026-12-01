@@ -355,6 +355,20 @@ sl:
       missing_files_detail: "V ozadju se samodejno znova poskušajo, tudi po zaključku selitve, in lahko jih poskusite zdaj. S selitvijo lahko nadaljujete; prizadete slike ali videoposnetki so videti pokvarjeni, dokler datoteke ne prispejo."
       missing_files_completed: "Vaša selitev je zaključena, vendar se te datoteke še prenašajo v ozadju. Prizadete slike ali videoposnetki so videti pokvarjeni, dokler ne prispejo. Lahko jih poskusite tudi zdaj. NE spreminjajte gesla novega računa, dokler ne prejmete našega zaključnega e-sporočila, ki potrjuje, da so prispele vse datoteke — zgodnejša sprememba prekine prenos."
       missing_files_daily_limit: "%{server} sprejme le omejeno število datotek na račun na dan, zato bi bil nov poskus zdaj zavrnjen. Preostale datoteke bodo samodejno poslane od %{time} naprej."
+      spaces_moving_title: "Selitev vaših prostorov"
+      spaces_moving_detail: "%{count} prostorov: njihove nastavitve, vaši zapisi v njih in njihove datoteke."
+      spaces_moved_label: "Preseljeni prostori"
+      space_files_label: "Datoteke v prostorih"
+      destination_only_spaces_title: "Prostori samo na %{server}: %{count}"
+      destination_only_spaces_detail: "Vaš račun na %{server} ima te prostore še od prej, vaš račun na %{old_server} pa jih nima. Ta selitev jih pusti takšne, kot so."
+      spaces_rescue_title: "So prostori ostali na %{old_server}?"
+      spaces_rescue_detail: "Če ste pred selitvijo uporabljali prostore atproto, so nekateri morda še na %{old_server}. Enkrat se prijavite v oba računa in kopirali bomo prostore, ki jih novi račun še nima. Prostori, ki jih novi račun že ima, ostanejo nespremenjeni. Vaših gesel ne shranjujemo."
+      spaces_rescue_old_password: "Geslo starega računa (%{old_server})"
+      spaces_rescue_new_password: "Geslo novega računa (%{server})"
+      spaces_rescue_submit: "Preseli moje prostore"
+      spaces_rescue_running: "Seljenje preostalih prostorov…"
+      spaces_rescue_done: "Preseljeni prostori: %{moved}. Že na %{server}: %{skipped}."
+      spaces_rescue_failed: "Prostorov ni bilo mogoče preseliti: %{error}"
       preparing_blobs: "Priprava <strong>%{count}</strong> blobov za prenos..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ sl:
         what_to_do:
           use_latest: "Uporabite samo kodo iz najnovejše e-pošte: vsaka nova zahteva nadomesti prejšnjo kodo, koda pa poteče 15 minut po pošiljanju"
           copy_exactly: "Kopirajte celotno kodo v obliki XXXXX-XXXXX, brez presledkov ali drugih znakov"
+      plc_kem_key_rejected:
+        title: "Novi strežnik je zavrnil posodobitev PLC"
+        what_happened: "%{new_pds} je zavrnil posodobitev PLC: ključ za šifriranje prostorov v njej se ni ujemal s tistim, ki ga strežnik hrani za vaš račun. Imenik PLC se ni spremenil — vaš račun je še vedno na %{old_pds}. Potrditvena koda je bila porabljena, zato potrebujete novo."
+        what_to_do:
+          contact_support: "Če se to ponovi z novo kodo, pišite na %{support_email}"
       plc_pre_submission_failure:
         title: "Posodobitve PLC ni bilo mogoče dokončati"
         what_happened: "Posodobitve imenika PLC ni bilo mogoče dokončati, vendar je vaš račun varen. Imenik PLC se ni spremenil — vaš račun je še vedno na %{old_pds}."
@@ -816,6 +835,9 @@ sl:
       pds_connect_check: "Povezave s PDS ni bilo mogoče vzpostaviti. Prosimo, preverite URL."
       migration_not_found: "Selitev ni bila najdena"
       password_required_short: "Geslo je obvezno."
+      spaces_rescue_not_available: "Seljenje prostorov za to selitev ni na voljo."
+      spaces_rescue_started: "Prijavljeni ste v oba računa. Vaši prostori se selijo; ta stran bo pokazala, ko bo končano."
+      spaces_rescue_login_failed: "Prijava v %{server} ni uspela: %{error}"
       reauth_success_plc_valid: "Ponovna avtentikacija uspešna! Vaš žeton PLC je še vedno veljaven — posodobitev PLC se ponavlja zdaj."
       reauth_success_plc_requested: "Ponovna avtentikacija uspešna! Nov žeton PLC je bil zahtevan — preverite e-pošto od %{pds}."
       reauth_success_plc_failed: "Ponovna avtentikacija uspešna, vendar žetona PLC ni bilo mogoče samodejno zahtevati (%{error}). Zahtevate ga lahko ročno prek nastavitev starega ponudnika PDS in ga nato vnesete spodaj."

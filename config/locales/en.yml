@@ -355,6 +355,20 @@ en:
       missing_files_detail: "They are retried automatically in the background, also after the migration has completed, and you can retry them now. You can continue with the migration; affected images or videos look broken until the files have arrived."
       missing_files_completed: "Your migration is complete, but these files are still being transferred in the background. Affected images or videos look broken until they have arrived. You can also retry them now. Do NOT change the password of your new account until you receive our final email confirming that all files have arrived — changing it earlier cuts off the transfer."
       missing_files_daily_limit: "%{server} accepts only a limited number of files per account each day, so a retry now would be refused. The remaining files are sent automatically from %{time}."
+      spaces_moving_title: "Moving your spaces"
+      spaces_moving_detail: "%{count} spaces: their settings, your records in them and their files."
+      spaces_moved_label: "Spaces moved"
+      space_files_label: "Space files"
+      destination_only_spaces_title: "Spaces only on %{server}: %{count}"
+      destination_only_spaces_detail: "Your account on %{server} still has these spaces from before, and your account on %{old_server} doesn't. This move leaves them as they are."
+      spaces_rescue_title: "Spaces left on %{old_server}?"
+      spaces_rescue_detail: "If you used atproto spaces before this move, some may still be on %{old_server}. Sign in to both accounts once and we copy over the spaces your new account doesn't have yet. Spaces your new account already has are left as they are. Your passwords are not stored."
+      spaces_rescue_old_password: "Password of your old account (%{old_server})"
+      spaces_rescue_new_password: "Password of your new account (%{server})"
+      spaces_rescue_submit: "Move my spaces"
+      spaces_rescue_running: "Moving the spaces left behind…"
+      spaces_rescue_done: "Spaces moved: %{moved}. Already on %{server}: %{skipped}."
+      spaces_rescue_failed: "The spaces could not be moved: %{error}"
       preparing_blobs: "Preparing to transfer <strong>%{count}</strong> blobs..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ en:
         what_to_do:
           use_latest: "Use only the code from the most recent email: each new request replaces the previous code, and a code expires 15 minutes after it is sent"
           copy_exactly: "Copy the whole code in the form XXXXX-XXXXX, without spaces or other characters"
+      plc_kem_key_rejected:
+        title: "New server refused the PLC update"
+        what_happened: "%{new_pds} refused the PLC update: the spaces encryption key in it did not match the one it holds for your account. The PLC directory was not changed — your account is still on %{old_pds}. The confirmation code has been used, so you need a new one."
+        what_to_do:
+          contact_support: "If it happens again with a new code, contact %{support_email}"
       plc_pre_submission_failure:
         title: "PLC update could not complete"
         what_happened: "The PLC directory update could not be completed, but your account is safe. The PLC directory was not changed — your account is still on %{old_pds}."
@@ -816,6 +835,9 @@ en:
       pds_connect_check: "Could not connect to PDS. Please check the URL."
       migration_not_found: "Migration not found"
       password_required_short: "Password is required."
+      spaces_rescue_not_available: "Moving spaces is not available for this migration."
+      spaces_rescue_started: "Signed in to both accounts. Your spaces are being moved; this page shows when it is done."
+      spaces_rescue_login_failed: "Sign-in to %{server} failed: %{error}"
       reauth_success_plc_valid: "Re-authenticated successfully! Your PLC token is still valid — retrying the PLC update now."
       reauth_success_plc_requested: "Re-authenticated successfully! A new PLC token has been requested — check your email from %{pds}."
       reauth_success_plc_failed: "Re-authenticated successfully, but could not request PLC token automatically (%{error}). You can request one manually through your old PDS provider's settings, then enter it below."

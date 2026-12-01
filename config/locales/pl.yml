@@ -355,6 +355,20 @@ pl:
       missing_files_detail: "Są automatycznie ponawiane w tle, także po zakończeniu migracji, i możesz ponowić je teraz. Możesz kontynuować migrację; dotknięte obrazy lub filmy będą wyglądać na uszkodzone, dopóki pliki nie dotrą."
       missing_files_completed: "Twoja migracja została zakończona, ale te pliki są nadal przenoszone w tle. Dotknięte obrazy lub filmy wyglądają na uszkodzone, dopóki nie dotrą. Możesz też ponowić je teraz. NIE zmieniaj hasła do nowego konta, dopóki nie otrzymasz naszego końcowego e-maila potwierdzającego, że wszystkie pliki dotarły — wcześniejsza zmiana przerywa przenoszenie."
       missing_files_daily_limit: "%{server} przyjmuje tylko ograniczoną liczbę plików na konto dziennie, więc ponowna próba zostałaby teraz odrzucona. Pozostałe pliki zostaną wysłane automatycznie od %{time}."
+      spaces_moving_title: "Przenoszenie Twoich przestrzeni"
+      spaces_moving_detail: "%{count} przestrzeni: ich ustawienia, Twoje wpisy w nich i ich pliki."
+      spaces_moved_label: "Przeniesione przestrzenie"
+      space_files_label: "Pliki w przestrzeniach"
+      destination_only_spaces_title: "Przestrzenie tylko na %{server}: %{count}"
+      destination_only_spaces_detail: "Twoje konto na %{server} wciąż ma te przestrzenie z wcześniej, a Twoje konto na %{old_server} ich nie ma. Ta przeprowadzka zostawia je bez zmian."
+      spaces_rescue_title: "Zostały przestrzenie na %{old_server}?"
+      spaces_rescue_detail: "Jeśli przed przeprowadzką korzystałeś z przestrzeni atproto, niektóre mogą wciąż być na %{old_server}. Zaloguj się raz na oba konta, a skopiujemy przestrzenie, których nowe konto jeszcze nie ma. Te, które nowe konto już ma, zostaną bez zmian. Nie przechowujemy Twoich haseł."
+      spaces_rescue_old_password: "Hasło starego konta (%{old_server})"
+      spaces_rescue_new_password: "Hasło nowego konta (%{server})"
+      spaces_rescue_submit: "Przenieś moje przestrzenie"
+      spaces_rescue_running: "Przenoszenie pozostawionych przestrzeni…"
+      spaces_rescue_done: "Przeniesione przestrzenie: %{moved}. Już na %{server}: %{skipped}."
+      spaces_rescue_failed: "Nie udało się przenieść przestrzeni: %{error}"
       preparing_blobs: "Przygotowywanie do transferu <strong>%{count}</strong> blobów..."
 
       # Download/backup progress
@@ -608,6 +622,11 @@ pl:
         what_to_do:
           use_latest: "Użyj tylko kodu z najnowszego e-maila: każde nowe zamówienie zastępuje poprzedni kod, a kod wygasa 15 minut po wysłaniu"
           copy_exactly: "Skopiuj cały kod w postaci XXXXX-XXXXX, bez spacji i innych znaków"
+      plc_kem_key_rejected:
+        title: "Nowy serwer odrzucił aktualizację PLC"
+        what_happened: "%{new_pds} odrzucił aktualizację PLC: klucz szyfrowania przestrzeni (spaces) w niej nie zgadzał się z kluczem, który serwer przechowuje dla Twojego konta. Katalog PLC nie został zmieniony — Twoje konto nadal jest na %{old_pds}. Kod potwierdzający został zużyty, więc potrzebujesz nowego."
+        what_to_do:
+          contact_support: "Jeśli to się powtórzy z nowym kodem, skontaktuj się z %{support_email}"
       plc_pre_submission_failure:
         title: "Nie udało się ukończyć aktualizacji PLC"
         what_happened: "Nie udało się ukończyć aktualizacji katalogu PLC, ale Twoje konto jest bezpieczne. Katalog PLC nie został zmieniony — Twoje konto nadal jest na %{old_pds}."
@@ -816,6 +835,9 @@ pl:
       pds_connect_check: "Nie udało się połączyć z PDS. Proszę sprawdzić adres URL."
       migration_not_found: "Migracja nie została znaleziona"
       password_required_short: "Hasło jest wymagane."
+      spaces_rescue_not_available: "Przenoszenie przestrzeni nie jest dostępne dla tej migracji."
+      spaces_rescue_started: "Zalogowano na oba konta. Twoje przestrzenie są przenoszone; ta strona pokaże, gdy skończymy."
+      spaces_rescue_login_failed: "Logowanie na %{server} nie powiodło się: %{error}"
       reauth_success_plc_valid: "Ponowne uwierzytelnianie zakończone pomyślnie! Twój token PLC jest nadal ważny — ponawiamy aktualizację PLC."
       reauth_success_plc_requested: "Ponowne uwierzytelnianie zakończone pomyślnie! Zamówiono nowy token PLC — sprawdź pocztę e-mail od %{pds}."
       reauth_success_plc_failed: "Ponowne uwierzytelnianie zakończone pomyślnie, ale nie udało się automatycznie zamówić tokena PLC (%{error}). Możesz zamówić go ręcznie w ustawieniach starego dostawcy PDS, a następnie wpisać poniżej."

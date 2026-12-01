@@ -241,7 +241,7 @@ RSpec.describe RetryFailedBlobsJob, type: :job do
   # against the same quota. They come from the copies kept by the spaces
   # stage, as the old session that could download them may be gone.
   describe 'space files left by the quota' do
-    let(:space) { "at://#{migration.did}/space/com.example.forum/general" }
+    let(:space) { "at:space/#{migration.did}/com.example.forum/general" }
     let(:files_dir) { SpaceTransferService.files_dir(migration) }
     let(:kept) { files_dir.join('bafyspace1').to_s }
     let(:reset_at) { 8.hours.from_now.change(usec: 0) }
