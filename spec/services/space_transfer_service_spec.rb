@@ -4,8 +4,8 @@ require 'rails_helper'
 
 RSpec.describe SpaceTransferService do
   let(:did) { "did:plc:transfer#{SecureRandom.hex(4)}" }
-  let(:own_space) { "at://#{did}/space/com.example.forum/general" }
-  let(:other_space) { 'at://did:plc:someoneelse/space/com.example.forum/main' }
+  let(:own_space) { "at:space/#{did}/com.example.forum/general" }
+  let(:other_space) { 'at:space/did:plc:someoneelse/com.example.forum/main' }
   let(:migration) do
     Migration.create!(
       email: 'test@example.com',

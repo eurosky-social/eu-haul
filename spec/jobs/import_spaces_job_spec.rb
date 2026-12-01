@@ -4,7 +4,7 @@ require 'rails_helper'
 
 RSpec.describe ImportSpacesJob, type: :job do
   let(:did) { "did:plc:spacesjob#{SecureRandom.hex(4)}" }
-  let(:space) { "at://#{did}/space/com.example.forum/general" }
+  let(:space) { "at:space/#{did}/com.example.forum/general" }
   let(:migration) do
     Migration.create!(
       email: 'test@example.com',

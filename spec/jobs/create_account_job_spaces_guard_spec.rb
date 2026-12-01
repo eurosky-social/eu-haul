@@ -21,7 +21,7 @@ RSpec.describe CreateAccountJob, 'spaces guard' do
     )
   end
   let(:goat) { instance_double(GoatService) }
-  let(:space) { "at://#{migration.did}/space/com.example.forum/general" }
+  let(:space) { "at:space/#{migration.did}/com.example.forum/general" }
 
   before do
     allow(GoatService).to receive(:new).with(migration).and_return(goat)
