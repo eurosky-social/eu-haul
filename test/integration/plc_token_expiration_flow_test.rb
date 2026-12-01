@@ -98,6 +98,8 @@ class PlcTokenExpirationFlowTest < ActionDispatch::IntegrationTest
     service.stubs(:get_recommended_plc_operation).returns('/tmp/unsigned.json')
     service.stubs(:sign_plc_operation).returns('/tmp/signed.json')
     service.stubs(:submit_plc_operation)
+    # The DID document check after submitting (KEM key)
+    GoatService.stubs(:plc_document_data).returns({ 'verificationMethods' => {} })
     GoatService.stubs(:new).returns(service)
     File.stubs(:read).returns('{"rotationKeys": []}')
 
