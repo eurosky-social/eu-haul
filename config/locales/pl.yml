@@ -608,6 +608,11 @@ pl:
         what_to_do:
           use_latest: "Użyj tylko kodu z najnowszego e-maila: każde nowe zamówienie zastępuje poprzedni kod, a kod wygasa 15 minut po wysłaniu"
           copy_exactly: "Skopiuj cały kod w postaci XXXXX-XXXXX, bez spacji i innych znaków"
+      plc_kem_key_rejected:
+        title: "Nowy serwer odrzucił aktualizację PLC"
+        what_happened: "%{new_pds} odrzucił aktualizację PLC: klucz szyfrowania przestrzeni (spaces) w niej nie zgadzał się z kluczem, który serwer przechowuje dla Twojego konta. Katalog PLC nie został zmieniony — Twoje konto nadal jest na %{old_pds}. Kod potwierdzający został zużyty, więc potrzebujesz nowego."
+        what_to_do:
+          contact_support: "Jeśli to się powtórzy z nowym kodem, skontaktuj się z %{support_email}"
       plc_pre_submission_failure:
         title: "Nie udało się ukończyć aktualizacji PLC"
         what_happened: "Nie udało się ukończyć aktualizacji katalogu PLC, ale Twoje konto jest bezpieczne. Katalog PLC nie został zmieniony — Twoje konto nadal jest na %{old_pds}."

@@ -2004,6 +2004,16 @@ class GoatService
     NETWORK_ERRORS.any? { |klass| error.is_a?(klass) }
   end
 
+  # The current DID document data in PLC ({ 'verificationMethods' => ...,
+  # 'rotationKeys' => ..., 'alsoKnownAs' => ..., 'services' => ... })
+  def self.plc_document_data(did)
+    plc_host = ENV.fetch('ATP_PLC_HOST', 'https://plc.directory')
+    response = HTTParty.get("#{plc_host}/#{did}/data", timeout: 15)
+    raise NetworkError, "PLC answered #{response.code} for #{did}/data" unless response.success?
+
+    JSON.parse(response.body)
+  end
+
   # Get the PDS host for a given DID by querying the PLC directory
   def self.resolve_did_to_pds(did, deadline: nil)
     Rails.logger.info("Resolving DID to PDS: #{did}")

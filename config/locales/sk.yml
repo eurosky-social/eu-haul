@@ -608,6 +608,11 @@ sk:
         what_to_do:
           use_latest: "Použite iba kód z najnovšieho e-mailu: každá nová žiadosť nahradí predchádzajúci kód a kód vyprší 15 minút po odoslaní"
           copy_exactly: "Skopírujte celý kód v tvare XXXXX-XXXXX, bez medzier a iných znakov"
+      plc_kem_key_rejected:
+        title: "Nový server odmietol aktualizáciu PLC"
+        what_happened: "%{new_pds} odmietol aktualizáciu PLC: šifrovací kľúč pre priestory v nej nezodpovedal kľúču, ktorý pre váš účet uchováva. Adresár PLC sa nezmenil — váš účet je stále na %{old_pds}. Potvrdzovací kód bol použitý, takže potrebujete nový."
+        what_to_do:
+          contact_support: "Ak sa to s novým kódom stane znova, kontaktujte %{support_email}"
       plc_pre_submission_failure:
         title: "Aktualizáciu PLC sa nepodarilo dokončiť"
         what_happened: "Aktualizáciu adresára PLC sa nepodarilo dokončiť, ale váš účet je v bezpečí. Adresár PLC sa nezmenil — váš účet je stále na %{old_pds}."

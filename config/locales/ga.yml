@@ -608,6 +608,11 @@ ga:
         what_to_do:
           use_latest: "Ná húsáid ach an cód ón ríomhphost is déanaí: cuireann gach iarratas nua an cód roimhe sin ar ceal, agus téann cód in éag 15 nóiméad tar éis a sheolta"
           copy_exactly: "Cóipeáil an cód iomlán san fhoirm XXXXX-XXXXX, gan spásanna ná carachtair eile"
+      plc_kem_key_rejected:
+        title: "Dhiúltaigh an freastalaí nua don nuashonrú PLC"
+        what_happened: "Dhiúltaigh %{new_pds} don nuashonrú PLC: níor mheaitseáil an eochair chriptithe spásanna ann leis an gceann atá aige do do chuntas. Níor athraíodh an t-eolaire PLC — tá do chuntas fós ar %{old_pds}. Úsáideadh an cód deimhnithe, mar sin tá ceann nua ag teastáil uait."
+        what_to_do:
+          contact_support: "Má tharlaíonn sé arís le cód nua, déan teagmháil le %{support_email}"
       plc_pre_submission_failure:
         title: "Níorbh fhéidir an nuashonrú PLC a chríochnú"
         what_happened: "Níorbh fhéidir nuashonrú an eolaire PLC a chríochnú, ach tá do chuntas slán. Níor athraíodh an t-eolaire PLC — tá do chuntas fós ar %{old_pds}."

@@ -608,6 +608,11 @@ da:
         what_to_do:
           use_latest: "Brug kun koden fra den nyeste e-mail: hver ny anmodning erstatter den forrige kode, og en kode udløber 15 minutter efter, at den er sendt"
           copy_exactly: "Kopiér hele koden i formen XXXXX-XXXXX, uden mellemrum eller andre tegn"
+      plc_kem_key_rejected:
+        title: "Den nye server afviste PLC-opdateringen"
+        what_happened: "%{new_pds} afviste PLC-opdateringen: krypteringsnøglen til spaces i den matchede ikke den, serveren har for din konto. PLC-registret blev ikke ændret — din konto er stadig på %{old_pds}. Bekræftelseskoden er brugt, så du skal have en ny."
+        what_to_do:
+          contact_support: "Hvis det sker igen med en ny kode, så kontakt %{support_email}"
       plc_pre_submission_failure:
         title: "PLC-opdateringen kunne ikke gennemføres"
         what_happened: "Opdateringen af PLC-kataloget kunne ikke gennemføres, men din konto er sikker. PLC-kataloget blev ikke ændret — din konto ligger stadig på %{old_pds}."

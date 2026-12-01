@@ -608,6 +608,11 @@ sv:
         what_to_do:
           use_latest: "Använd bara koden från det senaste mejlet: varje ny begäran ersätter den tidigare koden, och en kod går ut 15 minuter efter att den skickats"
           copy_exactly: "Kopiera hela koden i formen XXXXX-XXXXX, utan mellanslag eller andra tecken"
+      plc_kem_key_rejected:
+        title: "Den nya servern avvisade PLC-uppdateringen"
+        what_happened: "%{new_pds} avvisade PLC-uppdateringen: krypteringsnyckeln för spaces i den stämde inte med den servern har för ditt konto. PLC-katalogen ändrades inte — ditt konto finns fortfarande på %{old_pds}. Bekräftelsekoden har använts, så du behöver en ny."
+        what_to_do:
+          contact_support: "Om det händer igen med en ny kod, kontakta %{support_email}"
       plc_pre_submission_failure:
         title: "PLC-uppdateringen kunde inte slutföras"
         what_happened: "Uppdateringen av PLC-katalogen kunde inte slutföras, men ditt konto är säkert. PLC-katalogen har inte ändrats — ditt konto finns fortfarande på %{old_pds}."

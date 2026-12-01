@@ -90,6 +90,11 @@ module MigrationErrorHelper
     when /\APLC confirmation code not recognised/
       :plc_token_invalid
 
+    # The new PDS refused the operation's KEM key (UpdatePlcJob rescue)
+    #   "PLC update refused by the new PDS: the operation's KEM key ..."
+    when /\APLC update refused by the new PDS: the operation's KEM key/
+      :plc_kem_key_rejected
+
     # PLC OTP token expired or missing (UpdatePlcJob early-return checks)
     #   "PLC token has expired (expired at: ...). Please request a new token."
     #   "PLC token is missing. Please request a new token."
@@ -166,6 +171,8 @@ module MigrationErrorHelper
       plc_token_expired_context(migration)
     when :plc_token_invalid
       plc_token_invalid_context(migration)
+    when :plc_kem_key_rejected
+      plc_kem_key_rejected_context(migration)
     when :plc_pre_submission_failure
       plc_pre_submission_failure_context(migration)
     when :credentials_need_reauth
@@ -490,6 +497,32 @@ module MigrationErrorHelper
         t("plc_token_invalid.what_to_do.use_latest"),
         t("plc_token_invalid.what_to_do.copy_exactly"),
         t("plc_token_expired.what_to_do.data_safe")
+      ],
+      show_retry_button: false,
+      show_retry_info: false,
+      show_request_new_plc_token: true,
+      help_link: "/docs/troubleshooting#plc-token-expiration",
+      old_pds_host: migration.old_pds_host
+    }
+  end
+
+  # The new PDS refused the KEM key (spaces encryption key) in the signed PLC
+  # operation. Nothing reached PLC; a new code rebuilds the operation.
+  def self.plc_kem_key_rejected_context(migration)
+    support_email = ENV.fetch('SUPPORT_EMAIL', 'support@example.com')
+
+    {
+      severity: :warning,
+      icon: "⚠️",
+      title: t("plc_kem_key_rejected.title"),
+      what_happened: t("plc_kem_key_rejected.what_happened",
+                       new_pds: migration.new_pds_host, old_pds: migration.old_pds_host),
+      current_status: t("plc_pre_submission_failure.current_status"),
+      what_to_do: [
+        t("plc_pre_submission_failure.what_to_do.request_code", button: request_plc_token_label),
+        t("plc_pre_submission_failure.what_to_do.check_email", old_pds: PlcMailSender.display(migration.old_pds_host)),
+        t("plc_pre_submission_failure.what_to_do.submit_in_time"),
+        t("plc_kem_key_rejected.what_to_do.contact_support", support_email: support_email)
       ],
       show_retry_button: false,
       show_retry_info: false,

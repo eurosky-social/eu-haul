@@ -608,6 +608,11 @@ nl:
         what_to_do:
           use_latest: "Gebruik alleen de code uit de meest recente e-mail: elke nieuwe aanvraag vervangt de vorige code, en een code verloopt 15 minuten na verzending"
           copy_exactly: "Kopieer de volledige code in de vorm XXXXX-XXXXX, zonder spaties of andere tekens"
+      plc_kem_key_rejected:
+        title: "De nieuwe server heeft de PLC-update geweigerd"
+        what_happened: "%{new_pds} heeft de PLC-update geweigerd: de versleutelingssleutel voor spaces erin kwam niet overeen met de sleutel die de server voor je account heeft. De PLC-directory is niet gewijzigd — je account staat nog op %{old_pds}. De bevestigingscode is gebruikt, dus je hebt een nieuwe nodig."
+        what_to_do:
+          contact_support: "Gebeurt het opnieuw met een nieuwe code, neem dan contact op met %{support_email}"
       plc_pre_submission_failure:
         title: "PLC-update kon niet worden voltooid"
         what_happened: "De update van de PLC-catalogus kon niet worden voltooid, maar uw account is veilig. De PLC-catalogus is niet gewijzigd — uw account staat nog op %{old_pds}."

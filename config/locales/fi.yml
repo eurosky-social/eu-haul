@@ -608,6 +608,11 @@ fi:
         what_to_do:
           use_latest: "Käytä vain uusimman sähköpostin koodia: jokainen uusi pyyntö korvaa edellisen koodin, ja koodi vanhenee 15 minuuttia lähettämisen jälkeen"
           copy_exactly: "Kopioi koko koodi muodossa XXXXX-XXXXX ilman välilyöntejä tai muita merkkejä"
+      plc_kem_key_rejected:
+        title: "Uusi palvelin hylkäsi PLC-päivityksen"
+        what_happened: "%{new_pds} hylkäsi PLC-päivityksen: siinä ollut tilojen (spaces) salausavain ei vastannut avainta, jota palvelin säilyttää tilillesi. PLC-hakemistoa ei muutettu — tilisi on yhä palvelimella %{old_pds}. Vahvistuskoodi on käytetty, joten tarvitset uuden."
+        what_to_do:
+          contact_support: "Jos näin käy uudelleen uudella koodilla, ota yhteyttä: %{support_email}"
       plc_pre_submission_failure:
         title: "PLC-päivitystä ei voitu viimeistellä"
         what_happened: "PLC-hakemiston päivitystä ei voitu viimeistellä, mutta tilisi on turvassa. PLC-hakemistoa ei muutettu — tilisi on edelleen palvelimella %{old_pds}."

@@ -38,6 +38,8 @@ RSpec.describe UpdatePlcJob, type: :job do
     allow(Rails.logger).to receive(:warn)
     allow(Rails.logger).to receive(:error)
     allow(Rails.logger).to receive(:debug)
+    # The DID document check after submitting (KEM key); never fails the job
+    allow(GoatService).to receive(:plc_document_data).and_return({ 'verificationMethods' => {} })
   end
 
   describe '#perform' do

@@ -608,6 +608,11 @@ de:
         what_to_do:
           use_latest: "Verwenden Sie nur den Code aus der neuesten E-Mail: Jede neue Anforderung ersetzt den vorherigen Code, und ein Code läuft 15 Minuten nach dem Versand ab"
           copy_exactly: "Kopieren Sie den vollständigen Code in der Form XXXXX-XXXXX, ohne Leerzeichen oder andere Zeichen"
+      plc_kem_key_rejected:
+        title: "Der neue Server hat die PLC-Aktualisierung abgelehnt"
+        what_happened: "%{new_pds} hat die PLC-Aktualisierung abgelehnt: Der Verschlüsselungsschlüssel für Spaces darin stimmte nicht mit dem überein, den der Server für dein Konto hat. Das PLC-Verzeichnis wurde nicht geändert — dein Konto ist weiterhin auf %{old_pds}. Der Bestätigungscode ist verbraucht, du brauchst einen neuen."
+        what_to_do:
+          contact_support: "Wenn es mit einem neuen Code wieder passiert, wende dich an %{support_email}"
       plc_pre_submission_failure:
         title: "PLC-Aktualisierung konnte nicht abgeschlossen werden"
         what_happened: "Die Aktualisierung des PLC-Verzeichnisses konnte nicht abgeschlossen werden, aber Ihr Konto ist sicher. Das PLC-Verzeichnis wurde nicht geändert — Ihr Konto liegt weiterhin auf %{old_pds}."

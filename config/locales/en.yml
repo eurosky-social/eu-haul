@@ -608,6 +608,11 @@ en:
         what_to_do:
           use_latest: "Use only the code from the most recent email: each new request replaces the previous code, and a code expires 15 minutes after it is sent"
           copy_exactly: "Copy the whole code in the form XXXXX-XXXXX, without spaces or other characters"
+      plc_kem_key_rejected:
+        title: "New server refused the PLC update"
+        what_happened: "%{new_pds} refused the PLC update: the spaces encryption key in it did not match the one it holds for your account. The PLC directory was not changed — your account is still on %{old_pds}. The confirmation code has been used, so you need a new one."
+        what_to_do:
+          contact_support: "If it happens again with a new code, contact %{support_email}"
       plc_pre_submission_failure:
         title: "PLC update could not complete"
         what_happened: "The PLC directory update could not be completed, but your account is safe. The PLC directory was not changed — your account is still on %{old_pds}."

@@ -608,6 +608,11 @@ sl:
         what_to_do:
           use_latest: "Uporabite samo kodo iz najnovejše e-pošte: vsaka nova zahteva nadomesti prejšnjo kodo, koda pa poteče 15 minut po pošiljanju"
           copy_exactly: "Kopirajte celotno kodo v obliki XXXXX-XXXXX, brez presledkov ali drugih znakov"
+      plc_kem_key_rejected:
+        title: "Novi strežnik je zavrnil posodobitev PLC"
+        what_happened: "%{new_pds} je zavrnil posodobitev PLC: ključ za šifriranje prostorov v njej se ni ujemal s tistim, ki ga strežnik hrani za vaš račun. Imenik PLC se ni spremenil — vaš račun je še vedno na %{old_pds}. Potrditvena koda je bila porabljena, zato potrebujete novo."
+        what_to_do:
+          contact_support: "Če se to ponovi z novo kodo, pišite na %{support_email}"
       plc_pre_submission_failure:
         title: "Posodobitve PLC ni bilo mogoče dokončati"
         what_happened: "Posodobitve imenika PLC ni bilo mogoče dokončati, vendar je vaš račun varen. Imenik PLC se ni spremenil — vaš račun je še vedno na %{old_pds}."

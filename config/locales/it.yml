@@ -608,6 +608,11 @@ it:
         what_to_do:
           use_latest: "Usa solo il codice dell'e-mail più recente: ogni nuova richiesta sostituisce il codice precedente e un codice scade 15 minuti dopo l'invio"
           copy_exactly: "Copia il codice completo, nella forma XXXXX-XXXXX, senza spazi o altri caratteri"
+      plc_kem_key_rejected:
+        title: "Il nuovo server ha rifiutato l'aggiornamento PLC"
+        what_happened: "%{new_pds} ha rifiutato l'aggiornamento PLC: la chiave di cifratura degli spazi contenuta non corrispondeva a quella che conserva per il tuo account. La directory PLC non è stata modificata — il tuo account è ancora su %{old_pds}. Il codice di conferma è stato usato, quindi te ne serve uno nuovo."
+        what_to_do:
+          contact_support: "Se succede di nuovo con un nuovo codice, contatta %{support_email}"
       plc_pre_submission_failure:
         title: "Impossibile completare l'aggiornamento PLC"
         what_happened: "Non è stato possibile completare l'aggiornamento della directory PLC, ma il tuo account è al sicuro. La directory PLC non è stata modificata — il tuo account è ancora su %{old_pds}."

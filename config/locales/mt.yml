@@ -608,6 +608,11 @@ mt:
         what_to_do:
           use_latest: "Uża biss il-kodiċi mill-email l-aktar riċenti: kull talba ġdida tissostitwixxi l-kodiċi preċedenti, u kodiċi jiskadi 15-il minuta wara li jintbagħat"
           copy_exactly: "Ikkopja l-kodiċi sħiħ fil-forma XXXXX-XXXXX, mingħajr spazji jew karattri oħra"
+      plc_kem_key_rejected:
+        title: "Is-server il-ġdid irrifjuta l-aġġornament tal-PLC"
+        what_happened: "%{new_pds} irrifjuta l-aġġornament tal-PLC: iċ-ċavetta tal-kriptaġġ tal-ispazji fih ma qablitx ma' dik li għandu għall-kont tiegħek. Id-direttorju PLC ma nbidilx — il-kont tiegħek għadu fuq %{old_pds}. Il-kodiċi ta' konferma ntuża, għalhekk għandek bżonn wieħed ġdid."
+        what_to_do:
+          contact_support: "Jekk jerġa' jiġri b'kodiċi ġdid, ikkuntattja lil %{support_email}"
       plc_pre_submission_failure:
         title: "L-aġġornament PLC ma setax jitlesta"
         what_happened: "L-aġġornament tad-direttorju PLC ma setax jitlesta, iżda l-kont tiegħek huwa sigur. Id-direttorju PLC ma nbidilx — il-kont tiegħek għadu fuq %{old_pds}."

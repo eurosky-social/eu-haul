@@ -608,6 +608,11 @@ hu:
         what_to_do:
           use_latest: "Csak a legújabb e-mailben kapott kódot használja: minden új kérés lecseréli az előző kódot, és egy kód az elküldése után 15 perccel lejár"
           copy_exactly: "A teljes kódot másolja ki XXXXX-XXXXX alakban, szóközök és egyéb karakterek nélkül"
+      plc_kem_key_rejected:
+        title: "Az új szerver elutasította a PLC-frissítést"
+        what_happened: "A(z) %{new_pds} elutasította a PLC-frissítést: a benne lévő terek (spaces) titkosítási kulcsa nem egyezett azzal, amelyet a fiókodhoz tárol. A PLC-könyvtár nem változott — a fiókod továbbra is a(z) %{old_pds} szerveren van. A megerősítő kódot felhasználtuk, ezért újra van szükséged."
+        what_to_do:
+          contact_support: "Ha új kóddal is újra előfordul, írj ide: %{support_email}"
       plc_pre_submission_failure:
         title: "A PLC frissítés nem fejeződhetett be"
         what_happened: "A PLC könyvtár frissítése nem fejeződhetett be, de a fiókja biztonságban van. A PLC könyvtár nem változott — a fiókja továbbra is a(z) %{old_pds} szerveren van."

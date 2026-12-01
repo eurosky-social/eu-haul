@@ -13,7 +13,8 @@
 #   3. Gets recommended PLC operation from new PDS
 #   4. Injects user's rotation key into PLC operation (highest priority)
 #   5. Signs the PLC operation with old PDS using the token
-#   6. Submits the signed operation to PLC directory
+#   6. Submits the signed operation to PLC directory, then checks the DID
+#      document lists the new PDS's KEM key (#atproto_kem; recorded, logged)
 #   7. Clears the encrypted PLC token for security
 #   8. Advances to pending_activation
 #
@@ -163,6 +164,10 @@ class UpdatePlcJob < ApplicationJob
     migration.progress_data['plc_operation_submitted_at'] = Time.current.iso8601
     migration.save!
 
+    # Step 4b: Check the DID document now carries the KEM key. Never raises:
+    # the DID already points to the new PDS.
+    record_published_kem_key(migration)
+
     Rails.logger.info("SUCCESS: PLC operation submitted successfully for migration #{migration.token}")
     Rails.logger.info("DID #{migration.did} now points to new PDS: #{migration.new_pds_host}")
 
@@ -214,6 +219,13 @@ class UpdatePlcJob < ApplicationJob
               e.message.match?(/400 Bad Request.*Token is invalid/i)
           error_msg = "PLC confirmation code not recognised by your old PDS. Request a new code and enter it exactly as it appears in the newest email."
           migration.mark_failed!(error_msg, error_code: :plc_token_invalid)
+        elsif kem_key_rejected?(e)
+          # submitPlcOperation on the new PDS refused the KEM key in the
+          # signed operation (IncorrectKemKey). Signing used up the code;
+          # a fresh one builds the operation again from the new PDS's keys.
+          error_msg = "PLC update refused by the new PDS: the operation's KEM key did not match the key it holds " \
+                      "(#{e.message}). Request a new code to try again."
+          migration.mark_failed!(error_msg, error_code: :plc_kem_key_rejected)
         else
           error_msg = "PLC update failed (before submission) - #{e.message}"
           migration.mark_failed!(error_msg, error_code: :plc_pre_submission_failure)
@@ -236,6 +248,37 @@ class UpdatePlcJob < ApplicationJob
                       "#{migration.new_pds_host} supports spaces; the new PDS must publish it later")
   rescue StandardError => e
     Rails.logger.warn("Could not check the KEM key in the PLC operation for #{migration.token}: #{e.message}")
+  end
+
+  # submitPlcOperation's answers about the KEM key (XRPC error
+  # IncorrectKemKey): "Incorrect KEM key", "Operation would remove the KEM key"
+  def kem_key_rejected?(error)
+    error.message.match?(/IncorrectKemKey|Incorrect KEM key|would remove the KEM key/i)
+  end
+
+  # After submitting: whether the DID document in PLC lists #atproto_kem.
+  # Records plc_kem_key_published. When the operation carried the key and PLC
+  # doesn't show it, that is wrong and logged as an error. When the operation
+  # had none (account created on the new PDS before it gained spaces), the
+  # new PDS publishes the key itself once the account is active, at its own
+  # pace, so a missing key is expected here.
+  def record_published_kem_key(migration)
+    data = GoatService.plc_document_data(migration.did)
+    published = data.dig('verificationMethods', 'atproto_kem').present?
+    migration.merge_progress!('plc_kem_key_published' => published,
+                              'plc_kem_key_checked_at' => Time.current.iso8601)
+    return if published
+
+    if migration.progress_data['plc_operation_has_kem_key']
+      Rails.logger.error("PLC document for #{migration.did} (#{migration.token}) has no #atproto_kem although " \
+                         "the submitted operation carried one; apps can't verify its space data on " \
+                         "#{migration.new_pds_host} until one more PLC update publishes it")
+    else
+      Rails.logger.info("PLC document for #{migration.did} has no #atproto_kem yet; " \
+                        "#{migration.new_pds_host} publishes it after activation if it supports spaces")
+    end
+  rescue StandardError => e
+    Rails.logger.warn("Could not check the KEM key in the PLC document for #{migration.token}: #{e.class}: #{e.message}")
   end
 
   def alert_admin_of_critical_failure(migration, error)

@@ -608,6 +608,11 @@ lt:
         what_to_do:
           use_latest: "Naudokite tik naujausio el. laiško kodą: kiekviena nauja užklausa pakeičia ankstesnį kodą, o kodas nustoja galioti praėjus 15 minučių nuo išsiuntimo"
           copy_exactly: "Nukopijuokite visą kodą XXXXX-XXXXX forma, be tarpų ir kitų simbolių"
+      plc_kem_key_rejected:
+        title: "Naujasis serveris atmetė PLC atnaujinimą"
+        what_happened: "%{new_pds} atmetė PLC atnaujinimą: jame esantis erdvių (spaces) šifravimo raktas nesutapo su tuo, kurį serveris saugo jūsų paskyrai. PLC katalogas nepakeistas — jūsų paskyra vis dar yra %{old_pds}. Patvirtinimo kodas panaudotas, todėl jums reikia naujo."
+        what_to_do:
+          contact_support: "Jei tai pasikartos su nauju kodu, susisiekite su %{support_email}"
       plc_pre_submission_failure:
         title: "PLC atnaujinimo užbaigti nepavyko"
         what_happened: "PLC katalogo atnaujinimo užbaigti nepavyko, tačiau jūsų paskyra saugi. PLC katalogas nepakeistas — jūsų paskyra vis dar yra %{old_pds}."

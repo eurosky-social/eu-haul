@@ -608,6 +608,11 @@ lv:
         what_to_do:
           use_latest: "Izmantojiet tikai jaunākā e-pasta kodu: katrs jauns pieprasījums aizstāj iepriekšējo kodu, un kods zaudē derīgumu 15 minūtes pēc nosūtīšanas"
           copy_exactly: "Nokopējiet visu kodu formā XXXXX-XXXXX, bez atstarpēm vai citām rakstzīmēm"
+      plc_kem_key_rejected:
+        title: "Jaunais serveris noraidīja PLC atjauninājumu"
+        what_happened: "%{new_pds} noraidīja PLC atjauninājumu: tajā esošā telpu (spaces) šifrēšanas atslēga nesakrita ar to, ko serveris glabā jūsu kontam. PLC direktorijs netika mainīts — jūsu konts joprojām ir %{old_pds}. Apstiprinājuma kods ir izmantots, tāpēc jums vajag jaunu."
+        what_to_do:
+          contact_support: "Ja tas atkārtojas ar jaunu kodu, sazinieties ar %{support_email}"
       plc_pre_submission_failure:
         title: "PLC atjaunināšanu neizdevās pabeigt"
         what_happened: "PLC kataloga atjaunināšanu neizdevās pabeigt, taču jūsu konts ir drošībā. PLC katalogs netika mainīts — jūsu konts joprojām ir %{old_pds}."

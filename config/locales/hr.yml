@@ -608,6 +608,11 @@ hr:
         what_to_do:
           use_latest: "Koristite samo kod iz najnovije e-poruke: svaki novi zahtjev zamjenjuje prethodni kod, a kod istječe 15 minuta nakon slanja"
           copy_exactly: "Kopirajte cijeli kod u obliku XXXXX-XXXXX, bez razmaka ili drugih znakova"
+      plc_kem_key_rejected:
+        title: "Novi poslužitelj odbio je ažuriranje PLC-a"
+        what_happened: "%{new_pds} odbio je ažuriranje PLC-a: ključ za šifriranje prostora u njemu nije odgovarao onome koji poslužitelj čuva za vaš račun. PLC imenik nije promijenjen — vaš je račun i dalje na %{old_pds}. Kôd za potvrdu je iskorišten, pa vam treba novi."
+        what_to_do:
+          contact_support: "Ako se to ponovi s novim kodom, obratite se na %{support_email}"
       plc_pre_submission_failure:
         title: "PLC ažuriranje nije moglo završiti"
         what_happened: "Ažuriranje PLC direktorija nije se moglo dovršiti, ali vaš je račun siguran. PLC direktorij nije promijenjen — vaš je račun i dalje na %{old_pds}."

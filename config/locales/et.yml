@@ -608,6 +608,11 @@ et:
         what_to_do:
           use_latest: "Kasutage ainult kõige uuema e-kirja koodi: iga uus taotlus asendab eelmise koodi ja kood aegub 15 minutit pärast saatmist"
           copy_exactly: "Kopeerige kogu kood kujul XXXXX-XXXXX, ilma tühikute ja muude märkideta"
+      plc_kem_key_rejected:
+        title: "Uus server lükkas PLC uuenduse tagasi"
+        what_happened: "%{new_pds} lükkas PLC uuenduse tagasi: selles olev ruumide (spaces) krüpteerimisvõti ei vastanud sellele, mida server sinu konto jaoks hoiab. PLC kataloogi ei muudetud — sinu konto on endiselt serveris %{old_pds}. Kinnituskood on kasutatud, seega vajad uut."
+        what_to_do:
+          contact_support: "Kui see juhtub uue koodiga uuesti, võta ühendust: %{support_email}"
       plc_pre_submission_failure:
         title: "PLC uuendamist ei õnnestunud lõpule viia"
         what_happened: "PLC kataloogi uuendamist ei õnnestunud lõpule viia, kuid teie konto on kaitstud. PLC kataloogi ei muudetud — teie konto on endiselt serveris %{old_pds}."

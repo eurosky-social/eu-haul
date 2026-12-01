@@ -608,6 +608,11 @@ ro:
         what_to_do:
           use_latest: "Folosiți doar codul din cel mai recent email: fiecare cerere nouă înlocuiește codul anterior, iar un cod expiră la 15 minute după trimitere"
           copy_exactly: "Copiați codul complet, în forma XXXXX-XXXXX, fără spații sau alte caractere"
+      plc_kem_key_rejected:
+        title: "Noul server a refuzat actualizarea PLC"
+        what_happened: "%{new_pds} a refuzat actualizarea PLC: cheia de criptare a spațiilor din ea nu se potrivea cu cea pe care o păstrează pentru contul tău. Directorul PLC nu a fost modificat — contul tău este încă pe %{old_pds}. Codul de confirmare a fost folosit, așa că ai nevoie de unul nou."
+        what_to_do:
+          contact_support: "Dacă se întâmplă din nou cu un cod nou, contactează %{support_email}"
       plc_pre_submission_failure:
         title: "Actualizarea PLC nu a putut fi finalizată"
         what_happened: "Actualizarea directorului PLC nu a putut fi finalizată, dar contul dumneavoastră este în siguranță. Directorul PLC nu a fost modificat — contul este încă pe %{old_pds}."
