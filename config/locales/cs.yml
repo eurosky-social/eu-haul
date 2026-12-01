@@ -355,6 +355,12 @@ cs:
       missing_files_detail: "Na pozadí se automaticky opakují, i po dokončení migrace, a můžete je zopakovat hned. V migraci můžete pokračovat; dotčené obrázky nebo videa se budou zobrazovat jako poškozené, dokud soubory nedorazí."
       missing_files_completed: "Vaše migrace je dokončena, ale tyto soubory se stále přenášejí na pozadí. Dotčené obrázky nebo videa se zobrazují jako poškozené, dokud nedorazí. Můžete je také zopakovat hned. NEMĚŇTE heslo svého nového účtu, dokud neobdržíte náš závěrečný e-mail potvrzující, že všechny soubory dorazily — dřívější změna přenos přeruší."
       missing_files_daily_limit: "%{server} přijímá jen omezený počet souborů na účet za den, takže nový pokus by teď byl odmítnut. Zbývající soubory se automaticky odešlou od %{time}."
+      spaces_moving_title: "Přesun vašich prostorů"
+      spaces_moving_detail: "%{count} prostorů: jejich nastavení, vaše záznamy v nich a jejich soubory."
+      spaces_moved_label: "Přesunuté prostory"
+      space_files_label: "Soubory v prostorech"
+      destination_only_spaces_title: "Prostory jen na %{server}: %{count}"
+      destination_only_spaces_detail: "Váš účet na %{server} má tyto prostory ještě z dřívějška a váš účet na %{old_server} je nemá. Tento přesun je ponechá beze změny."
       preparing_blobs: "Příprava na přenos <strong>%{count}</strong> blobů..."
 
       # Download/backup progress

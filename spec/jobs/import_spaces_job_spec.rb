@@ -181,4 +181,42 @@ RSpec.describe ImportSpacesJob, type: :job do
     end
   end
 
+
+  context 'when returning to an existing account' do
+    let(:stale) { "at:space/#{did}/com.example.forum/old" }
+
+    before do
+      migration.update!(migration_type: :migration_in)
+      allow(EuroskyConfig).to receive(:move_spaces?).and_return(true)
+      allow(goat).to receive(:list_spaces).with(:old).and_return([{ 'space' => space }])
+    end
+
+    it 'records the spaces only the new PDS has, and goes on' do
+      allow(goat).to receive(:list_spaces).with(:new).and_return([{ 'space' => space }, { 'space' => stale }])
+
+      described_class.perform_now(migration.id)
+
+      migration.reload
+      expect(migration).to be_pending_prefs
+      expect(migration.progress_data['destination_only_spaces']).to eq([stale])
+    end
+
+    it 'goes on when the new PDS cannot be asked' do
+      allow(goat).to receive(:list_spaces).with(:new).and_raise(GoatService::SpaceRequestError, '502')
+
+      described_class.perform_now(migration.id)
+
+      expect(migration.reload).to be_pending_prefs
+      expect(migration.progress_data).not_to have_key('destination_only_spaces')
+    end
+
+    it 'records none when the new PDS has no spaces support' do
+      allow(goat).to receive(:list_spaces).with(:old).and_return([])
+      allow(goat).to receive(:list_spaces).with(:new).and_raise(GoatService::SpacesUnsupportedError, 'no')
+
+      described_class.perform_now(migration.id)
+
+      expect(migration.reload.progress_data['destination_only_spaces']).to eq([])
+    end
+  end
 end

@@ -355,6 +355,12 @@ mt:
       missing_files_detail: "Jerġgħu jiġu ppruvati awtomatikament fl-isfond, anke wara li l-migrazzjoni tkun lesta, u tista' terġa' tippruvahom issa. Tista' tkompli bil-migrazzjoni; l-istampi jew il-vidjows affettwati jidhru mkissrin sakemm jaslu l-fajls."
       missing_files_completed: "Il-migrazzjoni tiegħek lesta, iżda dawn il-fajls għadhom qed jiġu trasferiti fl-isfond. L-istampi jew il-vidjows affettwati jidhru mkissrin sakemm jaslu. Tista' wkoll terġa' tippruvahom issa. TIBDILX il-password tal-kont il-ġdid tiegħek qabel ma tirċievi l-email finali tagħna li tikkonferma li l-fajls kollha waslu — bidla qabel taqta' t-trasferiment."
       missing_files_daily_limit: "%{server} jaċċetta biss numru limitat ta' fajls għal kull kont kuljum, għalhekk tentattiv ieħor issa jiġi miċħud. Il-fajls li fadal jintbagħtu awtomatikament minn %{time}."
+      spaces_moving_title: "Qed jinġarru l-ispazji tiegħek"
+      spaces_moving_detail: "%{count} spazji: is-settings tagħhom, ir-rekords tiegħek fihom u l-fajls tagħhom."
+      spaces_moved_label: "Spazji mġarrba"
+      space_files_label: "Fajls tal-ispazji"
+      destination_only_spaces_title: "Spazji fuq %{server} biss: %{count}"
+      destination_only_spaces_detail: "Il-kont tiegħek fuq %{server} għad għandu dawn l-ispazji minn qabel, u l-kont tiegħek fuq %{old_server} m'għandux. Dan il-ġarr iħallihom kif inhuma."
       preparing_blobs: "Qed jipprepara biex jittrasferixxi <strong>%{count}</strong> blobs..."
 
       # Download/backup progress

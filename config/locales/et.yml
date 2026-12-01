@@ -355,6 +355,12 @@ et:
       missing_files_detail: "Neid proovitakse taustal automaatselt uuesti, ka pärast migratsiooni lõppu, ja võite kohe uuesti proovida. Võite migratsiooniga jätkata; mõjutatud pildid või videod paistavad katkisena, kuni failid on kohale jõudnud."
       missing_files_completed: "Teie migratsioon on lõpetatud, kuid neid faile kantakse taustal veel üle. Mõjutatud pildid või videod paistavad katkisena, kuni need on kohale jõudnud. Võite ka kohe uuesti proovida. ÄRGE muutke oma uue konto parooli enne, kui olete saanud meie lõpliku e-kirja, mis kinnitab, et kõik failid on kohale jõudnud — varasem muutmine katkestab ülekande."
       missing_files_daily_limit: "%{server} võtab ühe konto kohta päevas vastu ainult piiratud arvu faile, seega lükataks uus katse praegu tagasi. Ülejäänud failid saadetakse automaatselt alates %{time}."
+      spaces_moving_title: "Sinu ruumide teisaldamine"
+      spaces_moving_detail: "%{count} ruumi: nende seaded, sinu kirjed neis ja nende failid."
+      spaces_moved_label: "Teisaldatud ruumid"
+      space_files_label: "Ruumide failid"
+      destination_only_spaces_title: "Ruumid ainult serveris %{server}: %{count}"
+      destination_only_spaces_detail: "Sinu kontol serveris %{server} on need ruumid veel varasemast ajast, kontol serveris %{old_server} neid pole. See kolimine jätab need nii, nagu nad on."
       preparing_blobs: "<strong>%{count}</strong> blobi ülekandmiseks valmistumine..."
 
       # Download/backup progress

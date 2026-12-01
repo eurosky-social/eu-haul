@@ -355,6 +355,12 @@ it:
       missing_files_detail: "Vengono ritentati automaticamente in background, anche dopo il completamento della migrazione, e puoi riprovare ora. Puoi continuare con la migrazione; le immagini o i video interessati appariranno danneggiati finché i file non saranno arrivati."
       missing_files_completed: "La migrazione è completata, ma questi file sono ancora in trasferimento in background. Le immagini o i video interessati appaiono danneggiati finché non arrivano. Puoi anche riprovare ora. NON cambiare la password del nuovo account finché non ricevi la nostra e-mail finale che conferma l'arrivo di tutti i file: cambiarla prima interrompe il trasferimento."
       missing_files_daily_limit: "%{server} accetta solo un numero limitato di file per account al giorno, quindi un nuovo tentativo ora verrebbe rifiutato. I file rimanenti verranno inviati automaticamente a partire da %{time}."
+      spaces_moving_title: "Spostamento dei tuoi spazi"
+      spaces_moving_detail: "%{count} spazi: le loro impostazioni, i tuoi record al loro interno e i loro file."
+      spaces_moved_label: "Spazi spostati"
+      space_files_label: "File degli spazi"
+      destination_only_spaces_title: "Spazi solo su %{server}: %{count}"
+      destination_only_spaces_detail: "Il tuo account su %{server} ha ancora questi spazi da prima, mentre il tuo account su %{old_server} non li ha. Questo trasferimento li lascia come sono."
       preparing_blobs: "Preparazione al trasferimento di <strong>%{count}</strong> blob..."
 
       # Download/backup progress

@@ -355,6 +355,12 @@ fi:
       missing_files_detail: "Niitä yritetään automaattisesti uudelleen taustalla, myös siirron valmistumisen jälkeen, ja voit yrittää uudelleen nyt. Voit jatkaa siirtoa; kyseiset kuvat tai videot näkyvät rikkinäisinä, kunnes tiedostot ovat saapuneet."
       missing_files_completed: "Siirtosi on valmis, mutta näitä tiedostoja siirretään yhä taustalla. Kyseiset kuvat tai videot näkyvät rikkinäisinä, kunnes ne ovat saapuneet. Voit myös yrittää uudelleen nyt. ÄLÄ vaihda uuden tilisi salasanaa ennen kuin olet saanut viimeisen sähköpostimme, jossa vahvistetaan kaikkien tiedostojen saapuneen — aikaisempi vaihto katkaisee siirron."
       missing_files_daily_limit: "%{server} ottaa vastaan vain rajallisen määrän tiedostoja tiliä kohden päivässä, joten uusi yritys hylättäisiin nyt. Loput tiedostot lähetetään automaattisesti %{time} alkaen."
+      spaces_moving_title: "Tilojasi siirretään"
+      spaces_moving_detail: "%{count} tilaa: niiden asetukset, tietueesi niissä ja niiden tiedostot."
+      spaces_moved_label: "Siirretyt tilat"
+      space_files_label: "Tilojen tiedostot"
+      destination_only_spaces_title: "Tilat vain palvelimella %{server}: %{count}"
+      destination_only_spaces_detail: "Tililläsi palvelimella %{server} on yhä nämä tilat aiemmalta ajalta, mutta tililläsi palvelimella %{old_server} niitä ei ole. Tämä siirto jättää ne ennalleen."
       preparing_blobs: "Valmistellaan <strong>%{count}</strong> blobin siirtoa..."
 
       # Download/backup progress

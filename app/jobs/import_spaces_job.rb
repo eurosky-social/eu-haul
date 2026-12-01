@@ -11,14 +11,17 @@
 #
 # What This Job Does:
 #   1. Lists the account's spaces on the old PDS (none when it has no spaces,
-#      or no spaces support). Accounts without spaces stop here and never
-#      call the new PDS's spaces endpoints.
+#      or no spaces support). Accounts without spaces moving to a new
+#      account stop here and never call the new PDS's spaces endpoints.
 #   2. Moves them with SpaceTransferService
 #   3. Stops the migration - before the PLC step - when the new PDS turns
 #      out not to implement spaces (its first import answers "not
 #      implemented"; nothing was written there), or refuses the data
 #   4. Records whether the new PDS took spaces (UpdatePlcJob logs the KEM key
-#      against it) and advances to pending_prefs
+#      against it)
+#   5. Returning to an existing account: records the spaces the new PDS
+#      still holds that the old one doesn't list (shown on the status page)
+#   6. Advances to pending_prefs
 #
 # Files that keep failing are recorded in progress_data['failed_space_blobs']
 # and tried again by ActivateAccountJob's re-sync; they don't stop the stage.
@@ -99,6 +102,10 @@ class ImportSpacesJob < ApplicationJob
       RetryFailedBlobsJob.schedule_for_space_files(migration, result.quota_error) if result.quota_error
     end
 
+    # Step 5: returning to an existing account, report the spaces it still
+    # has on the new PDS that the old one doesn't (left from before)
+    report_destination_only_spaces(migration, goat, spaces) if migration.migration_in?
+
     # Next stage
     Rails.logger.info("[ImportSpacesJob] Spaces done for #{migration.token} (#{spaces.length} spaces), advancing to pending_prefs")
     migration.advance_to_pending_prefs!
@@ -132,6 +139,29 @@ class ImportSpacesJob < ApplicationJob
   end
 
   private
+
+  # An existing account on the new PDS may still hold spaces from before it
+  # moved away. The move replaces only the spaces the old PDS lists; the
+  # others stay as they were, stale, once the DID points back there. Recorded
+  # in progress_data['destination_only_spaces'] for the status page. Never
+  # stops the migration.
+  def report_destination_only_spaces(migration, goat, source_spaces)
+    source = source_spaces.map { |entry| entry['space'] }.compact
+    destination = goat.list_spaces(:new).map { |entry| entry['space'] }.compact
+    only = destination - source
+    migration.merge_progress!('destination_only_spaces' => only)
+    return if only.empty?
+
+    Rails.logger.warn("[ImportSpacesJob] #{migration.token}: #{only.length} spaces on #{migration.new_pds_host} " \
+                      "that #{migration.old_pds_host} doesn't list; left as they are")
+  rescue GoatService::SpacesUnsupportedError
+    migration.merge_progress!('destination_only_spaces' => [])
+  rescue Migration::Aborted
+    raise
+  rescue StandardError => e
+    Rails.logger.warn("[ImportSpacesJob] Could not list the spaces on #{migration.new_pds_host} for " \
+                      "#{migration.token}: #{e.class}: #{e.message}")
+  end
 
   # Like the repo stage: retry, and mark the migration failed only once the
   # attempts are used up

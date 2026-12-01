@@ -355,6 +355,12 @@ lv:
       missing_files_detail: "Tie tiek automātiski mēģināti vēlreiz fonā, arī pēc migrācijas pabeigšanas, un jūs varat mēģināt vēlreiz tagad. Varat turpināt migrāciju; skartie attēli vai video izskatās bojāti, līdz faili ir saņemti."
       missing_files_completed: "Jūsu migrācija ir pabeigta, taču šie faili joprojām tiek pārsūtīti fonā. Skartie attēli vai video izskatās bojāti, līdz tie ir saņemti. Varat arī mēģināt vēlreiz tagad. NEMAINIET jaunā konta paroli, kamēr nesaņemat mūsu noslēguma e-pastu, kas apstiprina, ka visi faili ir saņemti — agrāka maiņa pārtrauc pārsūtīšanu."
       missing_files_daily_limit: "%{server} dienā pieņem tikai ierobežotu failu skaitu vienam kontam, tāpēc atkārtots mēģinājums tagad tiktu noraidīts. Atlikušie faili tiks nosūtīti automātiski no %{time}."
+      spaces_moving_title: "Jūsu telpu pārvietošana"
+      spaces_moving_detail: "%{count} telpas: to iestatījumi, jūsu ieraksti tajās un to faili."
+      spaces_moved_label: "Pārvietotās telpas"
+      space_files_label: "Telpu faili"
+      destination_only_spaces_title: "Telpas tikai %{server}: %{count}"
+      destination_only_spaces_detail: "Jūsu kontam %{server} joprojām ir šīs telpas no agrāka laika, bet jūsu kontam %{old_server} to nav. Šī pārvietošana tās atstāj nemainītas."
       preparing_blobs: "Gatavošanās <strong>%{count}</strong> blob pārsūtīšanai..."
 
       # Download/backup progress

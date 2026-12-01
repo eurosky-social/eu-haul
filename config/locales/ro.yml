@@ -355,6 +355,12 @@ ro:
       missing_files_detail: "Sunt reîncercate automat în fundal, inclusiv după finalizarea migrării, și le puteți reîncerca acum. Puteți continua migrarea; imaginile sau videoclipurile afectate apar defecte până la sosirea fișierelor."
       missing_files_completed: "Migrarea dvs. este finalizată, dar aceste fișiere sunt încă în curs de transfer în fundal. Imaginile sau videoclipurile afectate apar defecte până la sosirea lor. Le puteți reîncerca și acum. NU schimbați parola noului cont până nu primiți emailul nostru final care confirmă că au sosit toate fișierele — schimbarea ei mai devreme întrerupe transferul."
       missing_files_daily_limit: "%{server} acceptă doar un număr limitat de fișiere pe cont pe zi, așa că o reîncercare acum ar fi refuzată. Fișierele rămase vor fi trimise automat începând cu %{time}."
+      spaces_moving_title: "Se mută spațiile tale"
+      spaces_moving_detail: "%{count} spații: setările lor, înregistrările tale din ele și fișierele lor."
+      spaces_moved_label: "Spații mutate"
+      space_files_label: "Fișiere din spații"
+      destination_only_spaces_title: "Spații doar pe %{server}: %{count}"
+      destination_only_spaces_detail: "Contul tău de pe %{server} are încă aceste spații de dinainte, iar contul tău de pe %{old_server} nu le are. Această mutare le lasă așa cum sunt."
       preparing_blobs: "Se pregătesc <strong>%{count}</strong> blob-uri pentru transfer..."
 
       # Download/backup progress
