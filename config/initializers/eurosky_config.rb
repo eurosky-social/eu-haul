@@ -157,6 +157,10 @@ module EuroskyConfig
     Rails.logger.info("EuroskyConfig loaded: mode=#{DEPLOYMENT_MODE}, invite_codes=#{INVITE_CODE_MODE}")
   end
 
+  # When PDSes started holding spaces (Bluesky's spaces release). Migrations
+  # created from then on may have left spaces behind (RescueSpacesJob).
+  SPACES_RELEASED_AT = Time.utc(2026, 12, 1).freeze
+
   # Whether eu-haul moves an account's atproto spaces (EUR-637). Off unless
   # MOVE_SPACES=true, until the move has been rehearsed against the spaces
   # release (EUR-696). With it off, an account that has spaces is stopped

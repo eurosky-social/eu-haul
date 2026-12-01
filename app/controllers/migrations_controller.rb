@@ -30,7 +30,7 @@ class MigrationsController < ApplicationController
   # Letters and digits in the PLC confirmation code every PDS issues (XXXXX-XXXXX).
   PLC_TOKEN_LENGTH = 10
 
-  before_action :set_migration, only: [:show, :verify_email, :resend_verification, :submit_plc_token, :request_new_plc_token, :reauthenticate, :reauthenticate_new_pds, :status, :download_backup, :retry, :export_recovery_data, :retry_failed_blobs, :confirm_delete, :request_cancellation, :confirm_cancellation]
+  before_action :set_migration, only: [:show, :verify_email, :resend_verification, :submit_plc_token, :request_new_plc_token, :reauthenticate, :reauthenticate_new_pds, :status, :download_backup, :retry, :export_recovery_data, :retry_failed_blobs, :confirm_delete, :request_cancellation, :confirm_cancellation, :rescue_spaces]
   before_action :set_security_headers
 
   # GET /migrations/new
@@ -1103,6 +1103,47 @@ class MigrationsController < ApplicationController
                 alert: I18n.t('controllers.migrations.reauth_error', error: e.message)
   end
 
+  # POST /migrate/:token/rescue_spaces
+  # A spaces-only pass for a completed migration (INF-146): spaces left on the
+  # old PDS, moved while the old account still exists. Takes the passwords of
+  # both accounts once, keeps only the sessions, and starts RescueSpacesJob.
+  def rescue_spaces
+    unless @migration.spaces_rescue_available?
+      redirect_to migration_by_token_path(@migration.token), alert: I18n.t('controllers.migrations.spaces_rescue_not_available')
+      return
+    end
+
+    old_password = params[:old_password]&.strip
+    new_password = params[:new_password]&.strip
+    if old_password.blank? || new_password.blank?
+      redirect_to migration_by_token_path(@migration.token), alert: I18n.t('controllers.migrations.password_required_short')
+      return
+    end
+
+    # The DID, not the handle: the old handle usually moved with the account
+    old_session = create_pds_session(@migration.old_pds_host, @migration.did, old_password)
+    new_session = create_pds_session(@migration.new_pds_host, @migration.did, new_password)
+    failed = { @migration.old_pds_host => old_session, @migration.new_pds_host => new_session }
+             .find { |_host, session| session[:error] }
+    if failed
+      redirect_to migration_by_token_path(@migration.token),
+                  alert: I18n.t('controllers.migrations.spaces_rescue_login_failed', server: failed[0], error: failed[1][:error])
+      return
+    end
+
+    @migration.set_old_pds_tokens!(access_token: old_session[:access], refresh_token: old_session[:refresh])
+    @migration.set_new_pds_tokens!(access_token: new_session[:access], refresh_token: new_session[:refresh])
+    @migration.merge_progress!('spaces_rescue_started_at' => Time.current.iso8601, 'spaces_rescue_error' => nil,
+                               'spaces_rescue_completed_at' => nil)
+    RescueSpacesJob.perform_later(@migration.id)
+    Rails.logger.info("Spaces rescue started for migration #{@migration.token}")
+
+    redirect_to migration_by_token_path(@migration.token), notice: I18n.t('controllers.migrations.spaces_rescue_started')
+  rescue StandardError => e
+    Rails.logger.error("Spaces rescue for #{@migration.token} could not start: #{e.message}")
+    redirect_to migration_by_token_path(@migration.token), alert: I18n.t('controllers.migrations.reauth_error', error: e.message)
+  end
+
   # POST /migrate/:token/request_cancellation
   # Initiates migration cancellation by sending a confirmation email
   def request_cancellation
@@ -1468,6 +1509,20 @@ class MigrationsController < ApplicationController
   # Routes:
   #   - /migrations/:id/status uses params[:id]
   #   - /migrate/:token uses params[:token]
+  # { access:, refresh: } of a fresh password session, or { error: }
+  def create_pds_session(host, identifier, password)
+    response = HTTParty.post(
+      "#{host}/xrpc/com.atproto.server.createSession",
+      headers: { 'Content-Type' => 'application/json' },
+      body: { identifier: identifier, password: password }.to_json,
+      timeout: 30
+    )
+    body = JSON.parse(response.body.to_s) rescue {}
+    return { error: body['message'].presence || "#{response.code} #{response.message}" } unless response.success?
+
+    { access: body['accessJwt'], refresh: body['refreshJwt'] }
+  end
+
   def set_migration
     token = params[:token] || params[:id]
     @migration = Migration.find_by(token: token)

@@ -439,6 +439,22 @@ class Migration < ApplicationRecord
     Array(progress_data&.dig('failed_blobs'))
   end
 
+  # Whether the status page offers a spaces-only pass (RescueSpacesJob): a
+  # completed migration from after spaces went live, with the spaces move on,
+  # and no pass running.
+  def spaces_rescue_available?
+    return false unless completed? && EuroskyConfig.move_spaces?
+    return false if created_at < EuroskyConfig::SPACES_RELEASED_AT
+
+    !spaces_rescue_running?
+  end
+
+  # Started, not finished, and not stale (a lost job must not block a retry)
+  def spaces_rescue_running?
+    started = progress_data&.dig('spaces_rescue_started_at')
+    started.present? && progress_data['spaces_rescue_completed_at'].blank? && Time.zone.parse(started) > 6.hours.ago
+  end
+
   def missing_space_blobs
     Array(progress_data&.dig('failed_space_blobs'))
   end
