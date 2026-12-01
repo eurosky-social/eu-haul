@@ -566,6 +566,13 @@ pt:
         current_status: "A migração parou antes de a tua identidade ser alterada"
         what_to_do:
           contact_support: "Escreve para %{support_email} com o teu token de migração %{token} e resolvemos com o fornecedor"
+      spaces_check_failed:
+        title: "Não conseguimos verificar os Spaces da tua conta"
+        what_happened: "Perguntámos a %{old_pds} que Spaces a tua conta usa (publicações privadas, grupos ou outro conteúdo que só algumas pessoas veem) e respondeu com um erro. Sem essa resposta, migrar agora poderia deixar alguns para trás."
+        current_status: "A migração parou antes de a tua identidade ser alterada. A tua conta em %{old_pds} funciona como antes."
+        what_to_do:
+          try_later: "Inicia uma nova migração mais tarde: o problema pode ser temporário"
+          contact_support: "Se voltar a acontecer, escreve para %{support_email} com o teu token de migração %{token}"
       email_taken:
         title: "Endereço de e-mail já em uso no novo PDS"
         what_happened: "%{new_pds} já tem outra conta com %{email}. Um servidor só permite uma conta por endereço de e-mail, por isso não foi possível criar lá a sua conta. A sua conta em %{old_pds} não foi alterada."

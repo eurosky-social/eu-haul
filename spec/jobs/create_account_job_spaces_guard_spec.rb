@@ -68,6 +68,19 @@ RSpec.describe CreateAccountJob, 'spaces guard' do
 
       expect(goat).to have_received(:create_account_on_new_pds)
     end
+
+    it "stops, without retrying, when it can't tell whether the account has spaces" do
+      allow(goat).to receive(:list_spaces).with(:old)
+        .and_raise(GoatService::SpacesCheckFailedError, 'Spaces check failed: old.pds answered listSpaces with 400 InvalidRequest')
+
+      expect { described_class.perform_now(migration.id) }
+        .to have_enqueued_mail(MigrationMailer, :migration_failed)
+
+      migration.reload
+      expect(migration).to be_failed
+      expect(migration.error_code).to eq('spaces_check_failed')
+      expect(goat).not_to have_received(:create_account_on_new_pds)
+    end
   end
 
   context 'with the spaces move on' do

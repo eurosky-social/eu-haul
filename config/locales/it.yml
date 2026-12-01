@@ -566,6 +566,13 @@ it:
         current_status: "La migrazione si è fermata prima di modificare la tua identità"
         what_to_do:
           contact_support: "Scrivi a %{support_email} con il tuo token di migrazione %{token} e risolveremo con il fornitore"
+      spaces_check_failed:
+        title: "Non siamo riusciti a controllare gli Spaces del tuo account"
+        what_happened: "Abbiamo chiesto a %{old_pds} quali Spaces usa il tuo account (post privati, gruppi o altri contenuti visibili solo ad alcune persone) e ha risposto con un errore. Senza questa risposta, migrare ora potrebbe lasciarne indietro alcuni."
+        current_status: "La migrazione si è fermata prima di modificare la tua identità. Il tuo account su %{old_pds} funziona come prima."
+        what_to_do:
+          try_later: "Avvia una nuova migrazione più tardi: il problema potrebbe essere temporaneo"
+          contact_support: "Se succede di nuovo, scrivi a %{support_email} con il tuo token di migrazione %{token}"
       email_taken:
         title: "Indirizzo e-mail già in uso sul nuovo PDS"
         what_happened: "%{new_pds} ha già un altro account con %{email}. Un server consente un solo account per indirizzo e-mail, quindi non è stato possibile creare lì il tuo account. Il tuo account su %{old_pds} non è stato toccato."

@@ -566,6 +566,13 @@ lt:
         current_status: "Migracija sustabdyta prieš pakeičiant jūsų tapatybę"
         what_to_do:
           contact_support: "Rašykite %{support_email} nurodydami migracijos žetoną %{token}, ir mes tai išspręsime su paslaugų teikėju"
+      spaces_check_failed:
+        title: "Nepavyko patikrinti jūsų paskyros Spaces"
+        what_happened: "Paklausėme %{old_pds}, kokius Spaces naudoja jūsų paskyra (privačius įrašus, grupes ar kitą turinį, kurį mato tik kai kurie žmonės), ir gavome klaidą. Be šio atsakymo migracija dabar galėtų dalį jų palikti."
+        current_status: "Migracija sustabdyta prieš pakeičiant jūsų tapatybę. Jūsų paskyra %{old_pds} veikia kaip anksčiau."
+        what_to_do:
+          try_later: "Pradėkite naują migraciją vėliau: problema gali būti laikina"
+          contact_support: "Jei tai pasikartos, rašykite %{support_email} ir nurodykite migracijos žetoną %{token}"
       email_taken:
         title: "El. pašto adresas jau naudojamas naujajame PDS"
         what_happened: "%{new_pds} jau turi kitą paskyrą su %{email}. Serveris leidžia tik vieną paskyrą vienam el. pašto adresui, todėl jūsų paskyros ten sukurti nepavyko. Jūsų paskyra %{old_pds} nepaliesta."

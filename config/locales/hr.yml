@@ -566,6 +566,13 @@ hr:
         current_status: "Migracija je zaustavljena prije nego što je tvoj identitet promijenjen"
         what_to_do:
           contact_support: "Piši na %{support_email} sa svojim tokenom migracije %{token} i riješit ćemo to s pružateljem"
+      spaces_check_failed:
+        title: "Nismo mogli provjeriti Spacese tvog računa"
+        what_happened: "Pitali smo %{old_pds} koje Spacese tvoj račun koristi (privatne objave, grupe ili drugi sadržaj koji vide samo neki ljudi) i dobili smo pogrešku. Bez tog odgovora migracija bi sada mogla neke od njih ostaviti."
+        current_status: "Migracija je zaustavljena prije nego što je tvoj identitet promijenjen. Tvoj račun na %{old_pds} radi kao i prije."
+        what_to_do:
+          try_later: "Pokreni novu migraciju kasnije: problem je možda privremen"
+          contact_support: "Ako se ponovi, piši na %{support_email} s tokenom migracije %{token}"
       email_taken:
         title: "Adresa e-pošte već se koristi na novom PDS-u"
         what_happened: "%{new_pds} već ima drugi račun s adresom %{email}. Poslužitelj dopušta samo jedan račun po adresi e-pošte, pa vaš račun ondje nije mogao biti stvoren. Vaš račun na %{old_pds} nije diran."

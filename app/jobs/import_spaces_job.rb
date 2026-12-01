@@ -110,6 +110,12 @@ class ImportSpacesJob < ApplicationJob
   rescue ActiveRecord::RecordNotFound
     Rails.logger.error("[ImportSpacesJob] Migration not found: #{migration_id}")
 
+  rescue GoatService::SpacesCheckFailedError => e
+    # The old PDS answered listSpaces in a way that says neither "these
+    # spaces" nor "no spaces here"; asking again gets the same answer
+    Rails.logger.error("[ImportSpacesJob] #{migration.token}: #{e.message}")
+    migration.mark_failed!(e.message, error_code: :spaces_check_failed)
+
   rescue GoatService::SpaceImportRejectedError => e
     # The new PDS refused the data itself; the same import would fail again
     Rails.logger.error("[ImportSpacesJob] New PDS rejected space data for #{migration.token}: #{e.message}")

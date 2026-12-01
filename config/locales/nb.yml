@@ -566,6 +566,13 @@ nb:
         current_status: "Migreringen stoppet før identiteten din ble endret"
         what_to_do:
           contact_support: "Skriv til %{support_email} med migreringstokenet ditt %{token}, så ordner vi det med leverandøren"
+      spaces_check_failed:
+        title: "Vi kunne ikke sjekke kontoen din for Spaces"
+        what_happened: "Vi spurte %{old_pds} hvilke Spaces kontoen din bruker (private innlegg, grupper eller annet innhold som bare noen personer ser), og fikk en feil som svar. Uten det svaret kan en migrering nå etterlate noen av dem."
+        current_status: "Migreringen stoppet før identiteten din ble endret. Kontoen din på %{old_pds} fungerer som før."
+        what_to_do:
+          try_later: "Start en ny migrering senere: problemet kan være midlertidig"
+          contact_support: "Skjer det igjen, skriv til %{support_email} med migreringstokenet ditt %{token}"
       email_taken:
         title: "E-postadressen er allerede i bruk på den nye PDS-en"
         what_happened: "%{new_pds} har allerede en annen konto med %{email}. En server tillater bare én konto per e-postadresse, så kontoen din kunne ikke opprettes der. Kontoen din på %{old_pds} er urørt."

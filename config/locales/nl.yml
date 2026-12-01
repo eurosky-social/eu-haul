@@ -566,6 +566,13 @@ nl:
         current_status: "De migratie is gestopt voordat je identiteit werd gewijzigd"
         what_to_do:
           contact_support: "Mail naar %{support_email} met je migratietoken %{token}, dan lossen we het op met de aanbieder"
+      spaces_check_failed:
+        title: "We konden je account niet controleren op Spaces"
+        what_happened: "We vroegen %{old_pds} welke Spaces je account gebruikt (privéberichten, groepen of andere inhoud die alleen sommige mensen zien), en kregen een foutmelding. Zonder dat antwoord kan een verhuizing nu een deel ervan achterlaten."
+        current_status: "De migratie is gestopt voordat je identiteit werd gewijzigd. Je account op %{old_pds} werkt zoals voorheen."
+        what_to_do:
+          try_later: "Start later een nieuwe migratie: het probleem is misschien tijdelijk"
+          contact_support: "Gebeurt het opnieuw, schrijf dan naar %{support_email} met je migratietoken %{token}"
       email_taken:
         title: "E-mailadres al in gebruik op de nieuwe PDS"
         what_happened: "%{new_pds} heeft al een ander account met %{email}. Een server staat maar één account per e-mailadres toe, dus uw account kon daar niet worden aangemaakt. Uw account op %{old_pds} is onaangeroerd."

@@ -45,6 +45,22 @@ RSpec.describe ImportSpacesJob, type: :job do
     end
   end
 
+  context "when the old PDS's answer doesn't say whether the account has spaces" do
+    before do
+      allow(goat).to receive(:list_spaces).with(:old)
+        .and_raise(GoatService::SpacesCheckFailedError, 'Spaces check failed: old.pds answered listSpaces with 403 Forbidden')
+    end
+
+    it 'stops before the PLC step' do
+      described_class.perform_now(migration.id)
+
+      migration.reload
+      expect(migration).to be_failed
+      expect(migration.error_code).to eq('spaces_check_failed')
+      expect(SpaceTransferService).not_to have_received(:new)
+    end
+  end
+
   context 'when the old PDS has no spaces support' do
     before { allow(goat).to receive(:list_spaces).with(:old).and_raise(GoatService::SpacesUnsupportedError, '501') }
 

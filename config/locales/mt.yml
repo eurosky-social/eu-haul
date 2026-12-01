@@ -566,6 +566,13 @@ mt:
         current_status: "Il-migrazzjoni waqfet qabel ma nbidlet l-identità tiegħek"
         what_to_do:
           contact_support: "Ikteb lil %{support_email} bit-token tal-migrazzjoni tiegħek %{token}, u nsolvuha mal-fornitur"
+      spaces_check_failed:
+        title: "Ma stajniex niċċekkjaw l-Spaces tal-kont tiegħek"
+        what_happened: "Staqsejna lil %{old_pds} liema Spaces juża l-kont tiegħek (postijiet privati, gruppi jew kontenut ieħor li jarawh xi nies biss), u wieġeb bi żball. Mingħajr dik it-tweġiba, migrazzjoni issa tista' tħalli lil xi wħud minnhom warajha."
+        current_status: "Il-migrazzjoni waqfet qabel ma nbidlet l-identità tiegħek. Il-kont tiegħek fuq %{old_pds} jaħdem bħal qabel."
+        what_to_do:
+          try_later: "Ibda migrazzjoni ġdida aktar tard: il-problema tista' tkun temporanja"
+          contact_support: "Jekk jerġa' jiġri, ikteb lil %{support_email} bit-token tal-migrazzjoni %{token}"
       email_taken:
         title: "L-indirizz tal-email diġà jintuża fuq il-PDS il-ġdid"
         what_happened: "%{new_pds} diġà għandu kont ieħor b'%{email}. Server jippermetti kont wieħed biss għal kull indirizz tal-email, għalhekk il-kont tiegħek ma setax jinħoloq hemmhekk. Il-kont tiegħek fuq %{old_pds} ma ntmessx."

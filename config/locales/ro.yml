@@ -566,6 +566,13 @@ ro:
         current_status: "Migrarea s-a oprit înainte ca identitatea ta să fie schimbată"
         what_to_do:
           contact_support: "Scrie la %{support_email} cu tokenul de migrare %{token} și rezolvăm cu furnizorul"
+      spaces_check_failed:
+        title: "Nu am putut verifica Spaces ale contului tău"
+        what_happened: "Am întrebat %{old_pds} ce Spaces folosește contul tău (postări private, grupuri sau alt conținut pe care îl văd doar unele persoane) și a răspuns cu o eroare. Fără acest răspuns, o migrare acum ar putea lăsa în urmă unele dintre ele."
+        current_status: "Migrarea s-a oprit înainte ca identitatea ta să fie schimbată. Contul tău de pe %{old_pds} funcționează ca înainte."
+        what_to_do:
+          try_later: "Pornește o nouă migrare mai târziu: problema poate fi temporară"
+          contact_support: "Dacă se repetă, scrie la %{support_email} cu tokenul de migrare %{token}"
       email_taken:
         title: "Adresa de email este deja folosită pe noul PDS"
         what_happened: "%{new_pds} are deja un alt cont cu %{email}. Un server permite un singur cont pentru fiecare adresă de email, așa că nu am putut crea acolo contul dumneavoastră. Contul de pe %{old_pds} nu a fost atins."

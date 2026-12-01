@@ -566,6 +566,13 @@ fi:
         current_status: "Siirto pysähtyi ennen kuin identiteettiäsi muutettiin"
         what_to_do:
           contact_support: "Kirjoita osoitteeseen %{support_email} ja mainitse siirtotunnuksesi %{token}, niin selvitämme asian palveluntarjoajan kanssa"
+      spaces_check_failed:
+        title: "Emme voineet tarkistaa tilisi Spaces-tiloja"
+        what_happened: "Kysyimme palvelulta %{old_pds}, mitä Spaces-tiloja tilisi käyttää (yksityisiä julkaisuja, ryhmiä tai muuta sisältöä, jonka vain osa ihmisistä näkee), ja se vastasi virheellä. Ilman tätä vastausta siirto nyt voisi jättää osan niistä jälkeen."
+        current_status: "Siirto pysähtyi ennen kuin identiteettiäsi muutettiin. Tilisi palvelussa %{old_pds} toimii kuten ennenkin."
+        what_to_do:
+          try_later: "Aloita uusi siirto myöhemmin: ongelma voi olla tilapäinen"
+          contact_support: "Jos näin käy uudelleen, kirjoita osoitteeseen %{support_email} ja mainitse siirtotunnuksesi %{token}"
       email_taken:
         title: "Sähköpostiosoite on jo käytössä uudella PDS:llä"
         what_happened: "Palvelimella %{new_pds} on jo toinen tili osoitteella %{email}. Palvelin sallii vain yhden tilin sähköpostiosoitetta kohden, joten tiliäsi ei voitu luoda sinne. Tiliisi palvelimella %{old_pds} ei ole koskettu."

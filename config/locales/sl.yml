@@ -566,6 +566,13 @@ sl:
         current_status: "Selitev se je ustavila, preden je bila tvoja identiteta spremenjena"
         what_to_do:
           contact_support: "Piši na %{support_email} s svojim žetonom selitve %{token} in to bomo uredili s ponudnikom"
+      spaces_check_failed:
+        title: "Spaces tvojega računa nismo mogli preveriti"
+        what_happened: "%{old_pds} smo vprašali, katere Spaces uporablja tvoj račun (zasebne objave, skupine ali drugo vsebino, ki jo vidijo le nekateri), in odgovoril je z napako. Brez tega odgovora bi selitev zdaj lahko nekatere pustila za sabo."
+        current_status: "Selitev se je ustavila, preden je bila tvoja identiteta spremenjena. Tvoj račun na %{old_pds} deluje kot prej."
+        what_to_do:
+          try_later: "Novo selitev začni pozneje: težava je morda začasna"
+          contact_support: "Če se ponovi, piši na %{support_email} z žetonom selitve %{token}"
       email_taken:
         title: "E-poštni naslov se na novem PDS že uporablja"
         what_happened: "%{new_pds} že ima drug račun z naslovom %{email}. Strežnik dovoli le en račun na e-poštni naslov, zato vašega računa tam ni bilo mogoče ustvariti. Vaš račun na %{old_pds} je ostal nedotaknjen."

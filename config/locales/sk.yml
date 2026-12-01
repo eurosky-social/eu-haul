@@ -566,6 +566,13 @@ sk:
         current_status: "Migrácia sa zastavila skôr, ako sa zmenila vaša identita"
         what_to_do:
           contact_support: "Napíšte na %{support_email} so svojím migračným tokenom %{token} a vyriešime to s poskytovateľom"
+      spaces_check_failed:
+        title: "Nepodarilo sa overiť Spaces vášho účtu"
+        what_happened: "Spýtali sme sa %{old_pds}, ktoré Spaces váš účet používa (súkromné príspevky, skupiny alebo iný obsah, ktorý vidia len niektorí ľudia), a odpovedal chybou. Bez tejto odpovede by migrácia teraz mohla niektoré z nich nechať za sebou."
+        current_status: "Migrácia sa zastavila skôr, ako sa zmenila vaša identita. Váš účet na %{old_pds} funguje ako predtým."
+        what_to_do:
+          try_later: "Spustite novú migráciu neskôr: problém môže byť dočasný"
+          contact_support: "Ak sa to stane znova, napíšte na %{support_email} a uveďte token migrácie %{token}"
       email_taken:
         title: "E-mailová adresa sa na novom PDS už používa"
         what_happened: "Na %{new_pds} už existuje iný účet s adresou %{email}. Server povoľuje len jeden účet na e-mailovú adresu, preto tam váš účet nemohol byť vytvorený. Váš účet na %{old_pds} zostal nedotknutý."

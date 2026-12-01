@@ -143,6 +143,8 @@ module MigrationErrorHelper
       :spaces_not_moved
     when /\ASpaces rejected by the new PDS:/
       :spaces_rejected
+    when /\ASpaces check failed:/
+      :spaces_check_failed
 
     # Legacy catch-all for older "CRITICAL:" PLC messages (before pre/post split)
     when /\ACRITICAL:.*PLC/
@@ -192,6 +194,8 @@ module MigrationErrorHelper
       spaces_not_moved_context(migration)
     when :spaces_rejected
       spaces_rejected_context(migration)
+    when :spaces_check_failed
+      spaces_check_failed_context(migration)
     else
       generic_context(migration, retry_attempt, max_attempts)
     end
@@ -388,6 +392,32 @@ module MigrationErrorHelper
       ],
       show_retry_button: false,
       show_retry_info: false,
+      show_contact_support: true,
+      support_email: support_email,
+      migration_token: migration.token,
+      did: migration.did
+    }
+  end
+
+  # The old PDS answered the question "which spaces does this account have"
+  # with an error that doesn't mean "none" (GoatService#list_spaces). Stopped
+  # before the PLC step, so nothing changed for the account.
+  def self.spaces_check_failed_context(migration)
+    support_email = ENV.fetch('SUPPORT_EMAIL', 'support@example.com')
+
+    {
+      severity: :error,
+      icon: "🔒",
+      title: t("spaces_check_failed.title"),
+      what_happened: t("spaces_check_failed.what_happened", old_pds: migration.old_pds_host),
+      current_status: t("spaces_check_failed.current_status", old_pds: migration.old_pds_host),
+      what_to_do: [
+        t("spaces_check_failed.what_to_do.try_later"),
+        t("spaces_check_failed.what_to_do.contact_support", support_email: support_email, token: migration.token)
+      ],
+      show_retry_button: false,
+      show_retry_info: false,
+      show_new_migration_button: true,
       show_contact_support: true,
       support_email: support_email,
       migration_token: migration.token,
