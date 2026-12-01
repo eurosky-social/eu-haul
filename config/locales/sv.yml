@@ -566,6 +566,13 @@ sv:
         current_status: "Migreringen stoppades innan din identitet ändrades"
         what_to_do:
           contact_support: "Skriv till %{support_email} med din migreringstoken %{token}, så löser vi det med leverantören"
+      spaces_check_failed:
+        title: "Vi kunde inte kontrollera ditt konto efter Spaces"
+        what_happened: "Vi frågade %{old_pds} vilka Spaces ditt konto använder (privata inlägg, grupper eller annat innehåll som bara vissa personer ser) och fick ett fel som svar. Utan det svaret kan en migrering nu lämna några av dem kvar."
+        current_status: "Migreringen stoppades innan din identitet ändrades. Ditt konto på %{old_pds} fungerar som förut."
+        what_to_do:
+          try_later: "Starta en ny migrering senare: problemet kan vara tillfälligt"
+          contact_support: "Om det händer igen, skriv till %{support_email} med din migreringstoken %{token}"
       email_taken:
         title: "E-postadressen används redan på den nya PDS:en"
         what_happened: "%{new_pds} har redan ett annat konto med %{email}. En server tillåter bara ett konto per e-postadress, så ditt konto kunde inte skapas där. Ditt konto på %{old_pds} är orört."

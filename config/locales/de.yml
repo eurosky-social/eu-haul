@@ -566,6 +566,13 @@ de:
         current_status: "Die Migration wurde gestoppt, bevor deine Identität geändert wurde"
         what_to_do:
           contact_support: "Schreib an %{support_email} mit deinem Migrations-Token %{token}, wir klären es mit dem Anbieter"
+      spaces_check_failed:
+        title: "Wir konnten dein Konto nicht auf Spaces prüfen"
+        what_happened: "Wir haben %{old_pds} gefragt, welche Spaces dein Konto nutzt (private Beiträge, Gruppen oder andere Inhalte, die nur bestimmte Personen sehen), und eine Fehlermeldung erhalten. Ohne diese Antwort könnte ein Umzug jetzt einige davon zurücklassen."
+        current_status: "Die Migration wurde gestoppt, bevor deine Identität geändert wurde. Dein Konto auf %{old_pds} funktioniert wie bisher."
+        what_to_do:
+          try_later: "Starte später eine neue Migration: Das Problem ist vielleicht nur vorübergehend"
+          contact_support: "Wenn es wieder passiert, schreib an %{support_email} mit deinem Migrations-Token %{token}"
       email_taken:
         title: "E-Mail-Adresse auf dem neuen PDS bereits vergeben"
         what_happened: "Auf %{new_pds} gibt es bereits ein anderes Konto mit %{email}. Ein Server erlaubt pro E-Mail-Adresse nur ein Konto, deshalb konnte Ihr Konto dort nicht angelegt werden. Ihr Konto auf %{old_pds} ist unverändert."

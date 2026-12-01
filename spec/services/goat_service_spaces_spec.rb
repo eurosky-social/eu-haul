@@ -54,11 +54,12 @@ RSpec.describe GoatService, 'spaces' do
       expect(goat.list_spaces(:old).map { |s| s['space'] }).to eq([own_space, other_space])
     end
 
-    it 'raises SpacesUnsupportedError when the PDS has no spaces' do
-      stub_request(:get, xrpc(old_host, 'com.atproto.space.listSpaces'))
-        .to_return(json({ error: 'MethodNotImplemented', message: 'Method Not Implemented' }, status: 501))
+    it 'records that the PDS listed the spaces' do
+      stub_request(:get, xrpc(old_host, 'com.atproto.space.listSpaces')).to_return(json(spaces: []))
 
-      expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpacesUnsupportedError)
+      goat.list_spaces(:old)
+
+      expect(migration.reload.progress_data['spaces_check_old']).to eq('listed')
     end
 
     it 'renews an expired access token once and asks again' do
@@ -123,21 +124,117 @@ RSpec.describe GoatService, 'spaces' do
     expect(old_client).to have_received(:perform_token_refresh).once
   end
 
-  describe '#list_spaces on a PDS without spaces' do
-    # A reference PDS with no AppView configured, or another PDS
-    # implementation, refuses the unknown method with a client error
-    it 'treats a client error as no spaces support' do
-      stub_request(:get, xrpc(old_host, 'com.atproto.space.listSpaces'))
-        .to_return(json({ error: 'InvalidRequest', message: 'No service configured for com.atproto.space.listSpaces' }, status: 400))
+  # A spaces-capable PDS answers the account's own full-access session with
+  # a 200. Any other answer counts as "no spaces" only when the PDS gives the
+  # same answer for a method that doesn't exist, and the session works there.
+  # Everything else fails closed: an account with spaces must not move
+  # without them because of an unexpected error.
+  describe '#list_spaces when the PDS does not list the spaces' do
+    let(:probe) { xrpc(old_host, GoatService::SPACE_PROBE_NSID) }
+    let(:session) { xrpc(old_host, 'com.atproto.server.getSession') }
+
+    before { stub_request(:get, session).to_return(json(did: did, handle: 'test.old.example')) }
+
+    def list_spaces_answers(response)
+      stub_request(:get, xrpc(old_host, 'com.atproto.space.listSpaces')).to_return(response)
+    end
+
+    it 'counts 501 MethodNotImplemented as no spaces when an unknown method gets the same' do
+      not_implemented = json({ error: 'MethodNotImplemented', message: 'Method Not Implemented' }, status: 501)
+      list_spaces_answers(not_implemented)
+      stub_request(:get, probe).to_return(not_implemented)
+
+      expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpacesUnsupportedError)
+      expect(migration.reload.progress_data['spaces_check_old']).to eq('unsupported: 501 MethodNotImplemented')
+    end
+
+    # A reference PDS with no AppView configured
+    it 'counts a client error as no spaces when an unknown method gets the same' do
+      list_spaces_answers(json({ error: 'InvalidRequest', message: 'No service configured for com.atproto.space.listSpaces' }, status: 400))
+      stub_request(:get, probe)
+        .to_return(json({ error: 'InvalidRequest', message: "No service configured for #{GoatService::SPACE_PROBE_NSID}" }, status: 400))
+
+      expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpacesUnsupportedError)
+      expect(migration.reload.progress_data['spaces_check_old']).to eq('unsupported: 400 InvalidRequest')
+    end
+
+    it 'counts a plain 404 as no spaces when an unknown method gets the same' do
+      list_spaces_answers(status: 404, body: 'Not Found')
+      stub_request(:get, probe).to_return(status: 404, body: 'Not Found')
 
       expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpacesUnsupportedError)
     end
 
-    it 'does not hide a server failure' do
+    it 'fails closed on a client error an unknown method does not get' do
+      list_spaces_answers(json({ error: 'InvalidRequest', message: 'something else' }, status: 400))
+      stub_request(:get, probe).to_return(json({ error: 'MethodNotImplemented' }, status: 501))
+
+      expect { goat.list_spaces(:old) }
+        .to raise_error(GoatService::SpacesCheckFailedError, /\ASpaces check failed: .*400 InvalidRequest/)
+      expect(migration.reload.progress_data['spaces_check_old']).to eq('failed: 400 InvalidRequest')
+    end
+
+    it 'fails closed on a 501 an unknown method does not get' do
+      list_spaces_answers(json({ error: 'MethodNotImplemented' }, status: 501))
+      stub_request(:get, probe).to_return(json({ error: 'InvalidRequest' }, status: 400))
+
+      expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpacesCheckFailedError)
+    end
+
+    # The same refusal for every method says something about the session,
+    # not about spaces
+    it 'fails closed when the session does not work there either' do
+      forbidden = json({ error: 'Forbidden', message: 'nope' }, status: 403)
+      list_spaces_answers(forbidden)
+      stub_request(:get, probe).to_return(forbidden)
+      stub_request(:get, session).to_return(forbidden)
+
+      expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpacesCheckFailedError)
+    end
+
+    it 'fails closed when the unknown method cannot be asked' do
+      list_spaces_answers(json({ error: 'InvalidRequest' }, status: 400))
+      stub_request(:get, probe).to_timeout
+
+      expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpacesCheckFailedError)
+    end
+
+    it 'renews a token refused as 400 InvalidToken once and asks again' do
       stub_request(:get, xrpc(old_host, 'com.atproto.space.listSpaces'))
-        .to_return(json({ error: 'InternalServerError' }, status: 500))
+        .with(headers: { 'Authorization' => 'Bearer old-token' })
+        .to_return(json({ error: 'InvalidToken', message: 'Bad token scope' }, status: 400))
+      stub_request(:get, xrpc(old_host, 'com.atproto.space.listSpaces'))
+        .with(headers: { 'Authorization' => 'Bearer old-token-fresh' })
+        .to_return(json(spaces: [{ space: own_space }]))
+
+      expect(goat.list_spaces(:old).map { |s| s['space'] }).to eq([own_space])
+      expect(old_client).to have_received(:perform_token_refresh).once
+    end
+
+    # A refused session says nothing about spaces: retried by the job, never
+    # compared with the unknown method (which would refuse it too)
+    it 'does not read a token refused even after a refresh as no spaces' do
+      list_spaces_answers(json({ error: 'InvalidToken', message: 'Bad token scope' }, status: 400))
 
       expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpaceRequestError)
+      expect(a_request(:get, probe)).not_to have_been_made
+    end
+
+    it 'does not hide a server failure' do
+      list_spaces_answers(json({ error: 'InternalServerError' }, status: 500))
+
+      expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpaceRequestError)
+      expect(a_request(:get, probe)).not_to have_been_made
+    end
+
+    it 'does not check a failure on a later page' do
+      stub_request(:get, "#{old_host}/xrpc/com.atproto.space.listSpaces?limit=100")
+        .to_return(json(spaces: [{ space: own_space }], cursor: 'c1'))
+      stub_request(:get, "#{old_host}/xrpc/com.atproto.space.listSpaces?limit=100&cursor=c1")
+        .to_return(json({ error: 'InvalidCursor' }, status: 400))
+
+      expect { goat.list_spaces(:old) }.to raise_error(GoatService::SpaceRequestError)
+      expect(a_request(:get, probe)).not_to have_been_made
     end
   end
 

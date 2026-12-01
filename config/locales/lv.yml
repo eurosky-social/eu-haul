@@ -566,6 +566,13 @@ lv:
         current_status: "Migrācija tika apturēta, pirms tika mainīta tava identitāte"
         what_to_do:
           contact_support: "Raksti uz %{support_email}, norādot savu migrācijas žetonu %{token}, un mēs to atrisināsim ar pakalpojumu sniedzēju"
+      spaces_check_failed:
+        title: "Mēs nevarējām pārbaudīt tava konta Spaces"
+        what_happened: "Mēs jautājām %{old_pds}, kādus Spaces izmanto tavs konts (privātus ierakstus, grupas vai citu saturu, ko redz tikai daži cilvēki), un saņēmām kļūdu. Bez šīs atbildes migrācija tagad varētu daļu no tiem atstāt."
+        current_status: "Migrācija tika apturēta, pirms tika mainīta tava identitāte. Tavs konts %{old_pds} darbojas kā iepriekš."
+        what_to_do:
+          try_later: "Sāc jaunu migrāciju vēlāk: problēma var būt īslaicīga"
+          contact_support: "Ja tas atkārtojas, raksti uz %{support_email}, norādot migrācijas tokenu %{token}"
       email_taken:
         title: "E-pasta adrese jau tiek izmantota jaunajā PDS"
         what_happened: "%{new_pds} jau ir cits konts ar adresi %{email}. Serveris atļauj tikai vienu kontu katrai e-pasta adresei, tāpēc jūsu kontu tur nevarēja izveidot. Jūsu konts %{old_pds} nav skarts."

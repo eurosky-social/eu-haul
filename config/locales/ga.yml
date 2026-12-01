@@ -566,6 +566,13 @@ ga:
         current_status: "Stopadh an t-aistriú sular athraíodh d'aitheantas"
         what_to_do:
           contact_support: "Scríobh chuig %{support_email} le do chomhartha aistrithe %{token}, agus réiteoimid é leis an soláthraí"
+      spaces_check_failed:
+        title: "Níorbh fhéidir linn do chuntas a sheiceáil le haghaidh Spaces"
+        what_happened: "D'fhiafraíomar de %{old_pds} cé na Spaces a úsáideann do chuntas (postálacha príobháideacha, grúpaí nó ábhar eile nach bhfeiceann ach daoine áirithe), agus d'fhreagair sé le hearráid. Gan an freagra sin, d'fhéadfadh aistriú anois cuid acu a fhágáil ina dhiaidh."
+        current_status: "Stopadh an t-aistriú sular athraíodh d'aitheantas. Oibríonn do chuntas ar %{old_pds} mar a bhí."
+        what_to_do:
+          try_later: "Tosaigh aistriú nua níos déanaí: b'fhéidir gur fadhb shealadach í"
+          contact_support: "Má tharlaíonn sé arís, scríobh chuig %{support_email} le do chomhartha aistrithe %{token}"
       email_taken:
         title: "Seoladh ríomhphoist in úsáid cheana ar an PDS nua"
         what_happened: "Tá cuntas eile ag %{new_pds} cheana le %{email}. Ní cheadaíonn freastalaí ach cuntas amháin in aghaidh an tseolta ríomhphoist, mar sin níorbh fhéidir do chuntas a chruthú ansin. Níor athraíodh do chuntas ar %{old_pds}."

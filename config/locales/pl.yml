@@ -566,6 +566,13 @@ pl:
         current_status: "Migracja została zatrzymana, zanim zmieniono Twoją tożsamość"
         what_to_do:
           contact_support: "Napisz na %{support_email}, podając token migracji %{token}, a wyjaśnimy to z dostawcą"
+      spaces_check_failed:
+        title: "Nie udało się sprawdzić Spaces Twojego konta"
+        what_happened: "Zapytaliśmy %{old_pds}, z jakich Spaces korzysta Twoje konto (prywatne wpisy, grupy lub inne treści widoczne tylko dla niektórych osób), i otrzymaliśmy błąd. Bez tej odpowiedzi przeniesienie teraz mogłoby część z nich zostawić."
+        current_status: "Migracja została zatrzymana, zanim zmieniono Twoją tożsamość. Twoje konto na %{old_pds} działa jak dotąd."
+        what_to_do:
+          try_later: "Rozpocznij nową migrację później: problem może być tymczasowy"
+          contact_support: "Jeśli to się powtórzy, napisz na %{support_email}, podając token migracji %{token}"
       email_taken:
         title: "Adres e-mail jest już używany na nowym PDS"
         what_happened: "Na %{new_pds} istnieje już inne konto z adresem %{email}. Serwer pozwala na tylko jedno konto na adres e-mail, więc nie udało się tam utworzyć Twojego konta. Twoje konto na %{old_pds} pozostało nienaruszone."

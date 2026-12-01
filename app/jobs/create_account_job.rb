@@ -221,7 +221,9 @@ class CreateAccountJob < ApplicationJob
   # must not move: the spaces it runs would stop working for every member,
   # and its records in other spaces would look deleted. Stops it before the
   # PLC step, the point of no return, so the account keeps working on the
-  # old PDS. A failed spaces call raises and is retried like any other.
+  # old PDS. A failed spaces call raises and is retried like any other; an
+  # answer that says neither "these spaces" nor "no spaces here" stops the
+  # migration (fail closed).
   def stopped_for_spaces?(migration, goat)
     return false if EuroskyConfig.move_spaces?
 
@@ -230,6 +232,11 @@ class CreateAccountJob < ApplicationJob
       goat.list_spaces(:old)
     rescue GoatService::SpacesUnsupportedError
       []
+    rescue GoatService::SpacesCheckFailedError => e
+      Rails.logger.warn("[CreateAccountJob] #{migration.token}: #{e.message}; stopping")
+      migration.mark_failed!(e.message, error_code: :spaces_check_failed)
+      notify_spaces_stop(migration)
+      return true
     end
     migration.merge_progress!('spaces_total' => spaces.length, 'spaces_checked_at' => Time.current.iso8601)
     return false if spaces.empty?
@@ -239,12 +246,14 @@ class CreateAccountJob < ApplicationJob
       "Spaces not moved yet: the account has #{spaces.length} spaces, and this eu-haul does not move spaces yet",
       error_code: :spaces_not_moved
     )
-    begin
-      MigrationMailer.migration_failed(migration).deliver_later
-    rescue StandardError => e
-      Rails.logger.error("[CreateAccountJob] Failed to queue the spaces notice for #{migration.token}: #{e.message}")
-    end
+    notify_spaces_stop(migration)
     true
+  end
+
+  def notify_spaces_stop(migration)
+    MigrationMailer.migration_failed(migration).deliver_later
+  rescue StandardError => e
+    Rails.logger.error("[CreateAccountJob] Failed to queue the spaces notice for #{migration.token}: #{e.message}")
   end
 
   def handle_error(migration, error)

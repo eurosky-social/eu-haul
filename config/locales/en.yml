@@ -566,6 +566,13 @@ en:
         current_status: "Migration stopped before your identity was changed"
         what_to_do:
           contact_support: "Write to %{support_email} with your migration token %{token}, and we'll sort it out with the provider"
+      spaces_check_failed:
+        title: "We couldn't check your account for Spaces"
+        what_happened: "We asked %{old_pds} which Spaces your account uses (private posts, groups or other content that only some people can see), and it answered with an error. Without that answer, moving now could leave some of them behind."
+        current_status: "Migration stopped before your identity was changed. Your account on %{old_pds} works as before."
+        what_to_do:
+          try_later: "Start a new migration later: the problem may be temporary"
+          contact_support: "If it happens again, write to %{support_email} with your migration token %{token}"
       email_taken:
         title: "Email address already in use on the new PDS"
         what_happened: "%{new_pds} already has another account with %{email}. A server allows only one account per email address, so your account couldn't be created there. Your account on %{old_pds} is untouched."

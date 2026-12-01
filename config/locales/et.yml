@@ -566,6 +566,13 @@ et:
         current_status: "Migratsioon peatati enne, kui sinu identiteeti muudeti"
         what_to_do:
           contact_support: "Kirjuta aadressile %{support_email} oma migratsioonitõendiga %{token} ja lahendame selle teenusepakkujaga"
+      spaces_check_failed:
+        title: "Me ei saanud sinu konto Spaces'e kontrollida"
+        what_happened: "Küsisime teenuselt %{old_pds}, milliseid Spaces'e sinu konto kasutab (privaatpostitused, grupid või muu sisu, mida näevad ainult mõned inimesed), ja see vastas veaga. Ilma selle vastuseta võiks kolimine praegu osa neist maha jätta."
+        current_status: "Migratsioon peatati enne, kui sinu identiteeti muudeti. Sinu konto teenuses %{old_pds} töötab nagu varem."
+        what_to_do:
+          try_later: "Alusta hiljem uut migratsiooni: probleem võib olla ajutine"
+          contact_support: "Kui see kordub, kirjuta aadressile %{support_email} ja lisa oma migratsiooni token %{token}"
       email_taken:
         title: "E-posti aadress on uues PDS-is juba kasutusel"
         what_happened: "Serveris %{new_pds} on juba teine konto aadressiga %{email}. Server lubab ühe e-posti aadressi kohta ainult ühte kontot, seega ei saanud teie kontot sinna luua. Teie konto serveris %{old_pds} on puutumata."

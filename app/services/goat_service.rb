@@ -183,7 +183,19 @@ class GoatService
   class HandleNotFoundError < GoatError; end  # Raised when the network answered and the handle does not exist
 
   # atproto spaces (permissioned data)
-  class SpacesUnsupportedError < GoatError; end  # The PDS does not implement spaces
+  # The PDS does not implement spaces. xrpc_error: the error name it gave
+  class SpacesUnsupportedError < GoatError
+    attr_reader :xrpc_error
+
+    def initialize(message = nil, xrpc_error: nil, **context)
+      @xrpc_error = xrpc_error
+      super(message, **context)
+    end
+  end
+  # listSpaces failed in a way that says neither "these are the spaces" nor
+  # "this PDS has no spaces". Moving on could leave spaces behind, and the
+  # same question gets the same answer, so the migration stops.
+  class SpacesCheckFailedError < GoatError; end
   class SpaceImportRejectedError < GoatError; end  # The new PDS refused space data for good; retrying won't help
 
   # A failed spaces call, with the XRPC error name the PDS gave (RepoNotFound, ...)
@@ -873,24 +885,42 @@ class GoatService
     UnsupportedPolicy InvalidSpaceMeta InvalidRepoFile RepoMismatch NotAuthorized SpaceNotFound
   ].freeze
 
+  LIST_SPACES_NSID = 'com.atproto.space.listSpaces'
+
+  # A method no PDS has. A PDS without spaces answers listSpaces exactly as
+  # it answers this one, whatever that answer is: 501 MethodNotImplemented
+  # from the reference PDS's AppView, 400 "No service configured" from a
+  # reference PDS without one, a plain 404 from other implementations.
+  SPACE_PROBE_NSID = 'com.atproto.space.euhaulUnknownMethodProbe'
+
+  # XRPC error names for "no such method"
+  SPACE_UNKNOWN_METHOD_ERRORS = %w[MethodNotImplemented XRPCNotSupported].freeze
+
   # Every space the account has written to or runs, on the old (:old) or new
   # (:new) PDS, as listSpaces returns them ({ 'space' => 'at://...', ... }).
-  # Raises SpacesUnsupportedError when that PDS has no spaces: a PDS without
-  # them forwards the call to its AppView, which answers 501, but other PDS
-  # implementations answer with other client errors, while a spaces-capable
-  # PDS always answers its own account with a 200.
+  #
+  # A spaces-capable PDS answers an account's own full-access session with a
+  # 200, so any other answer to the first page is checked before it counts
+  # as "no spaces" (spaces_unsupported?). Fails closed:
+  # - SpacesUnsupportedError: the PDS answers listSpaces like a method it
+  #   doesn't have, and the session works there
+  # - SpacesCheckFailedError: any other client error
+  # - SpaceRequestError / RateLimitError / TimeoutError: a server or network
+  #   failure, a token refused even after a refresh; retried by the caller
+  # Records the outcome in progress_data["spaces_check_<side>"].
   def list_spaces(side)
     spaces = []
     cursor = nil
     loop do
       params = { limit: SPACE_LIST_LIMIT }
       params[:cursor] = cursor if cursor
-      body = space_get_json(side, 'com.atproto.space.listSpaces', params)
+      body = cursor ? space_get_json(side, LIST_SPACES_NSID, params) : first_spaces_page(side, params)
       page = Array(body['spaces'])
       spaces.concat(page)
       cursor = body['cursor']
       break if cursor.blank? || page.empty?
     end
+    record_spaces_check(side, 'listed')
     spaces
   end
 
@@ -1270,9 +1300,74 @@ class GoatService
   end
 
   # 401, or 400 ExpiredToken, which is how the reference PDS answers an
-  # expired token (see token_rejected?)
+  # expired token (see token_rejected?), or 400 InvalidToken, its answer to
+  # a malformed token or one with the wrong scope
   def space_token_rejected?(error)
-    error.http_status == 401 || (error.http_status == 400 && error.xrpc_error == 'ExpiredToken')
+    error.http_status == 401 ||
+      (error.http_status == 400 && %w[ExpiredToken InvalidToken].include?(error.xrpc_error))
+  end
+
+  # The first listSpaces page, or why there is none. See list_spaces.
+  def first_spaces_page(side, params)
+    space_get_json(side, LIST_SPACES_NSID, params)
+  rescue SpacesUnsupportedError, SpaceRequestError => e
+    raise unless spaces_answer_to_check?(e)
+
+    answer = [e.http_status, e.xrpc_error]
+    if spaces_unsupported?(side, answer)
+      record_spaces_check(side, "unsupported: #{answer.compact.join(' ')}")
+      raise SpacesUnsupportedError.new("#{e.message} (answered like a method #{space_host(side)} doesn't have)",
+                                       xrpc_error: e.xrpc_error, http_status: e.http_status)
+    end
+
+    record_spaces_check(side, "failed: #{answer.compact.join(' ')}")
+    raise SpacesCheckFailedError.new(
+      "Spaces check failed: #{space_host(side)} answered listSpaces with #{answer.compact.join(' ')}, " \
+      "so it isn't known whether the account has spaces",
+      http_status: e.http_status
+    )
+  end
+
+  # The answers that can mean "no such method": 501, and client errors other
+  # than a refused token (with_space_auth already renewed it once; it says
+  # nothing about spaces). Other server errors are transient: retried.
+  def spaces_answer_to_check?(error)
+    status = error.http_status.to_i
+    return true if status == 501
+    return false unless (400..499).cover?(status)
+
+    !(error.is_a?(SpaceRequestError) && space_token_rejected?(error))
+  end
+
+  # True when the PDS answers listSpaces exactly as it answers a method that
+  # doesn't exist (same status, same XRPC error name), and the same session
+  # works there, so the answer isn't about the session either.
+  def spaces_unsupported?(side, answer)
+    token = space_access_token(side)
+    probe = space_probe(side, SPACE_PROBE_NSID, token)
+    return false unless probe == answer
+
+    space_probe(side, 'com.atproto.server.getSession', token).first == 200
+  rescue StandardError => e
+    logger.warn("Could not tell whether #{space_host(side)} has spaces: #{e.class}: #{e.message}")
+    false
+  end
+
+  # [HTTP status, XRPC error name or nil] of a GET with the given token
+  def space_probe(side, nsid, token)
+    response = HTTParty.get(
+      space_url(side, nsid).to_s,
+      headers: { 'Authorization' => "Bearer #{token}", 'Accept' => 'application/json' },
+      timeout: 30
+    )
+    parsed = JSON.parse(response.body.to_s) rescue {}
+    [response.code, (parsed['error'].presence if parsed.is_a?(Hash))]
+  end
+
+  def record_spaces_check(side, outcome)
+    migration.merge_progress!("spaces_check_#{side}" => outcome)
+  rescue StandardError => e
+    logger.warn("Could not record the spaces check for #{migration.token}: #{e.message}")
   end
 
   def space_url(side, nsid, params = nil)
@@ -1382,18 +1477,13 @@ class GoatService
     detail = parsed['message'].presence || name || "HTTP #{status}"
     message = "#{nsid}: #{status} #{detail}"
 
-    if status == 501 || status == 404 || name == 'MethodNotImplemented'
-      raise SpacesUnsupportedError.new(message, http_status: status)
+    # "No such method". For listSpaces, first_spaces_page checks this
+    # against a method that doesn't exist before it counts as "no spaces".
+    if status == 501 || SPACE_UNKNOWN_METHOD_ERRORS.include?(name) || (status == 404 && name.nil?)
+      raise SpacesUnsupportedError.new(message, xrpc_error: name, http_status: status)
     end
     if status == 429
       raise RateLimitError.new(message, http_status: status)
-    end
-    # See list_spaces: any other client error there means "no spaces here"
-    # (a turned-down token, 401 or 400 ExpiredToken, is retried with a fresh
-    # one instead)
-    if nsid == 'com.atproto.space.listSpaces' && (400..499).cover?(status) && status != 401 &&
-       !%w[InvalidCursor ExpiredToken].include?(name)
-      raise SpacesUnsupportedError.new(message, http_status: status)
     end
     if SPACE_IMPORT_REJECTIONS.include?(name) && nsid.start_with?('com.atproto.space.import')
       raise SpaceImportRejectedError.new(message, http_status: status, body_snippet: name)

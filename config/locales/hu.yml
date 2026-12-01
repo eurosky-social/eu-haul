@@ -566,6 +566,13 @@ hu:
         current_status: "Az átköltözés leállt, mielőtt az identitásod megváltozott volna"
         what_to_do:
           contact_support: "Írj ide: %{support_email}, és add meg az átköltözési tokened (%{token}), mi pedig rendezzük a szolgáltatóval"
+      spaces_check_failed:
+        title: "Nem tudtuk ellenőrizni a fiókod Spaces-ét"
+        what_happened: "Megkérdeztük a(z) %{old_pds} szolgáltatót, milyen Spaces-t használ a fiókod (privát bejegyzések, csoportok vagy más tartalom, amelyet csak néhány ember lát), és hibával válaszolt. E válasz nélkül egy átköltözés most néhányat hátrahagyhatna közülük."
+        current_status: "Az átköltözés leállt, mielőtt az identitásod megváltozott volna. A fiókod a(z) %{old_pds} szolgáltatónál ugyanúgy működik."
+        what_to_do:
+          try_later: "Indíts később új átköltözést: lehet, hogy a hiba átmeneti"
+          contact_support: "Ha újra előfordul, írj a(z) %{support_email} címre a(z) %{token} átköltözési tokennel"
       email_taken:
         title: "Az e-mail-cím már foglalt az új PDS-en"
         what_happened: "A(z) %{new_pds} szerveren már van egy másik fiók a(z) %{email} címmel. Egy szerveren e-mail-címenként csak egy fiók lehet, ezért az Ön fiókját nem lehetett ott létrehozni. A(z) %{old_pds} szerveren lévő fiókja érintetlen."
