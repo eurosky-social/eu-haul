@@ -85,6 +85,14 @@ RSpec.describe SpacesPlcGate do
     expect { gate.check! }.to raise_error(SpacesPlcGate::SpacesOutOfSyncError, /1 spaces differ/)
   end
 
+  it 'counts a repo with the same commit data as moved, whatever its revision (an import writes a new one)' do
+    allow(goat).to receive(:list_spaces).with(:old).and_return([entry(other, '3a', { '$bytes' => 'x' })])
+    allow(goat).to receive(:list_spaces).with(:new).and_return([entry(other, '3z', { '$bytes' => 'x' })])
+    expect(transfer).not_to receive(:transfer)
+
+    expect { gate.check! }.not_to raise_error
+  end
+
   it 'compares the commit data, not only the revision' do
     allow(goat).to receive(:list_spaces).with(:old).and_return([entry(other, '3a', { '$bytes' => 'x' })])
     allow(goat).to receive(:list_spaces).with(:new).and_return([entry(other, '3a', { '$bytes' => 'y' })])

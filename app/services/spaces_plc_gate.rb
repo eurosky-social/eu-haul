@@ -11,8 +11,10 @@
 #      support there): nothing to check.
 #   2. With the spaces move off: stops (SpacesNotMovedError).
 #   3. Lists them on the new PDS and moves again every space whose repo
-#      there differs (repoRev, commit data) or is missing, and the settings
-#      of every space the account runs.
+#      there differs or is missing, and the settings of every space the
+#      account runs. Repos are compared by their commit data (a hash over
+#      the repo's records), not repoRev: an import writes a new revision,
+#      so the revisions never match (seen in the EUR-696 rehearsal).
 #   4. Lists again and stops (SpacesOutOfSyncError) unless every space of
 #      the old PDS is on the new one with the same repo state.
 #
@@ -77,12 +79,13 @@ class SpacesPlcGate
 
   private
 
-  # The old PDS's entries whose repo state the new PDS doesn't match
+  # The old PDS's entries whose records the new PDS doesn't hold: missing
+  # there, or with other commit data
   def out_of_sync(old_spaces, new_spaces)
     on_new = new_spaces.to_h { |entry| [entry['space'], entry] }
     old_spaces.reject do |entry|
       there = on_new[entry['space']]
-      there && there['repoRev'] == entry['repoRev'] && there['data'] == entry['data']
+      there && there['data'] == entry['data']
     end
   end
 
