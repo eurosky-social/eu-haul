@@ -40,6 +40,8 @@ RSpec.describe UpdatePlcJob, type: :job do
     allow(Rails.logger).to receive(:debug)
     # The DID document check after submitting (KEM key); never fails the job
     allow(GoatService).to receive(:plc_document_data).and_return({ 'verificationMethods' => {} })
+    # The spaces check before signing (spec/services/spaces_plc_gate_spec.rb)
+    allow(SpacesPlcGate).to receive(:new).and_return(instance_double(SpacesPlcGate, check!: nil))
   end
 
   describe '#perform' do

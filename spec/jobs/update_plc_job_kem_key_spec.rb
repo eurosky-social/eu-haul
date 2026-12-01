@@ -103,6 +103,7 @@ RSpec.describe UpdatePlcJob, 'KEM key check', type: :job do
       allow(goat).to receive(:get_recommended_plc_operation).and_return(op_path)
       allow(goat).to receive(:sign_plc_operation).and_return(op_path)
       allow(MigrationMailer).to receive_message_chain(:plc_token_failed, :deliver_later)
+      allow(SpacesPlcGate).to receive(:new).and_return(instance_double(SpacesPlcGate, check!: nil))
     end
 
     ['Incorrect KEM key', 'Operation would remove the KEM key'].each do |answer|

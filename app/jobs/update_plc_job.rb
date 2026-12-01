@@ -12,6 +12,8 @@
 #   2. Verifies rotation key exists (generated earlier by WaitForPlcTokenJob)
 #   3. Gets recommended PLC operation from new PDS
 #   4. Injects user's rotation key into PLC operation (highest priority)
+#   4b. Makes sure the account's spaces are on the new PDS (SpacesPlcGate);
+#      stops before signing otherwise
 #   5. Signs the PLC operation with old PDS using the token
 #   6. Submits the signed operation to PLC directory, then checks the DID
 #      document lists the new PDS's KEM key (#atproto_kem; recorded, logged)
@@ -148,6 +150,12 @@ class UpdatePlcJob < ApplicationJob
     # later. So this is recorded and logged, not a reason to stop.
     record_kem_key(migration, unsigned_op_path)
 
+    # Step 2d: No PLC operation unless the account's spaces are on the new
+    # PDS. Checked here, whatever path led to this job, and before signing
+    # uses up the email code. Raises to stop.
+    Rails.logger.info("Checking the account's spaces are on the new PDS before signing")
+    SpacesPlcGate.new(migration, goat: service).check!
+
     # Step 3: Sign the PLC operation with old PDS
     Rails.logger.info("Signing PLC operation with old PDS using token")
     signed_op_path = service.sign_plc_operation(unsigned_op_path, plc_token)
@@ -184,6 +192,12 @@ class UpdatePlcJob < ApplicationJob
   rescue Migration::Aborted => e
     # Cancelled, failed or completed underneath us - stop without retrying
     Rails.logger.warn("PLC JOB: #{e.message}")
+
+  rescue SpacesPlcGate::SpacesNotMovedError, GoatService::SpacesCheckFailedError,
+         GoatService::SpacesUnsupportedError, GoatService::SpaceImportRejectedError => e
+    # The spaces check before signing: nothing was signed or sent to PLC, and
+    # another code would get the same answer
+    stop_for_spaces(migration, e)
 
   rescue GoatService::RateLimitError => e
     Rails.logger.warn("PLC JOB: Rate limit hit for migration #{migration.token}: #{e.message}")
@@ -248,6 +262,25 @@ class UpdatePlcJob < ApplicationJob
                       "#{migration.new_pds_host} supports spaces; the new PDS must publish it later")
   rescue StandardError => e
     Rails.logger.warn("Could not check the KEM key in the PLC operation for #{migration.token}: #{e.message}")
+  end
+
+  def stop_for_spaces(migration, error)
+    message, code = case error
+                    when SpacesPlcGate::SpacesNotMovedError then [error.message, :spaces_not_moved]
+                    when GoatService::SpacesCheckFailedError then [error.message, :spaces_check_failed]
+                    when GoatService::SpacesUnsupportedError
+                      migration.merge_progress!('destination_supports_spaces' => false)
+                      ["Spaces not supported: #{migration.new_pds_host} can't take the account's spaces (#{error.message})",
+                       :spaces_unsupported]
+                    else ["Spaces rejected by the new PDS: #{error.message}", :spaces_rejected]
+                    end
+    Rails.logger.warn("PLC JOB: stopped before signing for #{migration.token}: #{message}")
+    migration.mark_failed!(message, error_code: code)
+    MigrationMailer.migration_failed(migration).deliver_later
+  rescue Migration::Aborted => e
+    Rails.logger.warn("PLC JOB: #{e.message}")
+  rescue StandardError => e
+    Rails.logger.error("PLC JOB: could not record the spaces stop for #{migration.token}: #{e.message}")
   end
 
   # submitPlcOperation's answers about the KEM key (XRPC error

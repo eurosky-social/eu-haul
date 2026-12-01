@@ -110,6 +110,14 @@ class SpaceTransferService
     [still_missing, @quota_error]
   end
 
+  # Imports again the settings of spaces the account runs (refs), without
+  # their repos or files. Settings carry no revision that survives a move,
+  # so a check can't tell whether they changed; this is cheap enough to
+  # simply repeat.
+  def refresh_settings(refs)
+    refs.each { |ref| move_settings(ref) }
+  end
+
   private
 
   def move_settings(ref)
