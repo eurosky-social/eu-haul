@@ -57,7 +57,7 @@
       <li><strong>PLC tokens</strong>: Deleted immediately after use or within 1 hour. Automatic cleanup jobs run every 6 hours.</li>
       <li><strong>Migration record</strong>: The non-sensitive migration record (status, timestamps, handle) may be retained for operational troubleshooting. Contact us to request deletion.</li>
       <li><strong>Email address</strong>: Retained only for the duration of the migration. Contact us to request deletion.</li>
-      <li><strong>Backup bundles</strong> (if requested): Available for download for 24 hours, then automatically deleted from our server.</li>
+      <li><strong>Backup bundles</strong> (if requested): Available for download for 24 hours, then automatically deleted from our server.<% if EuroskyConfig.move_spaces? %> Besides your public posts and files, a bundle holds your atproto spaces: your records and files in each space and, for the spaces you run, their settings, including their member lists. A member list names other people by their account identifier (DID). It is in the bundle so that you can restore a space you run; we keep it only for those 24 hours and use it for nothing else.<% end %></li>
       <li><strong>Server logs</strong>: Retained for up to <%= EuroskyConfig::LOG_RETENTION_DAYS %> days for operational security, then purged.</li>
       <li><strong>Consent records</strong>: Retained for up to 6 years as required by applicable EU statutes of limitations. These records contain only your DID (public), acceptance timestamp, document version references, and your encrypted IP address.</li>
     </ul>

@@ -58,6 +58,52 @@ RSpec.describe 'What the backup says it holds' do
     expect(mail.html_part.body.to_s).to include('hold your Spaces')
   end
 
+  # With the spaces move on, the bundle holds the spaces too, and says so
+  context 'when the spaces could be exported' do
+    before do
+      allow(SpaceBackupService).to receive(:new).and_return(
+        instance_double(SpaceBackupService).tap do |backup|
+          allow(backup).to receive(:export) do |dir|
+            FileUtils.mkdir_p(Pathname.new(dir).join('spaces', '0', 'blobs'))
+            File.write(Pathname.new(dir).join('spaces', 'index.json'), '[]')
+            File.write(Pathname.new(dir).join('spaces', '0', 'repo.star'), 'STAR')
+            File.write(Pathname.new(dir).join('spaces', '0', 'blobs', 'bafyspace'), 'SPACEIMAGE')
+            SpaceBackupService::Result.new(status: 'included', spaces: 1, files: 1)
+          end
+        end
+      )
+    end
+
+    let(:entries) do
+      CreateBackupBundleJob.perform_now(migration.id)
+      Zip::File.open(migration.reload.backup_bundle_path) { |zip| zip.entries.map(&:name) }
+    end
+
+    it 'puts them in the zip' do
+      expect(entries).to include('spaces/index.json', 'spaces/0/repo.star', 'spaces/0/blobs/bafyspace', 'repo.car')
+      expect(Dir.exist?(Rails.root.join('tmp', 'bundles', migration.token, 'staging'))).to be(false)
+    end
+
+    it 'no longer lists them as left out' do
+      CreateBackupBundleJob.perform_now(migration.id)
+      metadata = Zip::File.open(migration.reload.backup_bundle_path) { |zip| JSON.parse(zip.read('metadata.json')) }
+
+      expect(metadata['not_included']).to eq(%w[preferences direct_messages])
+      expect(metadata['spaces']).to eq('status' => 'included', 'count' => 1, 'files' => 1)
+      expect(metadata['instructions']).to include('It also contains your atproto spaces')
+      expect(migration.backup_includes_spaces?).to be(true)
+    end
+
+    it 'says so in the backup-ready mail' do
+      CreateBackupBundleJob.perform_now(migration.id)
+
+      mail = MigrationMailer.backup_ready(migration.reload)
+
+      expect(mail.text_part.body.to_s).to include('and your Spaces')
+      expect(mail.text_part.body.to_s).not_to include("It doesn't hold your Spaces")
+    end
+  end
+
   describe 'the pages', type: :request do
     it 'says so next to the download' do
       migration.update!(status: :pending_repo, backup_bundle_path: data_dir.join('repo.car').to_s,
@@ -73,6 +119,14 @@ RSpec.describe 'What the backup says it holds' do
 
       expect(response.body).to include('Downloads a copy of your public posts and their files, without your Spaces.')
       expect(response.body).not_to include('complete copy of your account data')
+    end
+
+    it 'offers the spaces too while the spaces move is on' do
+      allow(EuroskyConfig).to receive(:move_spaces?).and_return(true)
+
+      get '/migrations/new'
+
+      expect(response.body).to include('Downloads a copy of your public posts and your Spaces, with their files.')
     end
   end
 end
