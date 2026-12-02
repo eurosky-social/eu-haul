@@ -80,6 +80,9 @@ class CleanupOldMigrationsJob < ApplicationJob
 
     # Clean up downloaded data if it exists
     migration.cleanup_downloaded_data! if migration.downloaded_data_path.present?
+
+    # Space files kept until they reach the new PDS (INF-144)
+    migration.remove_kept_space_files!
   rescue StandardError => e
     Rails.logger.warn(
       "Failed to cleanup files for migration #{migration.token}: #{e.message}"

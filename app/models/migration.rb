@@ -625,6 +625,16 @@ class Migration < ApplicationRecord
     update!(backup_bundle_path: nil, backup_expires_at: nil)
   end
 
+  # The space files kept on the tmp volume until they reach the new PDS
+  # (SpaceTransferService.files_dir). The folder is per DID, so it stays
+  # while another migration of the same account still exists and may need
+  # it. The privacy policy promises this cleanup (INF-144).
+  def remove_kept_space_files!
+    return if Migration.where(did: did).where.not(id: id).exists?
+
+    FileUtils.rm_rf(SpaceTransferService.files_dir(self))
+  end
+
   def cleanup_downloaded_data!
     return unless downloaded_data_path.present?
 
