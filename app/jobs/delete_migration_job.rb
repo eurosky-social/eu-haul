@@ -91,8 +91,8 @@ class DeleteMigrationJob < ApplicationJob
       end
     end
 
-    # Space files kept for the upload quota, and the list of those sent
-    FileUtils.rm_rf(SpaceTransferService.files_dir(migration))
+    # Space files kept until they reach the new PDS, and the list of those sent
+    migration.remove_kept_space_files!
 
     # Clean up downloaded data if it exists
     if migration.downloaded_data_path.present?
