@@ -51,8 +51,8 @@ require 'base58'
 require 'minisky'
 
 # Bodyless POST for XRPC procedures that take no input
-# (com.atproto.identity.requestPlcOperationSignature, activateAccount,
-# deactivateAccount). Minisky's post_request always sends a body (an empty
+# (com.atproto.identity.requestPlcOperationSignature, activateAccount; not
+# deactivateAccount, which has an input). Minisky's post_request always sends a body (an empty
 # string) with Content-Type and Content-Length headers; proxies such as
 # Cloudflare Tunnel re-frame that as Transfer-Encoding: chunked, and the
 # reference PDS then rejects the call with "A request body was provided when
@@ -1178,8 +1178,11 @@ class GoatService
     # Must be logged in to old PDS
     login_old_pds
 
-    # Deactivate account via PDS client (no request body expected)
-    post_no_input(old_pds_client, 'com.atproto.server.deactivateAccount')
+    # Unlike activateAccount, deactivateAccount has an input (an optional
+    # deleteAfter), so it is a JSON procedure: since 0.6.0 the PDS refuses it
+    # without a JSON body, both bodyless ("A request body is expected") and
+    # form-encoded ("Wrong request encoding"). Send an empty object (INF-151).
+    old_pds_client.post_request('com.atproto.server.deactivateAccount', {})
 
     logger.info("Account deactivated on old PDS")
   rescue StandardError => e
