@@ -455,6 +455,12 @@ class Migration < ApplicationRecord
     started.present? && progress_data['spaces_rescue_completed_at'].blank? && Time.zone.parse(started) > 6.hours.ago
   end
 
+  # The backup bundle holds the account's spaces (SpaceBackupService), and
+  # the account has some
+  def backup_includes_spaces?
+    progress_data&.dig('backup_spaces') == 'included' && progress_data['backup_spaces_count'].to_i.positive?
+  end
+
   def missing_space_blobs
     Array(progress_data&.dig('failed_space_blobs'))
   end

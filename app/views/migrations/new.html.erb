@@ -1520,7 +1520,7 @@
           <%= f.check_box :create_backup_bundle, id: "migration_create_backup_bundle", checked: true %>
           <span>
             <span class="eh-strong"><%= t('migrations.new.step5.create_backup') %></span><br>
-            <span class="eh-muted"><%= t('migrations.new.step5.backup_help') %></span>
+            <span class="eh-muted"><%= t(EuroskyConfig.move_spaces? ? 'migrations.new.step5.backup_help_with_spaces' : 'migrations.new.step5.backup_help') %></span>
           </span>
         </label>
 

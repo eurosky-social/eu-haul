@@ -5,7 +5,7 @@
 
 <%= t('mailers.backup_ready.intro', token: @migration.token) %>
 
-<%= t('migrations.show.backup_contents') %>
+<%= t(@migration.backup_includes_spaces? ? 'migrations.show.backup_contents_with_spaces' : 'migrations.show.backup_contents') %>
 
 <%= t('mailers.backup_ready.download') %>
 <%= @download_url %>

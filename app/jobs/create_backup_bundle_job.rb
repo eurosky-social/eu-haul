@@ -1,8 +1,9 @@
 # CreateBackupBundleJob - Creates downloadable backup bundle from downloaded data
 #
-# This job creates a ZIP archive containing the user's complete account data:
+# This job creates a ZIP archive of the account's data:
 # - Repository (CAR file)
 # - All blobs (images, videos, etc.)
+# - With the spaces move on, the account's atproto spaces (SpaceBackupService)
 # - Metadata file with migration info
 #
 # The bundle is created from already-downloaded data (DownloadAllDataJob) and:
@@ -26,6 +27,9 @@
 #   │   ├── {cid1}
 #   │   ├── {cid2}
 #   │   └── ...
+#   ├── spaces/               (with the spaces move on; see SpaceBackupService)
+#   │   ├── index.json
+#   │   └── {n}/settings.star, repo.star, blobs/{cid}
 #   └── metadata.json         (migration info, DID, handles, timestamp)
 #
 # Storage:
@@ -71,11 +75,17 @@ class CreateBackupBundleJob < ApplicationJob
     # Step 2: Create bundle directory
     bundle_dir = create_bundle_directory(migration)
 
+    # Step 2.1: The account's spaces, all or none (EUR-639)
+    staging_dir = bundle_dir.join('staging')
+    spaces = SpaceBackupService.new(migration).export(staging_dir)
+    migration.merge_progress!('backup_spaces' => spaces.status, 'backup_spaces_count' => spaces.spaces)
+
     # Step 3: Create metadata file
-    metadata_path = create_metadata_file(migration, data_dir, bundle_dir)
+    metadata_path = create_metadata_file(migration, data_dir, bundle_dir, spaces)
 
     # Step 4: Create ZIP archive
-    bundle_path = create_zip_archive(migration, data_dir, bundle_dir, metadata_path)
+    bundle_path = create_zip_archive(migration, data_dir, bundle_dir, metadata_path, staging_dir)
+    FileUtils.rm_rf(staging_dir)
 
     # Step 5: Update migration record
     migration.set_backup_bundle_path(bundle_path.to_s)
@@ -120,7 +130,7 @@ class CreateBackupBundleJob < ApplicationJob
   end
 
   # Create metadata JSON file
-  def create_metadata_file(migration, data_dir, bundle_dir)
+  def create_metadata_file(migration, data_dir, bundle_dir, spaces)
     # Calculate statistics
     repo_size = File.exist?(data_dir.join('repo.car')) ? File.size(data_dir.join('repo.car')) : 0
     blobs_dir = data_dir.join('blobs')
@@ -148,13 +158,11 @@ class CreateBackupBundleJob < ApplicationJob
         total_blob_size_bytes: total_blob_size,
         total_size_bytes: repo_size + total_blob_size
       },
-      # The bundle holds the public repo and its files, nothing else. From
-      # 1 December 2026 an account can also have spaces (EUR-639).
-      not_included: %w[spaces preferences direct_messages],
-      instructions: "This backup contains your public repository (repo.car: your posts and other public records) " \
-                    "and its files (blobs/). It does not contain your atproto spaces (private posts, groups and other " \
-                    "content only some people can see), your preferences or your direct messages, so it cannot " \
-                    "restore those. Keep this file safe. This backup will be available for download for 24 hours."
+      spaces: { status: spaces.status, count: spaces.spaces, files: spaces.files },
+      # The public repo and its files, and the spaces when they could all be
+      # exported. Never preferences or direct messages (EUR-639).
+      not_included: (spaces.included? ? [] : %w[spaces]) + %w[preferences direct_messages],
+      instructions: instructions(spaces)
     }
 
     metadata_path = bundle_dir.join('metadata.json')
@@ -166,8 +174,23 @@ class CreateBackupBundleJob < ApplicationJob
     metadata_path
   end
 
+  def instructions(spaces)
+    public_part = "This backup contains your public repository (repo.car: your posts and other public records) " \
+                  "and its files (blobs/)."
+    spaces_part = if spaces.included?
+                    " It also contains your atproto spaces (spaces/: private posts, groups and other content only " \
+                      'some people can see): your records and files in each space, and the settings of the spaces ' \
+                      'you run, including their member lists. See spaces/index.json. It does not contain your ' \
+                      'preferences or your direct messages, so it cannot restore those.'
+                  else
+                    ' It does not contain your atproto spaces (private posts, groups and other content only some ' \
+                      'people can see), your preferences or your direct messages, so it cannot restore those.'
+                  end
+    "#{public_part}#{spaces_part} Keep this file safe. This backup will be available for download for 24 hours."
+  end
+
   # Create ZIP archive
-  def create_zip_archive(migration, data_dir, bundle_dir, metadata_path)
+  def create_zip_archive(migration, data_dir, bundle_dir, metadata_path, staging_dir)
     bundle_path = bundle_dir.join('backup.zip')
 
     logger.info("Creating ZIP archive: #{bundle_path}")
@@ -199,6 +222,16 @@ class CreateBackupBundleJob < ApplicationJob
         end
 
         logger.info("Added #{blob_count} blobs to archive")
+      end
+
+      # Add the spaces (SpaceBackupService)
+      spaces_dir = staging_dir.join('spaces')
+      if Dir.exist?(spaces_dir)
+        Dir.glob(spaces_dir.join('**', '*')).sort.each do |file|
+          next unless File.file?(file)
+
+          zipfile.add(Pathname.new(file).relative_path_from(staging_dir).to_s, file)
+        end
       end
     end
 
