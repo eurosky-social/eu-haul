@@ -133,3 +133,6 @@ docker-compose.override.yml
 # Personal development tracking files
 docs/internal/
 public/privacy-policy.html
+
+# atproto dev-env (dev/atproto-dev)
+/dev/atproto-dev/node_modules

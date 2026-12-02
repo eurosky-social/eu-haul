@@ -31,3 +31,6 @@
 !/storage/.keep
 /tmp/storage/*
 !/tmp/storage/.keep
+
+node_modules
+**/node_modules

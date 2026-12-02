@@ -69,11 +69,26 @@ module NoInputRequests
   end
 end
 
+# Minisky 0.5's make_request connects with TLS whatever the URL scheme, so an
+# http:// PDS (the local atproto dev-env, see docs/ATPROTO_DEV_ENV.md) fails
+# with "wrong version number". Honour the scheme instead.
+module SchemeAwareRequests
+  private
+
+  def make_request(request)
+    uri = request.uri
+    Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
+      http.request(request)
+    end
+  end
+end
+
 # PdsClient: A programmatic minisky client that doesn't require a config file
 # Used for password-based authentication (new PDS only)
 class PdsClient
   include Minisky::Requests
   include NoInputRequests
+  include SchemeAwareRequests
 
   attr_reader :host
   attr_accessor :config
@@ -96,6 +111,7 @@ end
 class TokenPdsClient
   include Minisky::Requests
   include NoInputRequests
+  include SchemeAwareRequests
 
   attr_reader :host
   attr_accessor :config
@@ -225,6 +241,14 @@ class GoatService
 
   # Public PDS instances tried as a last resort when resolving a handle.
   PUBLIC_PDS_HOSTS = ['https://bsky.social', 'https://bsky.network'].freeze
+
+  # PDS hosts asked before the public ones, from HANDLE_RESOLUTION_PDS_HOSTS
+  # (comma-separated URLs). For local networks whose handles have no DNS or
+  # well-known, such as the atproto dev-env (alice.test); unset in production.
+  def self.handle_resolution_pds_hosts
+    extra = ENV.fetch('HANDLE_RESOLUTION_PDS_HOSTS', '').split(',').map(&:strip).reject(&:empty?)
+    extra + PUBLIC_PDS_HOSTS
+  end
 
   # Generous ceiling for a DID read from a remote well-known endpoint.
   MAX_DID_LENGTH = 256
@@ -1944,9 +1968,9 @@ class GoatService
     resolve_did_via_pds_host(handle, "https://#{parts[1..-1].join('.')}", deadline, failures)
   end
 
-  # Strategy 4 - well-known public PDS instances.
+  # Strategy 4 - configured, then well-known public, PDS instances.
   def self.resolve_did_via_public_pds(handle, deadline, failures)
-    PUBLIC_PDS_HOSTS.each do |pds_host|
+    handle_resolution_pds_hosts.each do |pds_host|
       did = resolve_did_via_pds_host(handle, pds_host, deadline, failures)
       return did if did.present?
     end

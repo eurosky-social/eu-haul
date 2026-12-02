@@ -1,0 +1,62 @@
+# Optional override: run a local atproto network (PLC + source and target PDS,
+# @atproto/dev-env from npm) seeded with migration fixtures, and point the app
+# at it.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.atproto-dev.yml up -d
+#
+# The dev-env PDSes write http://localhost:<port> into DID documents, so the
+# app must reach them on localhost: web and sidekiq join the atproto-dev
+# container's network namespace instead of having their own. That is also why
+# the app's port 3001 is published here. Recreating atproto-dev wipes the
+# network (it is in memory) and cuts web/sidekiq off: `up -d` again recreates
+# them too. See docs/ATPROTO_DEV_ENV.md.
+x-atproto-dev-app: &atproto-dev-app
+  network_mode: service:atproto-dev
+  networks: !reset null
+  environment:
+    ATP_PLC_HOST: http://localhost:2582
+    HANDLE_RESOLUTION_PDS_HOSTS: http://localhost:2583,http://localhost:2584
+    MOVE_SPACES: "true"
+  depends_on:
+    atproto-dev:
+      condition: service_healthy
+      restart: true
+
+services:
+  atproto-dev:
+    image: node:24-bookworm-slim
+    container_name: eurosky-atproto-dev
+    working_dir: /app
+    command: sh -c "npm ci --no-audit --no-fund && exec node start.mjs"
+    volumes:
+      - ./dev/atproto-dev:/app
+      - atproto-dev-node-modules:/app/node_modules
+    environment:
+      LOG_ENABLED: "false"
+    ports:
+      - "3001:3000"  # eurosky-web, which shares this container's network
+      - "2582:2582"  # PLC
+      - "2583:2583"  # source PDS (*.test)
+      - "2584:2584"  # target PDS (*.test2)
+      - "2589:2589"  # fixtures + captured emails
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:2589/fixtures').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 180s
+    networks:
+      - eurosky-internal
+
+  eurosky-web:
+    <<: *atproto-dev-app
+    ports: !reset []
+
+  eurosky-sidekiq:
+    <<: *atproto-dev-app
+
+  eurosky-sidekiq-critical:
+    <<: *atproto-dev-app
+
+volumes:
+  atproto-dev-node-modules:
