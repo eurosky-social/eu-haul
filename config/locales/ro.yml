@@ -369,6 +369,7 @@ ro:
       spaces_rescue_running: "Se mută spațiile rămase…"
       spaces_rescue_done: "Spații mutate: %{moved}. Deja pe %{server}: %{skipped}."
       spaces_rescue_failed: "Spațiile nu au putut fi mutate: %{error}"
+      spaces_resync_failed: "Ultima actualizare a spațiilor tale, chiar înainte ca noul cont să devină activ, a eșuat. Modificările făcute în ele în timpul mutării pot lipsi de pe %{server}. Autentifică-te mai jos pentru a actualiza spațiile pe care nu le-ai modificat pe %{server} de atunci."
       preparing_blobs: "Se pregătesc <strong>%{count}</strong> blob-uri pentru transfer..."
 
       # Download/backup progress

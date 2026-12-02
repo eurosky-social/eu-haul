@@ -369,6 +369,7 @@ sl:
       spaces_rescue_running: "Seljenje preostalih prostorov…"
       spaces_rescue_done: "Preseljeni prostori: %{moved}. Že na %{server}: %{skipped}."
       spaces_rescue_failed: "Prostorov ni bilo mogoče preseliti: %{error}"
+      spaces_resync_failed: "Zadnja posodobitev vaših prostorov tik pred aktivacijo novega računa ni uspela. Spremembe v njih med selitvijo morda manjkajo na %{server}. Spodaj se prijavite, da posodobite prostore, ki jih od takrat niste spremenili na %{server}."
       preparing_blobs: "Priprava <strong>%{count}</strong> blobov za prenos..."
 
       # Download/backup progress

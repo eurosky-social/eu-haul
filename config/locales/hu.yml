@@ -369,6 +369,7 @@ hu:
       spaces_rescue_running: "A hátramaradt terek áthelyezése…"
       spaces_rescue_done: "Áthelyezett terek: %{moved}. Már a(z) %{server} szerveren: %{skipped}."
       spaces_rescue_failed: "A tereket nem sikerült áthelyezni: %{error}"
+      spaces_resync_failed: "A tereid utolsó frissítése közvetlenül az új fiókod élesítése előtt nem sikerült. Az áthelyezés közben bennük tett változtatások hiányozhatnak a(z) %{server} szerverről. Jelentkezz be lent, hogy frissítsd azokat a tereket, amelyeket azóta nem módosítottál a(z) %{server} szerveren."
       preparing_blobs: "<strong>%{count}</strong> blob átvitelének előkészítése..."
 
       # Download/backup progress

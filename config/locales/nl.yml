@@ -369,6 +369,7 @@ nl:
       spaces_rescue_running: "De achtergebleven spaces worden verhuisd…"
       spaces_rescue_done: "Verhuisde spaces: %{moved}. Al op %{server}: %{skipped}."
       spaces_rescue_failed: "De spaces konden niet worden verhuisd: %{error}"
+      spaces_resync_failed: "De laatste update van je spaces, vlak voordat je nieuwe account live ging, is mislukt. Wijzigingen daarin tijdens de verhuizing ontbreken misschien op %{server}. Log hieronder in om de spaces bij te werken die je sindsdien niet op %{server} hebt gewijzigd."
       preparing_blobs: "Voorbereiden op overdracht van <strong>%{count}</strong> blobs..."
 
       # Download/backup progress

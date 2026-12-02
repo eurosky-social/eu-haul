@@ -33,6 +33,22 @@ RSpec.describe 'Spaces-only pass from the status page', type: :request do
       expect(response.body).to include("/migrate/#{migration.token}/rescue_spaces")
     end
 
+    # INF-141: a failed re-sync before activation must not go unnoticed
+    it 'says when the re-sync before activation failed, with the form open' do
+      migration.merge_progress!('spaces_resync_error' => 'com.atproto.space.getRepo: 502')
+
+      get "/migrate/#{migration.token}"
+
+      expect(response.body).to include('spaces-resync-failed')
+      expect(response.body).to match(/<details id="spaces-rescue-section"[^>]*open/)
+    end
+
+    it 'says nothing about a re-sync that went through' do
+      get "/migrate/#{migration.token}"
+
+      expect(response.body).not_to include('spaces-resync-failed')
+    end
+
     it 'signs in to both accounts, keeps only the sessions, and starts the pass' do
       session_ok('https://old.pds.example')
       session_ok('https://new.pds.example')

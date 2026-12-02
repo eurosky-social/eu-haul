@@ -121,7 +121,27 @@ RSpec.describe ActivateAccountJob, type: :job do
       migration.merge_progress!('spaces_total' => 1)
       allow(SpaceTransferService).to receive(:new).with(migration, goat: goat_service).and_return(transfer)
       allow(goat_service).to receive(:list_spaces).with(:old).and_return([{ 'space' => space }])
+      allow(goat_service).to receive(:list_spaces).with(:new).and_return([{ 'space' => space, 'data' => 'after-resync' }])
       allow(goat_service).to receive(:activate_account) { calls << :activate }
+    end
+
+    # A later spaces-only pass may replace only what eu-haul left (INF-141)
+    it "records the new PDS's commit data after the re-sync" do
+      migration.merge_progress!('spaces_synced_data' => { space => 'at-plc-step' })
+      allow(transfer).to receive(:transfer).and_return(SpaceTransferService::Result.new(spaces: 1, repos: 1, blobs: 0, failed_blobs: []))
+
+      described_class.perform_now(migration.id)
+
+      expect(migration.reload.progress_data['spaces_synced_data']).to eq(space => 'after-resync')
+    end
+
+    it 'keeps the data from the PLC step when the re-sync fails' do
+      migration.merge_progress!('spaces_synced_data' => { space => 'at-plc-step' })
+      allow(transfer).to receive(:transfer).and_raise(GoatService::SpaceRequestError, '500 Internal Server Error')
+
+      described_class.perform_now(migration.id)
+
+      expect(migration.reload.progress_data['spaces_synced_data']).to eq(space => 'at-plc-step')
     end
 
     it 'moves the spaces again before activating the account' do

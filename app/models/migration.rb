@@ -449,6 +449,12 @@ class Migration < ApplicationRecord
     !spaces_rescue_running?
   end
 
+  # The re-sync of the spaces right before activation failed, and no
+  # spaces-only pass has updated them since (INF-141)
+  def spaces_resync_failed?
+    progress_data&.dig('spaces_resync_error').present?
+  end
+
   # Started, not finished, and not stale (a lost job must not block a retry)
   def spaces_rescue_running?
     started = progress_data&.dig('spaces_rescue_started_at')

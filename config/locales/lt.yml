@@ -369,6 +369,7 @@ lt:
       spaces_rescue_running: "Perkeliamos likusios erdvės…"
       spaces_rescue_done: "Perkeltos erdvės: %{moved}. Jau %{server}: %{skipped}."
       spaces_rescue_failed: "Erdvių perkelti nepavyko: %{error}"
+      spaces_resync_failed: "Paskutinis jūsų erdvių atnaujinimas prieš pat suaktyvinant naują paskyrą nepavyko. Perkėlimo metu juose atlikti pakeitimai gali būti neperkelti į %{server}. Prisijunkite žemiau, kad atnaujintumėte erdves, kurių nuo tada nekeitėte %{server}."
       preparing_blobs: "Ruošiamasi perkelti <strong>%{count}</strong> blob..."
 
       # Download/backup progress

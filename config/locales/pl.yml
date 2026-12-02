@@ -369,6 +369,7 @@ pl:
       spaces_rescue_running: "Przenoszenie pozostawionych przestrzeni…"
       spaces_rescue_done: "Przeniesione przestrzenie: %{moved}. Już na %{server}: %{skipped}."
       spaces_rescue_failed: "Nie udało się przenieść przestrzeni: %{error}"
+      spaces_resync_failed: "Ostatnia aktualizacja Twoich przestrzeni tuż przed uruchomieniem nowego konta nie powiodła się. Zmian wprowadzonych w nich podczas przenosin może brakować na %{server}. Zaloguj się poniżej, aby zaktualizować przestrzenie, których od tamtej pory nie zmieniano na %{server}."
       preparing_blobs: "Przygotowywanie do transferu <strong>%{count}</strong> blobów..."
 
       # Download/backup progress

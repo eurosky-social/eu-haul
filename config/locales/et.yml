@@ -369,6 +369,7 @@ et:
       spaces_rescue_running: "Mahajäänud ruumide teisaldamine…"
       spaces_rescue_done: "Teisaldatud ruumid: %{moved}. Juba serveris %{server}: %{skipped}."
       spaces_rescue_failed: "Ruume ei õnnestunud teisaldada: %{error}"
+      spaces_resync_failed: "Sinu ruumide viimane uuendus vahetult enne uue konto aktiveerimist ebaõnnestus. Kolimise ajal neis tehtud muudatused võivad serveris %{server} puududa. Logi allpool sisse, et uuendada ruume, mida sa pole serveris %{server} pärast seda muutnud."
       preparing_blobs: "<strong>%{count}</strong> blobi ülekandmiseks valmistumine..."
 
       # Download/backup progress

@@ -369,6 +369,7 @@ fr:
       spaces_rescue_running: "Déplacement des espaces restés en arrière…"
       spaces_rescue_done: "Espaces déplacés : %{moved}. Déjà sur %{server} : %{skipped}."
       spaces_rescue_failed: "Les espaces n’ont pas pu être déplacés : %{error}"
+      spaces_resync_failed: "La dernière mise à jour de vos espaces, juste avant l’activation de votre nouveau compte, a échoué. Les modifications faites pendant le déplacement manquent peut-être sur %{server}. Connectez-vous ci-dessous pour mettre à jour les espaces que vous n’avez pas modifiés sur %{server} depuis."
       preparing_blobs: "Préparation du transfert de <strong>%{count}</strong> objets binaires..."
 
       # Download/backup progress

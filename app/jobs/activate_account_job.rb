@@ -212,6 +212,9 @@ class ActivateAccountJob < ApplicationJob
   # Best effort: the DID already points to the new PDS, so a failure here
   # must not hold up the activation. ImportSpacesJob moved the spaces once;
   # importing again replaces what the new PDS holds with the latest state.
+  # A failure is recorded in spaces_resync_error: the status page says so
+  # and offers the spaces-only pass (RescueSpacesJob), which updates the
+  # spaces nobody has written to on the new PDS since (INF-141).
   def resync_spaces(migration, service)
     return unless migration.progress_data['spaces_total'].to_i.positive?
 
@@ -225,8 +228,19 @@ class ActivateAccountJob < ApplicationJob
       'spaces_resynced_at' => Time.current.iso8601
     )
     RetryFailedBlobsJob.schedule_for_space_files(migration, result.quota_error) if result.quota_error
+    record_synced_data(migration, service)
   rescue StandardError => e
     Rails.logger.warn("Spaces re-sync failed for migration #{migration.token}: #{e.message}")
-    migration.merge_progress!('spaces_resync_error' => e.message)
+    migration.merge_progress!('spaces_resync_error' => e.message.to_s.truncate(500))
+  end
+
+  # The new PDS's commit data after the re-sync. If this read fails, the
+  # data recorded at the PLC step stays, and a later spaces-only pass leaves
+  # the spaces the re-sync changed as they are: the safe side.
+  def record_synced_data(migration, service)
+    synced = migration.progress_data['spaces_synced_data'] || {}
+    migration.merge_progress!('spaces_synced_data' => synced.merge(SpaceTransferService.commit_data(service.list_spaces(:new))))
+  rescue StandardError => e
+    Rails.logger.warn("Could not read the spaces on the new PDS after the re-sync for #{migration.token}: #{e.message}")
   end
 end

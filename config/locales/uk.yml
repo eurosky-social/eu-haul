@@ -369,6 +369,7 @@ uk:
       spaces_rescue_running: "Переносимо простори, що залишилися…"
       spaces_rescue_done: "Перенесено просторів: %{moved}. Уже на %{server}: %{skipped}."
       spaces_rescue_failed: "Не вдалося перенести простори: %{error}"
+      spaces_resync_failed: "Останнє оновлення ваших просторів перед самим запуском нового акаунта не вдалося. Зміни в них під час перенесення можуть бути відсутні на %{server}. Увійдіть нижче, щоб оновити простори, які ви відтоді не змінювали на %{server}."
       preparing_blobs: "Підготовка <strong>%{count}</strong> блобів до передачі..."
 
       # Download/backup progress

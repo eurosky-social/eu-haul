@@ -65,6 +65,16 @@ RSpec.describe SpacesPlcGate do
     expect(migration.reload.progress_data).to include('spaces_plc_checked' => 2, 'spaces_plc_resynced' => 0)
   end
 
+  # What a later spaces-only pass compares against (INF-141)
+  it 'records the commit data the spaces are in sync at' do
+    allow(goat).to receive(:list_spaces).and_return([entry(own, '3a'), entry(other, '3b')])
+
+    gate.check!
+
+    expect(migration.reload.progress_data['spaces_synced_data'])
+      .to eq(own => { '$bytes' => '3a' }, other => { '$bytes' => '3b' })
+  end
+
   it 'moves again the spaces written to or created since the spaces stage' do
     old_side = [entry(own, '3c'), entry(other, '3b'), entry("at:space/#{did}/com.example.forum/new", '3d')]
     allow(goat).to receive(:list_spaces).with(:old).and_return(old_side)

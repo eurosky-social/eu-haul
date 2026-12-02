@@ -369,6 +369,7 @@ lv:
       spaces_rescue_running: "Pārvieto palikušās telpas…"
       spaces_rescue_done: "Pārvietotās telpas: %{moved}. Jau %{server}: %{skipped}."
       spaces_rescue_failed: "Telpas neizdevās pārvietot: %{error}"
+      spaces_resync_failed: "Pēdējā jūsu telpu atjaunināšana tieši pirms jaunā konta aktivizēšanas neizdevās. Pārcelšanas laikā tajās veiktās izmaiņas var trūkt serverī %{server}. Piesakieties zemāk, lai atjauninātu telpas, kuras kopš tā laika neesat mainījis serverī %{server}."
       preparing_blobs: "Gatavošanās <strong>%{count}</strong> blob pārsūtīšanai..."
 
       # Download/backup progress

@@ -369,6 +369,7 @@ mt:
       spaces_rescue_running: "Qed jinġarru l-ispazji li fadlu…"
       spaces_rescue_done: "Spazji mġarrba: %{moved}. Diġà fuq %{server}: %{skipped}."
       spaces_rescue_failed: "L-ispazji ma setgħux jinġarru: %{error}"
+      spaces_resync_failed: "L-aħħar aġġornament tal-ispazji tiegħek, eżatt qabel ma l-kont il-ġdid tiegħek beda jaħdem, falla. Bidliet li saru fihom waqt iċ-ċaqliq jistgħu jkunu neqsin fuq %{server}. Idħol hawn taħt biex taġġorna l-ispazji li ma bdiltx fuq %{server} minn dakinhar."
       preparing_blobs: "Qed jipprepara biex jittrasferixxi <strong>%{count}</strong> blobs..."
 
       # Download/backup progress

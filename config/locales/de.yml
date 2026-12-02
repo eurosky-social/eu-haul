@@ -369,6 +369,7 @@ de:
       spaces_rescue_running: "Die zurückgebliebenen Spaces werden verschoben…"
       spaces_rescue_done: "Verschobene Spaces: %{moved}. Schon auf %{server}: %{skipped}."
       spaces_rescue_failed: "Die Spaces konnten nicht verschoben werden: %{error}"
+      spaces_resync_failed: "Die letzte Aktualisierung deiner Spaces, kurz bevor dein neues Konto live ging, ist fehlgeschlagen. Änderungen darin während des Umzugs fehlen auf %{server} vielleicht. Melde dich unten an, um die Spaces zu aktualisieren, die du seitdem auf %{server} nicht geändert hast."
       preparing_blobs: "Vorbereitung der Übertragung von <strong>%{count}</strong> Blobs..."
 
       # Download/backup progress
