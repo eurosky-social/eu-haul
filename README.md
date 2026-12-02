@@ -105,6 +105,13 @@ u-haul provides a web interface for ATProto account migrations, communicating di
    docker compose -f docker-compose.yml -f docker-compose.u-at-proto.yml up -d
    ```
 
+   To test migrations end to end against a throwaway local atproto network
+   (PLC, source and target PDS, seeded fixture accounts), see
+   [docs/ATPROTO_DEV_ENV.md](docs/ATPROTO_DEV_ENV.md):
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.atproto-dev.yml up -d
+   ```
+
 5. **Access the web interface:**
    - Open http://localhost:3001 (port 3001 on the host, 3000 inside the container)
    - Fill out the migration form

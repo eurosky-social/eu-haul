@@ -1,0 +1,12 @@
+{
+  "name": "eu-haul-atproto-dev",
+  "private": true,
+  "description": "Local atproto network (PLC + source and target PDS) seeded with migration fixtures",
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs"
+  },
+  "dependencies": {
+    "@atproto/dev-env": "0.7.29"
+  }
+}

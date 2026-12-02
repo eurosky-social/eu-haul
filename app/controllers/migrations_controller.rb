@@ -1841,7 +1841,11 @@ class MigrationsController < ApplicationController
     bare = host.to_s.sub(%r{\Ahttps?://}i, '').sub(%r{/.*\z}, '')
     hostname = /\A[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+(:\d{1,5})?\z/i
 
-    if bare.include?('@') || !bare.match?(hostname)
+    # In development, also localhost: the local atproto dev-env's PDSes
+    # (docs/ATPROTO_DEV_ENV.md)
+    local = Rails.env.development? && bare.match?(/\Alocalhost(:\d{1,5})?\z/i)
+
+    if bare.include?('@') || !(bare.match?(hostname) || local)
       return I18n.t('controllers.migrations.invalid_target_host', host: host)
     end
 
