@@ -15,6 +15,12 @@
 # Importing again replaces what the new PDS holds for that space, so a
 # second run (the re-sync before activation) is safe.
 #
+# Only the account's old session can download a space file, and the
+# credentials are cleared when the migration completes. So every file not
+# sent, whatever stopped it, keeps a downloaded copy in files_dir for the
+# passes after completion (INF-140), and a run that finds a copy there sends
+# it instead of downloading again.
+#
 # The new PDS may cap uploads per account (bsky.social: 1,000 files a day),
 # and space files count against that like public ones. When it refuses until
 # a reset hours away, the remaining space files are downloaded but not sent,
@@ -84,6 +90,7 @@ class SpaceTransferService
         elsif move_blob(ref, cid)
           result.blobs += 1
         else
+          keep_copy(ref, cid)
           result.failed_blobs << { 'space' => ref, 'cid' => cid }
         end
       end
@@ -139,13 +146,14 @@ class SpaceTransferService
   end
 
   # A file that keeps failing must not stop the other spaces; the re-sync
-  # before activation tries it again.
+  # before activation and the passes after completion try it again, from the
+  # copy kept here.
   def move_blob(ref, cid)
     attempt = 0
     keep = false
     begin
       attempt += 1
-      path = goat.download_space_blob(ref, cid)
+      path = File.file?(local_copy(cid)) ? local_copy(cid) : goat.download_space_blob(ref, cid)
       goat.upload_blob(path)
       mark_sent(cid)
       true
@@ -161,6 +169,7 @@ class SpaceTransferService
         retry
       end
       logger.warn("[Spaces] #{migration.token}: file #{cid} in #{ref} failed after #{attempt} attempts: #{e.message}")
+      keep = true
       false
     ensure
       FileUtils.rm_f(path) if path && !keep
@@ -183,9 +192,9 @@ class SpaceTransferService
     false
   end
 
-  # Downloads a file the quota stopped, so the pass at the reset can send it
-  # without the old session. A failed download is retried by that pass while
-  # the old session still works.
+  # Downloads a file not sent (the quota stopped it, or its download kept
+  # failing), so a later pass can send it without the old session. A failed
+  # download is retried by those passes while the old session still works.
   def keep_copy(ref, cid)
     return if File.file?(local_copy(cid))
 

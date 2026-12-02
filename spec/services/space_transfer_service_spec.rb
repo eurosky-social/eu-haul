@@ -112,6 +112,69 @@ RSpec.describe SpaceTransferService do
     end
   end
 
+  # Only the old session can download a space file, and it is cleared when
+  # the migration completes. A file the network kept from the new PDS must
+  # still be there for the passes after completion (INF-140).
+  context 'when a space file keeps failing on network errors' do
+    let(:files_dir) { described_class.files_dir(migration) }
+    let(:upload_down) { [true] }
+
+    before do
+      allow(goat).to receive(:list_space_blobs).with(own_space).and_return(%w[bafyflaky])
+      allow(goat).to receive(:download_space_blob) do |_ref, cid|
+        FileUtils.mkdir_p(files_dir)
+        files_dir.join(cid).to_s.tap { |path| File.write(path, cid) }
+      end
+      allow(goat).to receive(:upload_blob) do
+        raise GoatService::NetworkError, '502 Bad Gateway' if upload_down.first
+      end
+    end
+
+    after { FileUtils.rm_rf(files_dir) }
+
+    it 'keeps the downloaded copy, and downloads it only once' do
+      result = service.transfer([{ 'space' => own_space }])
+
+      expect(result.failed_blobs).to eq([{ 'space' => own_space, 'cid' => 'bafyflaky' }])
+      expect(File.file?(files_dir.join('bafyflaky'))).to be(true)
+      expect(goat).to have_received(:download_space_blob).once
+      expect(goat).to have_received(:upload_blob).exactly(described_class::BLOB_ATTEMPTS).times
+    end
+
+    it 'keeps a copy when the download itself kept failing, by trying once more' do
+      calls = 0
+      allow(goat).to receive(:download_space_blob) do |_ref, cid|
+        calls += 1
+        raise GoatService::TimeoutError, 'read timeout' if calls <= described_class::BLOB_ATTEMPTS
+
+        FileUtils.mkdir_p(files_dir)
+        files_dir.join(cid).to_s.tap { |path| File.write(path, cid) }
+      end
+
+      service.transfer([{ 'space' => own_space }])
+
+      expect(File.file?(files_dir.join('bafyflaky'))).to be(true)
+    end
+
+    it 'is sent by a pass after completion, from the copy, without the old session' do
+      first = service.transfer([{ 'space' => own_space }])
+      resync = described_class.new(migration, goat: goat).tap { |s| allow(s).to receive(:pause) }
+                              .transfer([{ 'space' => own_space }])
+      expect(resync.failed_blobs).to eq(first.failed_blobs)
+
+      # Completion: the old session is gone, the new PDS answers again
+      allow(goat).to receive(:download_space_blob).and_raise(GoatService::AuthenticationError, 'old session gone')
+      upload_down[0] = false
+
+      still, quota = described_class.new(migration, goat: goat).send_left_over(resync.failed_blobs)
+
+      expect(still).to be_empty
+      expect(quota).to be_nil
+      expect(goat).to have_received(:upload_blob).with(files_dir.join('bafyflaky').to_s).at_least(:once)
+      expect(File.exist?(files_dir.join('bafyflaky'))).to be(false)
+    end
+  end
+
   describe '#send_left_over' do
     let(:files_dir) { described_class.files_dir(migration) }
     let(:entries) { [{ 'space' => own_space, 'cid' => 'bafykept' }, { 'space' => own_space, 'cid' => 'bafygone' }] }
@@ -205,7 +268,7 @@ RSpec.describe SpaceTransferService do
 
     result = service.transfer([{ 'space' => own_space }])
 
-    expect(goat).to have_received(:download_space_blob).with(own_space, 'bafybad').exactly(described_class::BLOB_ATTEMPTS).times
+    expect(goat).to have_received(:upload_blob).with(end_with('bafybad')).exactly(described_class::BLOB_ATTEMPTS).times
     expect(result.blobs).to eq(1)
     expect(result.failed_blobs).to eq([{ 'space' => own_space, 'cid' => 'bafybad' }])
   end

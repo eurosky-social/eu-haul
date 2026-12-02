@@ -314,6 +314,21 @@ RSpec.describe GoatService, 'spaces' do
     end
   end
 
+  # A failed download must not take an earlier, complete copy with it: after
+  # completion that copy is the only one (INF-140).
+  it 'keeps an earlier copy of a space file when a new download fails' do
+    stub_request(:get, xrpc(old_host, 'com.atproto.space.getBlob'))
+      .with(query: { space: own_space, repo: did, cid: 'bafykept' })
+      .to_return(status: 200, body: 'IMAGE').then
+      .to_return(status: 500, body: { error: 'InternalServerError' }.to_json)
+
+    path = goat.download_space_blob(own_space, 'bafykept')
+    expect { goat.download_space_blob(own_space, 'bafykept') }.to raise_error(GoatService::SpaceRequestError)
+
+    expect(File.binread(path)).to eq('IMAGE')
+    expect(File.exist?("#{path}.part")).to be(false)
+  end
+
   describe '.space_authority' do
     it 'reads the authority DID from a space reference' do
       expect(described_class.space_authority(own_space)).to eq(did)
