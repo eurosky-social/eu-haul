@@ -587,6 +587,14 @@ RSpec.describe GoatService, type: :service do
 
       expect(WebMock).to have_requested(:post, "#{migration.old_pds_host}/xrpc/com.atproto.server.deactivateAccount")
     end
+
+    # A 0.6.0+ PDS refuses deactivateAccount without a JSON body (INF-151)
+    it 'sends an empty JSON object' do
+      service.deactivate_account
+
+      expect(WebMock).to have_requested(:post, "#{migration.old_pds_host}/xrpc/com.atproto.server.deactivateAccount")
+        .with(body: '{}', headers: { 'Content-Type' => 'application/json' })
+    end
   end
 
   describe '.cleanup_migration_files' do
