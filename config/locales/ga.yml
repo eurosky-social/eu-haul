@@ -369,6 +369,7 @@ ga:
       spaces_rescue_running: "Na spásanna a fágadh ina ndiaidh á mbogadh…"
       spaces_rescue_done: "Spásanna bogtha: %{moved}. Ar %{server} cheana: %{skipped}."
       spaces_rescue_failed: "Níorbh fhéidir na spásanna a bhogadh: %{error}"
+      spaces_resync_failed: "Theip ar an nuashonrú deireanach ar do spásanna, díreach sular cuireadh do chuntas nua beo. Seans go bhfuil athruithe a rinneadh orthu le linn an aistrithe ar iarraidh ar %{server}. Sínigh isteach thíos chun na spásanna nár athraigh tú ar %{server} ó shin a nuashonrú."
       preparing_blobs: "Ag ullmhú chun <strong>%{count}</strong> blob a aistriú..."
 
       # Download/backup progress

@@ -369,6 +369,7 @@ sk:
       spaces_rescue_running: "Presúvame zostávajúce priestory…"
       spaces_rescue_done: "Presunuté priestory: %{moved}. Už na %{server}: %{skipped}."
       spaces_rescue_failed: "Priestory sa nepodarilo presunúť: %{error}"
+      spaces_resync_failed: "Posledná aktualizácia vašich priestorov tesne pred spustením nového účtu zlyhala. Zmeny v nich počas presunu môžu na %{server} chýbať. Prihláste sa nižšie a aktualizujte priestory, ktoré ste odvtedy na %{server} nezmenili."
       preparing_blobs: "Príprava <strong>%{count}</strong> blobov na prenos..."
 
       # Download/backup progress

@@ -179,13 +179,16 @@
           <% if @migration.completed? && EuroskyConfig.move_spaces? && @migration.created_at >= EuroskyConfig::SPACES_RELEASED_AT %>
             <% old_server = @migration.old_pds_host.to_s.sub(%r{\Ahttps?://}, '') %>
             <% new_server = @migration.new_pds_host.to_s.sub(%r{\Ahttps?://}, '') %>
-            <details id="spaces-rescue-section" class="eh-details-quiet" <%= 'open' if @migration.progress_data&.dig('spaces_rescue_started_at') %>>
+            <details id="spaces-rescue-section" class="eh-details-quiet" <%= 'open' if @migration.progress_data&.dig('spaces_rescue_started_at') || @migration.spaces_resync_failed? %>>
               <summary><%= t('migrations.show.spaces_rescue_title', old_server: old_server) %></summary>
               <div class="eh-stack-sm eh-sm">
                 <% if @migration.spaces_rescue_running? %>
                   <p id="spaces-rescue-running"><%= t('migrations.show.spaces_rescue_running') %></p>
                   <p class="eh-muted"><%= t('migrations.show.page_auto_update') %></p>
                 <% else %>
+                  <% if @migration.spaces_resync_failed? %>
+                    <p id="spaces-resync-failed" class="eh-warn"><%= t('migrations.show.spaces_resync_failed', server: new_server) %></p>
+                  <% end %>
                   <% if @migration.progress_data&.dig('spaces_rescue_error').present? %>
                     <p id="spaces-rescue-failed" class="eh-warn"><%= t('migrations.show.spaces_rescue_failed', error: @migration.progress_data['spaces_rescue_error']) %></p>
                   <% elsif @migration.progress_data&.dig('spaces_rescue_completed_at').present? %>

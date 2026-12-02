@@ -369,6 +369,7 @@ hr:
       spaces_rescue_running: "Premještanje zaostalih prostora…"
       spaces_rescue_done: "Premješteni prostori: %{moved}. Već na %{server}: %{skipped}."
       spaces_rescue_failed: "Prostore nije bilo moguće premjestiti: %{error}"
+      spaces_resync_failed: "Posljednje ažuriranje vaših prostora, neposredno prije aktivacije novog računa, nije uspjelo. Promjene u njima tijekom preseljenja možda nedostaju na %{server}. Prijavite se ispod kako biste ažurirali prostore koje od tada niste mijenjali na %{server}."
       preparing_blobs: "Priprema za prijenos <strong>%{count}</strong> blobova..."
 
       # Download/backup progress

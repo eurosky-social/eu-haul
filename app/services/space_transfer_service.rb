@@ -45,6 +45,14 @@ class SpaceTransferService
     Rails.root.join('tmp', 'goat', migration.did, 'space_blobs')
   end
 
+  # Commit data per space ({ ref => data }) from listSpaces entries. Recorded
+  # for the new PDS each time eu-haul brings its spaces in sync
+  # (progress_data['spaces_synced_data']): a later pass may then replace a
+  # space there only if its data is still what eu-haul left (INF-141).
+  def self.commit_data(entries)
+    entries.each_with_object({}) { |entry, data| data[entry['space']] = entry['data'] if entry['space'] }
+  end
+
   # CIDs of the space files the new PDS already has, one per line
   def self.sent_ledger(migration)
     files_dir(migration).join('sent.txt')

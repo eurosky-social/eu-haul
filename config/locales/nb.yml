@@ -369,6 +369,7 @@ nb:
       spaces_rescue_running: "Flytter spacene som ble igjen…"
       spaces_rescue_done: "Flyttede spaces: %{moved}. Allerede på %{server}: %{skipped}."
       spaces_rescue_failed: "Spacene kunne ikke flyttes: %{error}"
+      spaces_resync_failed: "Den siste oppdateringen av spacene dine, rett før den nye kontoen din ble aktiv, mislyktes. Endringer i dem under flyttingen kan mangle på %{server}. Logg inn nedenfor for å oppdatere spacene du ikke har endret på %{server} siden."
       preparing_blobs: "Forbereder overføring av <strong>%{count}</strong> blober..."
 
       # Download/backup progress

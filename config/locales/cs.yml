@@ -369,6 +369,7 @@ cs:
       spaces_rescue_running: "Přesouváme zbylé prostory…"
       spaces_rescue_done: "Přesunuté prostory: %{moved}. Už na %{server}: %{skipped}."
       spaces_rescue_failed: "Prostory se nepodařilo přesunout: %{error}"
+      spaces_resync_failed: "Poslední aktualizace vašich prostorů těsně před spuštěním nového účtu selhala. Změny v nich provedené během přesunu mohou na %{server} chybět. Přihlaste se níže a aktualizujte prostory, které jste na %{server} od té doby nezměnili."
       preparing_blobs: "Příprava na přenos <strong>%{count}</strong> blobů..."
 
       # Download/backup progress

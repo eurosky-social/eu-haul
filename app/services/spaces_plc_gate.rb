@@ -75,6 +75,8 @@ class SpacesPlcGate
     end
 
     record(spaces: old_spaces.length, resynced: stale.length)
+    # In sync: the new PDS holds the old one's data
+    migration.merge_progress!('spaces_synced_data' => SpaceTransferService.commit_data(old_spaces))
   end
 
   private

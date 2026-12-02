@@ -369,6 +369,7 @@ fi:
       spaces_rescue_running: "Jääneitä tiloja siirretään…"
       spaces_rescue_done: "Siirretyt tilat: %{moved}. Jo palvelimella %{server}: %{skipped}."
       spaces_rescue_failed: "Tiloja ei voitu siirtää: %{error}"
+      spaces_resync_failed: "Tilojesi viimeinen päivitys juuri ennen uuden tilisi käyttöönottoa epäonnistui. Siirron aikana niihin tehdyt muutokset voivat puuttua palvelimelta %{server}. Kirjaudu alla päivittääksesi tilat, joita et ole sen jälkeen muuttanut palvelimella %{server}."
       preparing_blobs: "Valmistellaan <strong>%{count}</strong> blobin siirtoa..."
 
       # Download/backup progress

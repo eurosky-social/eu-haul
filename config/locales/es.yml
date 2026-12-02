@@ -369,6 +369,7 @@ es:
       spaces_rescue_running: "Moviendo los espacios que quedaron atrás…"
       spaces_rescue_done: "Espacios movidos: %{moved}. Ya en %{server}: %{skipped}."
       spaces_rescue_failed: "No se pudieron mover los espacios: %{error}"
+      spaces_resync_failed: "La última actualización de tus espacios, justo antes de que tu nueva cuenta se activara, falló. Es posible que falten en %{server} los cambios hechos en ellos durante el traslado. Inicia sesión abajo para actualizar los espacios que no has cambiado en %{server} desde entonces."
       preparing_blobs: "Preparando la transferencia de <strong>%{count}</strong> blobs..."
 
       # Download/backup progress

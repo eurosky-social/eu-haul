@@ -369,6 +369,7 @@ en:
       spaces_rescue_running: "Moving the spaces left behind…"
       spaces_rescue_done: "Spaces moved: %{moved}. Already on %{server}: %{skipped}."
       spaces_rescue_failed: "The spaces could not be moved: %{error}"
+      spaces_resync_failed: "The last update of your spaces, right before your new account went live, failed. Changes made in them during the move may be missing on %{server}. Sign in below to update the spaces you haven't changed on %{server} since."
       preparing_blobs: "Preparing to transfer <strong>%{count}</strong> blobs..."
 
       # Download/backup progress

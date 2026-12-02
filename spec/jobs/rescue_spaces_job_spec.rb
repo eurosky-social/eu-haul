@@ -67,6 +67,67 @@ RSpec.describe RescueSpacesJob, type: :job do
     expect(migration.progress_data['spaces_rescue_error']).to include('UnsupportedPolicy')
   end
 
+  # After a failed re-sync before activation, spaces the new PDS lists can
+  # hold the state of the spaces stage. The pass updates them, unless they
+  # were written to on the new PDS since (INF-141).
+  context 'after a failed re-sync before activation' do
+    let(:untouched) { "at:space/#{did}/com.example.forum/untouched" }
+    let(:written) { "at:space/#{did}/com.example.forum/written" }
+    let(:moved_entries) { [] }
+
+    before do
+      migration.merge_progress!('spaces_resync_error' => 'com.atproto.space.getRepo: 502',
+                                'spaces_synced_data' => { untouched => 'v1', written => 'v1', already_moved => 'v1' })
+      allow(goat).to receive(:list_spaces).with(:old).and_return([
+        { 'space' => untouched, 'data' => 'v2' },   # changed on the old PDS after the sync
+        { 'space' => written, 'data' => 'v2' },     # ... and on the new PDS too
+        { 'space' => already_moved, 'data' => 'v1' } # in sync
+      ])
+      new_spaces = [{ 'space' => untouched, 'data' => 'v1' }, { 'space' => written, 'data' => 'v3' },
+                    { 'space' => already_moved, 'data' => 'v1' }]
+      allow(goat).to receive(:list_spaces).with(:new).and_return(new_spaces, new_spaces.map do |entry|
+        entry['space'] == untouched ? entry.merge('data' => 'v2') : entry
+      end)
+      allow(transfer).to receive(:transfer) do |entries|
+        moved_entries.concat(entries)
+        SpaceTransferService::Result.new(spaces: entries.length, repos: entries.length, blobs: 0, failed_blobs: [])
+      end
+    end
+
+    it 'updates the stale spaces nobody wrote to on the new PDS, and only those' do
+      described_class.perform_now(migration.id)
+
+      expect(moved_entries.map { |entry| entry['space'] }).to eq([untouched])
+      expect(migration.reload.progress_data).to include('spaces_rescue_updated' => 1, 'spaces_rescue_skipped' => 2)
+    end
+
+    it 'clears the re-sync error and records what the new PDS holds now' do
+      described_class.perform_now(migration.id)
+
+      progress = migration.reload.progress_data
+      expect(progress['spaces_resync_error']).to be_nil
+      expect(progress['spaces_resync_recovered_at']).to be_present
+      expect(progress['spaces_synced_data']).to include(untouched => 'v2', written => 'v1')
+    end
+
+    it 'keeps the re-sync error when the pass fails' do
+      allow(transfer).to receive(:transfer).and_raise(GoatService::SpaceRequestError, '500')
+
+      described_class.perform_now(migration.id)
+
+      expect(migration.reload.progress_data['spaces_resync_error']).to be_present
+    end
+  end
+
+  it 'leaves a listed space alone without the data of the last sync (migrations before INF-141)' do
+    allow(goat).to receive(:list_spaces).with(:old).and_return([{ 'space' => already_moved, 'data' => 'v2' }])
+    allow(goat).to receive(:list_spaces).with(:new).and_return([{ 'space' => already_moved, 'data' => 'v1' }])
+    expect(transfer).to receive(:transfer).with([])
+      .and_return(SpaceTransferService::Result.new(spaces: 0, repos: 0, blobs: 0, failed_blobs: []))
+
+    described_class.perform_now(migration.id)
+  end
+
   it 'has nothing to do when the old PDS has no spaces support' do
     allow(goat).to receive(:list_spaces).with(:old).and_raise(GoatService::SpacesUnsupportedError, 'no')
     allow(transfer).to receive(:transfer).and_return(SpaceTransferService::Result.new(spaces: 0, repos: 0, blobs: 0, failed_blobs: []))
