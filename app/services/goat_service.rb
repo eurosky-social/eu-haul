@@ -1433,6 +1433,9 @@ class GoatService
   # Streams a binary answer (a STAR archive or a file) to disk
   def space_download(side, nsid, params, path)
     path = Pathname.new(path)
+    # Written aside and renamed when complete: a file at path is always whole,
+    # and a failed download leaves a copy an earlier one kept (INF-140).
+    part = Pathname.new("#{path}.part")
     FileUtils.mkdir_p(path.dirname)
 
     with_rate_limit_retry(nsid) do
@@ -1449,20 +1452,21 @@ class GoatService
         http.request(request) do |response|
           raise_space_error(nsid, response.code.to_i, response.read_body) unless response.is_a?(Net::HTTPSuccess)
 
-          File.open(path, 'wb') { |file| response.read_body { |chunk| file.write(chunk) } }
+          File.open(part, 'wb') { |file| response.read_body { |chunk| file.write(chunk) } }
+          File.rename(part, path)
         end
       end
     end
 
     path.to_s
   rescue GoatError
-    FileUtils.rm_f(path)
+    FileUtils.rm_f(part)
     raise
   rescue *TIMEOUT_ERRORS => e
-    FileUtils.rm_f(path)
+    FileUtils.rm_f(part)
     raise TimeoutError, "#{nsid}: #{e.class}: #{e.message}"
   rescue StandardError => e
-    FileUtils.rm_f(path)
+    FileUtils.rm_f(part)
     raise SpaceRequestError, "#{nsid}: #{e.message}"
   end
 
