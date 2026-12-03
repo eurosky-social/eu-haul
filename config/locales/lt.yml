@@ -279,6 +279,7 @@ lt:
       handle_taken: "Šis handle jau užimtas. Pasirinkite kitą."
       all_checks_passed: "Visi patikrinimai sėkmingi."
       using_existing_handle: "Naudojamas jūsų esamas handle paskirties serveryje."
+      reusing_earlier_account: "Ankstesnis jūsų perkėlimas į {pds} sustojo nepasibaigęs. Šis perkėlimas tęsia su ten sukurta paskyra, naudotojo vardu {handle}."
       keeping_custom_handle: "Paliekamas jūsų pasirinktinio domeno handle."
       handle_available_checking: "Handle prieinamas, ieškoma esamų paskyrų..."
       checking_existing_accounts: "Ieškoma esamų paskyrų..."
@@ -795,6 +796,7 @@ lt:
       # Retry
       retry_started: "Pakartotinis perkėlimo bandymas pradėtas!"
       not_failed: "Perkėlimas nėra nesėkmingos būsenos ir negali būti pakartotinai bandomas"
+      account_handed_on: "Šio perkėlimo paskyrą naujajame serveryje dabar naudoja perkėlimas %{token}. Sekite jį."
       no_failed_blobs: "Nėra nepavykusių blob pakartotiniam bandymui"
       retrying_blobs: "Pakartotinai bandoma %{count} nepavykusių blob..."
       # Backup

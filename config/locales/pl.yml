@@ -279,6 +279,7 @@ pl:
       handle_taken: "Ten handle jest już zajęty. Proszę wybrać inny."
       all_checks_passed: "Wszystkie weryfikacje zakończone pomyślnie."
       using_existing_handle: "Używanie Twojego istniejącego handle na serwerze docelowym."
+      reusing_earlier_account: "Twoja wcześniejsza przeprowadzka na {pds} zatrzymała się przed końcem. Ta przeprowadzka kontynuuje z kontem, które tam utworzyła, z nazwą {handle}."
       keeping_custom_handle: "Zachowanie handle z domeną niestandardową."
       handle_available_checking: "Handle dostępny, sprawdzanie istniejących kont..."
       checking_existing_accounts: "Sprawdzanie istniejących kont..."
@@ -795,6 +796,7 @@ pl:
       # Retry
       retry_started: "Ponowna próba migracji rozpoczęta!"
       not_failed: "Migracja nie jest w stanie niepowodzenia i nie może być ponowiona"
+      account_handed_on: "Konto tej migracji na nowym serwerze jest teraz używane przez migrację %{token}. Śledź tamtą."
       no_failed_blobs: "Brak nieudanych blobów do ponowienia"
       retrying_blobs: "Ponawianie %{count} nieudanych blobów..."
       # Backup

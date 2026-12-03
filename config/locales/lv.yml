@@ -279,6 +279,7 @@ lv:
       handle_taken: "Šis handle jau ir aizņemts. Lūdzu, izvēlieties citu."
       all_checks_passed: "Visas pārbaudes izturētas."
       using_existing_handle: "Tiek izmantots jūsu esošais handle galamērķa serverī."
+      reusing_earlier_account: "Jūsu iepriekšējā pārcelšana uz {pds} apstājās pirms beigām. Šī pārcelšana turpina ar tur izveidoto kontu, ar lietotājvārdu {handle}."
       keeping_custom_handle: "Pielāgotā domēna handle tiek saglabāts."
       handle_available_checking: "Handle ir pieejams, esošo kontu meklēšana..."
       checking_existing_accounts: "Esošo kontu meklēšana..."
@@ -795,6 +796,7 @@ lv:
       # Retry
       retry_started: "Atkārtots migrācijas mēģinājums uzsākts!"
       not_failed: "Migrācija nav neveiksmīgā statusā un to nevar atkārtot"
+      account_handed_on: "Šīs migrācijas kontu jaunajā serverī tagad izmanto migrācija %{token}. Sekojiet tai."
       no_failed_blobs: "Nav neveiksmīgu blob atkārtošanai"
       retrying_blobs: "Atkārto %{count} neveiksmīgus blob..."
       # Backup

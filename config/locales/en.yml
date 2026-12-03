@@ -279,6 +279,7 @@ en:
       handle_taken: "This handle is already taken. Please choose another."
       all_checks_passed: "All checks passed."
       using_existing_handle: "Using your existing handle on the target server."
+      reusing_earlier_account: "Your earlier move to {pds} stopped before it was finished. This move carries on with the account it created there, with the handle {handle}."
       keeping_custom_handle: "Keeping your custom domain handle."
       handle_available_checking: "Handle available, checking for existing accounts..."
       checking_existing_accounts: "Checking for existing accounts..."
@@ -795,6 +796,7 @@ en:
       # Retry
       retry_started: "Migration retry started!"
       not_failed: "Migration is not in failed status and cannot be retried"
+      account_handed_on: "This migration's account on the new server is now used by migration %{token}. Follow that one instead."
       no_failed_blobs: "No failed blobs to retry"
       retrying_blobs: "Retrying %{count} failed blobs..."
       # Backup

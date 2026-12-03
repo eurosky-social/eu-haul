@@ -279,6 +279,7 @@ nl:
       handle_taken: "Deze handle is al bezet. Kies een andere."
       all_checks_passed: "Alle controles geslaagd."
       using_existing_handle: "Uw bestaande handle wordt gebruikt op de doelserver."
+      reusing_earlier_account: "Je eerdere verhuizing naar {pds} is gestopt voordat die klaar was. Deze verhuizing gaat verder met het account dat daar is aangemaakt, met de handle {handle}."
       keeping_custom_handle: "Uw aangepaste domein-handle wordt behouden."
       handle_available_checking: "Handle beschikbaar, controleren op bestaande accounts..."
       checking_existing_accounts: "Controleren op bestaande accounts..."
@@ -795,6 +796,7 @@ nl:
       # Retry
       retry_started: "Nieuwe migratiepoging gestart!"
       not_failed: "De migratie heeft niet de status mislukt en kan niet opnieuw worden geprobeerd"
+      account_handed_on: "Het account van deze migratie op de nieuwe server wordt nu gebruikt door migratie %{token}. Volg die in plaats daarvan."
       no_failed_blobs: "Geen mislukte blobs om opnieuw te proberen"
       retrying_blobs: "%{count} mislukte blobs opnieuw proberen..."
       # Backup

@@ -70,6 +70,21 @@ docker compose exec eurosky-web bin/rails runner dev/atproto-dev/migrate.rb alic
 Each fixture migrates once per network start; restart `atproto-dev` for a
 fresh set.
 
+**A move that fails before the PLC step, then starts again** (EUR-735):
+`dev/atproto-dev/retry_after_failure.rb` cancels a first move at the PLC
+step, shows what the wizard's `check_did_on_pds` answers, and runs the same
+move again through `POST /migrations` to the end, on the account the first
+one left on the target. `STOP_AFTER_FIRST=1` stops after the first move, to
+try the wizard by hand; `SKIP_FIRST=1` starts from a failed move that already
+left an account.
+
+```bash
+docker compose exec eurosky-web bin/rails runner dev/atproto-dev/retry_after_failure.rb bob
+```
+
+The containers' `DATABASE_URL` points at the development database: run RSpec
+with a test one, or the suite cleans the development data.
+
 ## How it fits together
 
 dev-env PDSes put `http://localhost:<port>` in DID documents, so the app has

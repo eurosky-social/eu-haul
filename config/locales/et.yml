@@ -279,6 +279,7 @@ et:
       handle_taken: "See handle on juba võetud. Palun valige teine."
       all_checks_passed: "Kõik kontrollid läbitud."
       using_existing_handle: "Kasutate oma olemasolevat handle'it sihtserveris."
+      reusing_earlier_account: "Sinu varasem kolimine serverisse {pds} peatus enne lõppu. See kolimine jätkab sinna loodud kontoga, kasutajanimega {handle}."
       keeping_custom_handle: "Kohandatud domeeni handle säilitatakse."
       handle_available_checking: "Handle on saadaval, olemasolevate kontode kontrollimine..."
       checking_existing_accounts: "Olemasolevate kontode kontrollimine..."
@@ -795,6 +796,7 @@ et:
       # Retry
       retry_started: "Migreerimise korduskatse alustatud!"
       not_failed: "Migreerimine ei ole ebaõnnestunud olekus ja seda ei saa uuesti proovida"
+      account_handed_on: "Selle kolimise kontot uues serveris kasutab nüüd kolimine %{token}. Jälgi hoopis seda."
       no_failed_blobs: "Ebaõnnestunud blobe ei ole uuesti proovimiseks"
       retrying_blobs: "%{count} ebaõnnestunud blobi uuesti proovimine..."
       # Backup

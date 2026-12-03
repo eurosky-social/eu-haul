@@ -279,6 +279,7 @@ ga:
       handle_taken: "Tá an handle seo tógtha cheana féin. Roghnaigh ceann eile le do thoil."
       all_checks_passed: "D'éirigh le gach seiceáil."
       using_existing_handle: "Ag úsáid do handle reatha ar an bhfreastalaí ceann scríbe."
+      reusing_earlier_account: "Stop d'aistriú roimhe seo chuig {pds} sular críochnaíodh é. Leanann an t-aistriú seo ar aghaidh leis an gcuntas a cruthaíodh ansin, leis an láimhseáil {handle}."
       keeping_custom_handle: "Ag coinneáil do handle fearainn shaincheaptha."
       handle_available_checking: "Handle ar fáil, ag seiceáil cuntais atá ann cheana..."
       checking_existing_accounts: "Ag seiceáil cuntais atá ann cheana..."
@@ -795,6 +796,7 @@ ga:
       # Retry
       retry_started: "Athiarracht imirce tosaithe!"
       not_failed: "Níl an imirce i stádas teipthe agus ní féidir athiarracht a dhéanamh"
+      account_handed_on: "Tá cuntas an aistrithe seo ar an bhfreastalaí nua in úsáid anois ag aistriú %{token}. Lean é sin ina ionad."
       no_failed_blobs: "Níl aon bloib theipthe le hathiarracht"
       retrying_blobs: "Ag déanamh athiarrachta ar %{count} blob teipthe..."
       # Backup

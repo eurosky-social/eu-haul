@@ -279,6 +279,7 @@ sv:
       handle_taken: "Detta handle är redan taget. Vänligen välj ett annat."
       all_checks_passed: "Alla kontroller godkända."
       using_existing_handle: "Använder ditt befintliga handle på destinationsservern."
+      reusing_earlier_account: "Din tidigare flytt till {pds} stoppades innan den var klar. Den här flytten fortsätter med kontot som skapades där, med användarnamnet {handle}."
       keeping_custom_handle: "Behåller ditt anpassade domänhandle."
       handle_available_checking: "Handle tillgängligt, kontrollerar befintliga konton..."
       checking_existing_accounts: "Kontrollerar befintliga konton..."
@@ -795,6 +796,7 @@ sv:
       # Retry
       retry_started: "Nytt flyttningsförsök har startats!"
       not_failed: "Flytten är inte i misslyckat tillstånd och kan inte göras om"
+      account_handed_on: "Den här migreringens konto på den nya servern används nu av migrering %{token}. Följ den i stället."
       no_failed_blobs: "Inga misslyckade blobbar att göra om"
       retrying_blobs: "Försöker igen med %{count} misslyckade blobbar..."
       # Backup
