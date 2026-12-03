@@ -515,7 +515,7 @@
             if (exists) {
               showTargetPasswordSection(selectedPds);
               // Stay on step 3 for credential entry
-            } else if (inviteCodeField.required) {
+            } else if (inviteCodeField.required && !wizardData.reusableAccountOnTarget) {
               hideTargetPasswordSection();
               showStatus(status, i18n('invite_code_required'), 'info');
               inviteCodeField.focus();
@@ -533,7 +533,7 @@
       }
 
       // Check if invite code is required and empty (only for migration_out)
-      if (!wizardData.accountExistsOnTarget && inviteCodeField.required && !inviteCodeField.value.trim()) {
+      if (!wizardData.accountExistsOnTarget && !wizardData.reusableAccountOnTarget && inviteCodeField.required && !inviteCodeField.value.trim()) {
         showStatus(step3Error, i18n('enter_invite_code'), 'error');
         inviteCodeField.focus();
         return;
@@ -629,7 +629,7 @@
     // talk to cannot accept account creation from here (createAccount answers
     // "Authentication Required"). Only relevant when no account exists there yet.
     function blockIfCaptchaUnsupported(statusElement) {
-      if (wizardData.pdsCaptchaUnsupported && !wizardData.accountExistsOnTarget) {
+      if (wizardData.pdsCaptchaUnsupported && !wizardData.accountExistsOnTarget && !wizardData.reusableAccountOnTarget) {
         showStatus(statusElement, i18n('captcha_unsupported'), 'error');
         return true;
       }
@@ -656,7 +656,18 @@
       })
       .then(response => response.json())
       .then(data => {
-        if (data.exists) {
+        wizardData.reusableAccountOnTarget = false;
+        if (data.exists && data.reusable) {
+          // Made by eu-haul on an earlier attempt that stopped before the
+          // PLC step: this move carries on with it, keeping its handle,
+          // with no password to enter and no invite code (EUR-735)
+          wizardData.accountExistsOnTarget = false;
+          wizardData.accountDeactivatedOnTarget = true;
+          wizardData.reusableAccountOnTarget = true;
+          wizardData.existingHandleOnTarget = data.handle || null;
+          showReusableAccountNotice(pdsUrl);
+          callback(false, data);
+        } else if (data.exists) {
           wizardData.accountExistsOnTarget = true;
           wizardData.accountDeactivatedOnTarget = data.deactivated || false;
           wizardData.targetPdsSupportEmail = wizardData.pdsContactEmail || null;
@@ -672,11 +683,19 @@
       })
       .catch(error => {
         // On error, assume account doesn't exist (proceed with migration_out)
+        wizardData.reusableAccountOnTarget = false;
         wizardData.accountExistsOnTarget = false;
         wizardData.accountDeactivatedOnTarget = false;
         wizardData.existingHandleOnTarget = null;
         callback(false);
       });
+    }
+
+    function showReusableAccountNotice(pdsUrl) {
+      const inviteGroup = document.getElementById('invite-code-group');
+      if (inviteGroup) inviteGroup.style.display = 'none';
+      showStatus(document.getElementById('pds-status'),
+                 i18n('reusing_earlier_account', {pds: pdsUrl, handle: wizardData.existingHandleOnTarget || ''}), 'info');
     }
 
     function showTargetPasswordSection(pdsUrl) {
@@ -791,6 +810,7 @@
       wizardData.pdsTosUrl = null;
       wizardData.pdsPrivacyPolicyUrl = null;
       wizardData.pdsIsEurosky = false;
+      wizardData.reusableAccountOnTarget = false;
       hideTargetPasswordSection();
       updatePdsConsentUI();
 
@@ -828,6 +848,7 @@
         wizardData.pdsTosUrl = null;
         wizardData.pdsPrivacyPolicyUrl = null;
         wizardData.pdsIsEurosky = false;
+        wizardData.reusableAccountOnTarget = false;
         updatePdsConsentUI();
       }
     });
@@ -965,12 +986,16 @@
     function setupStep4() {
       // Existing account on target: show handle as read-only. The account comes
       // back with the handle the target has stored, so there is nothing to pick.
-      if (wizardData.accountExistsOnTarget && wizardData.existingHandleOnTarget) {
+      if ((wizardData.accountExistsOnTarget || wizardData.reusableAccountOnTarget) && wizardData.existingHandleOnTarget) {
         preservationSection.style.display = 'none';
         newHandleSection.style.display = '';
         newHandleInput.value = wizardData.existingHandleOnTarget;
         hideHandleDomains();
         newHandleInput.readOnly = true;
+        if (wizardData.reusableAccountOnTarget) {
+          showStatus(document.getElementById('step4-status'),
+                     i18n('reusing_earlier_account', {pds: wizardData.pdsHost, handle: wizardData.existingHandleOnTarget}), 'info');
+        }
       } else if (wizardData.canPreserveHandle && wizardData.handleType === 'dns_verified') {
         // Custom domain: offer to keep it
         preservationSection.style.display = '';
@@ -1017,7 +1042,7 @@
       let fullHandle;
 
       // Existing account: use the handle as-is, skip all checks
-      if (wizardData.accountExistsOnTarget && wizardData.existingHandleOnTarget) {
+      if ((wizardData.accountExistsOnTarget || wizardData.reusableAccountOnTarget) && wizardData.existingHandleOnTarget) {
         fullHandle = wizardData.existingHandleOnTarget;
         document.getElementById('migration_new_handle').value = fullHandle;
         showStatus(status, i18n('using_existing_handle'), 'success');

@@ -279,6 +279,7 @@ fi:
       handle_taken: "Tämä handle on jo varattu. Valitse toinen."
       all_checks_passed: "Kaikki tarkistukset läpäisty."
       using_existing_handle: "Käytetään olemassa olevaa handleasi kohdepalvelimella."
+      reusing_earlier_account: "Aiempi siirtosi palvelimelle {pds} pysähtyi ennen kuin se valmistui. Tämä siirto jatkaa sinne luodulla tilillä, käyttäjänimellä {handle}."
       keeping_custom_handle: "Säilytetään mukautetun verkkotunnuksen handle."
       handle_available_checking: "Handle saatavilla, tarkistetaan olemassa olevia tilejä..."
       checking_existing_accounts: "Tarkistetaan olemassa olevia tilejä..."
@@ -795,6 +796,7 @@ fi:
       # Retry
       retry_started: "Siirron uudelleenyritys aloitettu!"
       not_failed: "Siirto ei ole epäonnistuneessa tilassa eikä sitä voi yrittää uudelleen"
+      account_handed_on: "Tämän siirron tiliä uudella palvelimella käyttää nyt siirto %{token}. Seuraa sitä sen sijaan."
       no_failed_blobs: "Ei epäonnistuneita blobeja uudelleenyritettäväksi"
       retrying_blobs: "Yritetään %{count} epäonnistunutta blobia uudelleen..."
       # Backup

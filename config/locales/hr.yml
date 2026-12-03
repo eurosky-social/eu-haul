@@ -279,6 +279,7 @@ hr:
       handle_taken: "Ovaj handle je već zauzet. Odaberite drugi."
       all_checks_passed: "Sve provjere prošle."
       using_existing_handle: "Korištenje vašeg postojećeg handlea na odredišnom poslužitelju."
+      reusing_earlier_account: "Vaše prethodno preseljenje na {pds} zaustavilo se prije kraja. Ovo preseljenje nastavlja s računom koji je ondje stvoren, s korisničkim imenom {handle}."
       keeping_custom_handle: "Zadržavanje vašeg handlea prilagođene domene."
       handle_available_checking: "Handle je dostupan, provjera postojećih računa..."
       checking_existing_accounts: "Provjera postojećih računa..."
@@ -795,6 +796,7 @@ hr:
       # Retry
       retry_started: "Ponovni pokušaj migracije započet!"
       not_failed: "Migracija nije u statusu neuspjele i ne može se ponoviti"
+      account_handed_on: "Račun ove migracije na novom poslužitelju sada koristi migracija %{token}. Pratite nju."
       no_failed_blobs: "Nema neuspjelih blobova za ponovni pokušaj"
       retrying_blobs: "Ponovni pokušaj za %{count} neuspjelih blobova..."
       # Backup

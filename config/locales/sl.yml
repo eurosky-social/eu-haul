@@ -279,6 +279,7 @@ sl:
       handle_taken: "Ta handle je že zaseden. Prosimo, izberite drugega."
       all_checks_passed: "Vsa preverjanja uspešna."
       using_existing_handle: "Uporaba vašega obstoječega handle na ciljnem strežniku."
+      reusing_earlier_account: "Vaša prejšnja selitev na {pds} se je ustavila pred koncem. Ta selitev nadaljuje z računom, ki je bil tam ustvarjen, z uporabniškim imenom {handle}."
       keeping_custom_handle: "Ohranitev handle z domeno po meri."
       handle_available_checking: "Handle je na voljo, preverjanje obstoječih računov..."
       checking_existing_accounts: "Preverjanje obstoječih računov..."
@@ -795,6 +796,7 @@ sl:
       # Retry
       retry_started: "Ponovni poskus selitve se je začel!"
       not_failed: "Selitev ni v stanju napake in je ni mogoče ponoviti"
+      account_handed_on: "Račun te selitve na novem strežniku zdaj uporablja selitev %{token}. Spremljajte to."
       no_failed_blobs: "Ni neuspelih blobov za ponovitev"
       retrying_blobs: "Ponavljanje %{count} neuspelih blobov..."
       # Backup

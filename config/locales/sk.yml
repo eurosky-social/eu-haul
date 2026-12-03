@@ -279,6 +279,7 @@ sk:
       handle_taken: "Tento handle je už obsadený. Prosím, zvoľte iný."
       all_checks_passed: "Všetky kontroly prešli."
       using_existing_handle: "Používa sa váš existujúci handle na cieľovom serveri."
+      reusing_earlier_account: "Váš predchádzajúci presun na {pds} sa zastavil pred dokončením. Tento presun pokračuje s účtom, ktorý tam vytvoril, s používateľským menom {handle}."
       keeping_custom_handle: "Ponecháva sa váš handle s vlastnou doménou."
       handle_available_checking: "Handle je dostupný, kontrola existujúcich účtov..."
       checking_existing_accounts: "Kontrola existujúcich účtov..."
@@ -795,6 +796,7 @@ sk:
       # Retry
       retry_started: "Opakovanie migrácie spustené!"
       not_failed: "Migrácia nie je v stave zlyhania a nie je možné ju opakovať"
+      account_handed_on: "Účet tejto migrácie na novom serveri teraz používa migrácia %{token}. Sledujte radšej ju."
       no_failed_blobs: "Žiadne neúspešné bloby na opakovanie"
       retrying_blobs: "Opakuje sa %{count} neúspešných blobov..."
       # Backup

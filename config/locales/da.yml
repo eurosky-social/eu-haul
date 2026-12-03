@@ -279,6 +279,7 @@ da:
       handle_taken: "Dette handle er allerede taget. Vælg venligst et andet."
       all_checks_passed: "Alle kontroller bestået."
       using_existing_handle: "Bruger dit eksisterende handle på destinationsserveren."
+      reusing_earlier_account: "Din tidligere flytning til {pds} stoppede, før den var færdig. Denne flytning fortsætter med kontoen, den oprettede der, med brugernavnet {handle}."
       keeping_custom_handle: "Beholder dit brugerdefinerede domæne-handle."
       handle_available_checking: "Handle er tilgængeligt, kontrollerer for eksisterende konti..."
       checking_existing_accounts: "Kontrollerer for eksisterende konti..."
@@ -795,6 +796,7 @@ da:
       # Retry
       retry_started: "Migreringsgentagelse startet!"
       not_failed: "Migreringen er ikke i fejlstatus og kan ikke gentages"
+      account_handed_on: "Denne migrerings konto på den nye server bruges nu af migrering %{token}. Følg den i stedet."
       no_failed_blobs: "Ingen mislykkede blobs at gentage"
       retrying_blobs: "Gentager %{count} mislykkede blobs..."
       # Backup

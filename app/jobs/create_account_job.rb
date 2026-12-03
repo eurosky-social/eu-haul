@@ -87,6 +87,19 @@ class CreateAccountJob < ApplicationJob
       end
 
       Rails.logger.info("[CreateAccountJob] Successfully verified access to existing account on #{migration.new_pds_host}")
+    elsif migration.reusing_account? && (account_status = goat.check_account_exists_on_new_pds)[:exists]
+      # An earlier migration created the account and stopped before the PLC
+      # step (EUR-735); this one holds its password. createAccount would only
+      # fail on it (handle taken, repo already exists), so log in instead.
+      # (If the account is gone meanwhile, the branch below creates it again.)
+      Rails.logger.info("[CreateAccountJob] Reusing the account #{migration.progress_data['account_reused_from']} created on #{migration.new_pds_host}")
+      unless account_status[:deactivated]
+        raise GoatService::AccountExistsError,
+              "The account an earlier migration created on #{migration.new_pds_host} is active; " \
+              "cannot move into it. DID: #{migration.did}"
+      end
+      goat.login_old_pds
+      goat.login_new_pds
     else
       # Migration OUT: Creating new account on different PDS
       Rails.logger.info("[CreateAccountJob] Migration type: migration_out (creating new account on PDS)")

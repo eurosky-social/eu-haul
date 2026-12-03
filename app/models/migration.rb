@@ -118,7 +118,7 @@ class Migration < ApplicationRecord
   validates :retry_count, numericality: { greater_than_or_equal_to: 0, only_integer: true }
 
   # Validate invite code if required by configuration
-  validates :encrypted_invite_code, presence: true, if: -> { EuroskyConfig.invite_code_required? && new_record? && !migration_in? }
+  validates :encrypted_invite_code, presence: true, if: -> { EuroskyConfig.invite_code_required? && new_record? && !migration_in? && !reusing_account? }
 
   # Callbacks
   before_validation :generate_token, on: :create
@@ -241,6 +241,48 @@ class Migration < ApplicationRecord
       patch.to_json, Time.current
     ])
     self.progress_data = (progress_data || {}).merge(patch)
+  end
+
+  # The account an earlier move of this DID to this server created there, when
+  # that move stopped before the PLC step: deactivated, with a password only
+  # eu-haul knows (EUR-735). The latest such migration that still holds the
+  # password and has not handed the account on already, or nil.
+  def self.earlier_account_for(did, new_pds_host)
+    return nil if did.blank? || new_pds_host.blank?
+
+    host = new_pds_host.start_with?('http://', 'https://') ? new_pds_host : "https://#{new_pds_host}"
+    where(did: did, new_pds_host: [host, host.chomp('/'), "#{host.chomp('/')}/"].uniq,
+          migration_type: 'migration_out', status: 'failed')
+      .where.not(encrypted_password: nil)
+      .where("progress_data ? 'account_created_at'")
+      .where.not("progress_data ? 'plc_operation_submitted_at'")
+      .where.not("progress_data ? 'account_handed_to'")
+      .order(created_at: :desc)
+      .first
+  end
+
+  # The password of the account this migration created, also once the 48
+  # hours the password getter allows are over: CleanupExpiredCredentialsJob
+  # keeps it for 7 days after a failure so a new move can pick the account up.
+  def created_account_password
+    method(:password).super_method.call
+  end
+
+  # This migration carries on with the account an earlier one created
+  def reusing_account?
+    progress_data&.dig('account_reused_from').present?
+  end
+
+  # Gives the account this failed migration created to the one that starts
+  # the move again: the password goes with it, and this one can no longer be
+  # retried (it would try to move an account another migration now drives).
+  def hand_account_to!(successor)
+    update!(encrypted_password: nil)
+    merge_progress!('account_handed_to' => successor.token)
+  end
+
+  def account_handed_on?
+    progress_data&.dig('account_handed_to').present?
   end
 
   # Whether this migration can be cancelled by the user.

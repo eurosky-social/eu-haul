@@ -279,6 +279,7 @@ hu:
       handle_taken: "Ez a handle már foglalt. Kérem, válasszon másikat."
       all_checks_passed: "Minden ellenőrzés sikeres."
       using_existing_handle: "A létező handle használata a célszerveren."
+      reusing_earlier_account: "A korábbi költözésed ide: {pds} leállt, mielőtt befejeződött volna. Ez a költözés az ott létrehozott fiókkal folytatódik, a(z) {handle} felhasználónévvel."
       keeping_custom_handle: "Egyéni domain handle megtartása."
       handle_available_checking: "Handle elérhető, létező fiókok keresése..."
       checking_existing_accounts: "Létező fiókok keresése..."
@@ -795,6 +796,7 @@ hu:
       # Retry
       retry_started: "Migráció újrapróbálása elindult!"
       not_failed: "A migráció nem sikertelen állapotú, így nem próbálhat újra"
+      account_handed_on: "Ennek a migrációnak az új szerveren lévő fiókját most a(z) %{token} migráció használja. Azt kövesd."
       no_failed_blobs: "Nincsenek sikertelen blobok az újrapróbáláshoz"
       retrying_blobs: "%{count} sikertelen blob újrapróbálása..."
       # Backup

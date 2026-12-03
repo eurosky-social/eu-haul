@@ -279,6 +279,7 @@ ro:
       handle_taken: "Acest handle este deja ocupat. Vă rugăm să alegeți altul."
       all_checks_passed: "Toate verificările au trecut."
       using_existing_handle: "Se utilizează handle-ul existent pe serverul de destinație."
+      reusing_earlier_account: "Mutarea ta anterioară pe {pds} s-a oprit înainte de final. Această mutare continuă cu contul creat acolo, cu numele {handle}."
       keeping_custom_handle: "Se păstrează handle-ul cu domeniu personalizat."
       handle_available_checking: "Handle disponibil, se verifică conturile existente..."
       checking_existing_accounts: "Se verifică conturile existente..."
@@ -795,6 +796,7 @@ ro:
       # Retry
       retry_started: "Reîncercarea migrării a pornit!"
       not_failed: "Migrarea nu este în stare eșuată și nu poate fi reîncercată"
+      account_handed_on: "Contul acestei migrări pe noul server este folosit acum de migrarea %{token}. Urmărește-o pe aceea."
       no_failed_blobs: "Nu există blob-uri eșuate de reîncercat"
       retrying_blobs: "Se reîncearcă %{count} blob-uri eșuate..."
       # Backup

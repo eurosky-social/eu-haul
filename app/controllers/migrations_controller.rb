@@ -88,7 +88,15 @@ class MigrationsController < ApplicationController
         parsed = JSON.parse(response.body) rescue {}
         if parsed['error'] == 'RepoDeactivated'
           Rails.logger.info("DID #{did} has deactivated repo on #{pds_host}")
-          render json: { exists: true, deactivated: true }
+          earlier = Migration.earlier_account_for(did, pds_host)
+          if earlier
+            # eu-haul made it on an earlier attempt and still has its
+            # password: the next move picks it up (EUR-735)
+            Rails.logger.info("Deactivated account of #{did} on #{pds_host} was created by #{earlier.token}; reusable")
+            render json: { exists: true, deactivated: true, reusable: true, handle: earlier.new_handle }
+          else
+            render json: { exists: true, deactivated: true }
+          end
         else
           Rails.logger.info("DID #{did} does not exist on #{pds_host}")
           render json: { exists: false }
@@ -607,6 +615,23 @@ class MigrationsController < ApplicationController
 
         # Track password generation time (for auditing), but NOT the password itself
         @migration.progress_data['password_generated_at'] = Time.current.iso8601
+
+        # An earlier move of this account to this server that stopped before
+        # the PLC step left a deactivated account there, with a password only
+        # eu-haul knows. Carry on with that account instead of failing on it
+        # (EUR-735). The old-PDS session must be the account's own: it is what
+        # entitles this migration to the earlier one's password.
+        earlier = Migration.earlier_account_for(@migration.did, @migration.new_pds_host)
+        if earlier && old_session_did(@migration.old_pds_host, old_access_token) == @migration.did
+          @migration.password = earlier.created_account_password
+          # The account keeps the handle it was created with: it comes back
+          # with it at the PLC step (getRecommendedDidCredentials)
+          @migration.new_handle = earlier.new_handle
+          @migration.progress_data['account_reused_from'] = earlier.token
+          Rails.logger.info("Migration_out of #{@migration.did} reuses the account #{earlier.token} created on #{@migration.new_pds_host}")
+        else
+          earlier = nil
+        end
       end
 
       # Record whether the target PDS requires captcha (from describeServer phoneVerificationRequired).
@@ -615,7 +640,7 @@ class MigrationsController < ApplicationController
       # gatekeeper site key the widget cannot be rendered (the verification form
       # would be impossible to pass) and createAccount fails anyway with
       # "Authentication Required", so refuse early with a clear message.
-      if params[:pds_captcha_required] == '1' && @migration.migration_out?
+      if params[:pds_captcha_required] == '1' && @migration.migration_out? && !@migration.reusing_account?
         if params[:pds_captcha_site_key].present?
           @migration.progress_data['captcha_required'] = true
           @migration.progress_data['captcha_site_key'] = params[:pds_captcha_site_key]
@@ -652,6 +677,8 @@ class MigrationsController < ApplicationController
       if @migration.save
         # Migration saved successfully, token generated
         # Password email is deferred until migration completes (sent from ActivateAccountJob)
+
+        earlier&.hand_account_to!(@migration)
 
         # Record legal consent (separate table, survives migration deletion for GDPR compliance)
         LegalConsent.create!(
@@ -1310,6 +1337,14 @@ class MigrationsController < ApplicationController
       return
     end
 
+    # A later migration carries on with the account this one created
+    if @migration.account_handed_on?
+      redirect_to migration_by_token_path(@migration.token),
+                  alert: I18n.t('controllers.migrations.account_handed_on',
+                                token: @migration.progress_data['account_handed_to'])
+      return
+    end
+
     # Reset error state and retry from the current status
     @migration.update!(
       status: determine_retry_status(@migration.status),
@@ -1521,6 +1556,20 @@ class MigrationsController < ApplicationController
     return { error: body['message'].presence || "#{response.code} #{response.message}" } unless response.success?
 
     { access: body['accessJwt'], refresh: body['refreshJwt'] }
+  end
+
+  # The DID an access token on a PDS belongs to (getSession), or nil
+  def old_session_did(host, access_token)
+    return nil if host.blank? || access_token.blank?
+
+    response = HTTParty.get("#{host.chomp('/')}/xrpc/com.atproto.server.getSession",
+                            headers: { 'Authorization' => "Bearer #{access_token}" }, timeout: 15)
+    return nil unless response.success?
+
+    JSON.parse(response.body.to_s)['did']
+  rescue StandardError => e
+    Rails.logger.warn("getSession on #{host} failed: #{e.message}")
+    nil
   end
 
   def set_migration

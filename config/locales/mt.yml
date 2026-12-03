@@ -279,6 +279,7 @@ mt:
       handle_taken: "Dan il-handle diġà meħud. Jekk jogħġbok agħżel ieħor."
       all_checks_passed: "Il-kontrolli kollha għaddew."
       using_existing_handle: "Qed tuża l-handle eżistenti tiegħek fuq is-server fil-mira."
+      reusing_earlier_account: "Iċ-ċaqliq preċedenti tiegħek lejn {pds} waqaf qabel ma spiċċa. Dan iċ-ċaqliq ikompli bil-kont li nħoloq hemmhekk, bl-isem {handle}."
       keeping_custom_handle: "Qed iżżomm il-handle tad-dominju personalizzat tiegħek."
       handle_available_checking: "Handle disponibbli, qed jiċċekkja għal kontijiet eżistenti..."
       checking_existing_accounts: "Qed jiċċekkja għal kontijiet eżistenti..."
@@ -795,6 +796,7 @@ mt:
       # Retry
       retry_started: "It-tentattiv mill-ġdid tal-migrazzjoni beda!"
       not_failed: "Il-migrazzjoni mhijiex fl-istat ta' falliment u ma tistax tiġi pprovata mill-ġdid"
+      account_handed_on: "Il-kont ta' din il-migrazzjoni fuq is-server il-ġdid issa qed jintuża mill-migrazzjoni %{token}. Segwi dik minflok."
       no_failed_blobs: "M'hemm l-ebda blobs falluti biex jiġu pprovati mill-ġdid"
       retrying_blobs: "Qed jerġa' jipprova %{count} blobs li fallew..."
       # Backup

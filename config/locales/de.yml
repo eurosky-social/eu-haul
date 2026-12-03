@@ -279,6 +279,7 @@ de:
       handle_taken: "Dieses Handle ist bereits vergeben. Bitte wählen Sie ein anderes."
       all_checks_passed: "Alle Prüfungen bestanden."
       using_existing_handle: "Ihr bestehendes Handle auf dem Zielserver wird verwendet."
+      reusing_earlier_account: "Dein früherer Umzug zu {pds} wurde vor dem Abschluss abgebrochen. Dieser Umzug macht mit dem dort angelegten Konto weiter, mit dem Handle {handle}."
       keeping_custom_handle: "Ihr Handle mit eigener Domain wird beibehalten."
       handle_available_checking: "Handle ist verfügbar, Überprüfung auf bestehende Konten..."
       checking_existing_accounts: "Überprüfung auf bestehende Konten..."
@@ -795,6 +796,7 @@ de:
       # Retry
       retry_started: "Migrationswiederholung gestartet!"
       not_failed: "Die Migration befindet sich nicht im Fehlerstatus und kann nicht wiederholt werden"
+      account_handed_on: "Das Konto dieser Migration auf dem neuen Server wird jetzt von Migration %{token} verwendet. Verfolge stattdessen diese."
       no_failed_blobs: "Keine fehlgeschlagenen Blobs zum Wiederholen"
       retrying_blobs: "Wiederholung von %{count} fehlgeschlagenen Blobs..."
       # Backup
