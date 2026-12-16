@@ -216,6 +216,14 @@ class MigrationsController < ApplicationController
     # Normalize PDS host
     pds_host = normalize_pds_host(pds_host)
 
+    # A name too short or too long for the target is free, and would be
+    # reported available below, but the target refuses to create it.
+    length_error = handle_name_length_error(handle, GoatService.pds_handle_domains(pds_host))
+    if length_error
+      render json: { error: length_error }, status: :unprocessable_entity
+      return
+    end
+
     # Check 1: Try to resolve the handle via PLC directory
     begin
       resolution = GoatService.resolve_handle(handle)
@@ -1908,9 +1916,10 @@ class MigrationsController < ApplicationController
 
   # Returns an error message when a new account's handle can't be created on
   # the target, nil otherwise. A handle other than the kept old one must be a
-  # single name on one of the target's handle domains; anything else used to
-  # pass here and only fail at createAccount, after email verification. When
-  # the target can't be asked, createAccount stays the judge.
+  # single name on one of the target's handle domains, of a length a PDS
+  # creates; anything else used to pass here and only fail at createAccount,
+  # after email verification. When the target can't be asked, createAccount
+  # stays the judge.
   #
   # Keeping the old handle is refused when it is known to belong to the old
   # PDS (the wizard never offers it then); if that PDS can't be asked, the
@@ -1925,9 +1934,30 @@ class MigrationsController < ApplicationController
     end
 
     domains = GoatService.pds_handle_domains(normalize_pds_host(migration.new_pds_host))
-    return nil if domains.blank? || GoatService.single_name_on_domains?(migration.new_handle, domains)
+    return nil if domains.blank?
 
-    I18n.t('controllers.migrations.new_handle_not_on_domains', handle: migration.new_handle, domains: domains.join(', '))
+    unless GoatService.single_name_on_domains?(migration.new_handle, domains)
+      return I18n.t('controllers.migrations.new_handle_not_on_domains', handle: migration.new_handle, domains: domains.join(', '))
+    end
+
+    handle_name_length_error(migration.new_handle, domains)
+  end
+
+  # Returns an error message when the name of a handle on one of the target's
+  # handle domains is shorter or longer than a PDS creates, nil otherwise.
+  # Such a handle is free, so it used to pass the availability check and only
+  # fail at createAccount ("Handle too short"), after email verification.
+  def handle_name_length_error(handle, domains)
+    problem, domain = GoatService.handle_name_length_problem(handle, domains)
+
+    case problem
+    when :too_short
+      I18n.t('controllers.migrations.new_handle_too_short', handle: handle, domain: domain,
+                                                            min: GoatService::HANDLE_NAME_MIN_LENGTH)
+    when :too_long
+      I18n.t('controllers.migrations.new_handle_too_long', handle: handle, domain: domain,
+                                                           max: GoatService::HANDLE_NAME_MAX_LENGTH)
+    end
   end
 
   def pds_host_responds?(host)

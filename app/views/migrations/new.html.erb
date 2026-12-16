@@ -983,6 +983,65 @@
       return newHandleDomain.style.display === 'none' ? newHandleSuffix.textContent : newHandleDomain.value;
     }
 
+    // The name in the field and the domain it goes on: the one shown after
+    // the field, or the one typed along with the name (alice.mu.social)
+    function typedHandle() {
+      let name = newHandleInput.value.trim().toLowerCase().replace(/^@/, '').replace(/\.$/, '');
+      let domain = selectedHandleDomain();
+      const typedDomain = handleDomains().find(d => name.endsWith(d));
+      if (typedDomain) {
+        name = name.slice(0, -typedDomain.length);
+        domain = typedDomain;
+      }
+      return {name: name, domain: domain, typedDomain: typedDomain};
+    }
+
+    // How long a server lets the name before its domain be. A name outside
+    // these is free, so it passes the availability check, and is then refused
+    // when the account is created.
+    const HANDLE_NAME_MIN_LENGTH = <%= GoatService::HANDLE_NAME_MIN_LENGTH %>;
+    const HANDLE_NAME_MAX_LENGTH = <%= GoatService::HANDLE_NAME_MAX_LENGTH %>;
+
+    function handleNameLengthError(name, domain) {
+      if (name.length < HANDLE_NAME_MIN_LENGTH) {
+        return i18n('handle_name_too_short', {domain: domain, min: HANDLE_NAME_MIN_LENGTH});
+      }
+      if (name.length > HANDLE_NAME_MAX_LENGTH) {
+        return i18n('handle_name_too_long', {domain: domain, max: HANDLE_NAME_MAX_LENGTH});
+      }
+      return null;
+    }
+
+    // The length message on screen, if any, so that fixing the name clears it
+    // without clearing whatever else the status line says.
+    let shownHandleLengthError = null;
+
+    // Says so while the name is being picked. Too long shows at once: typing
+    // more can't fix it. Too short would nag on the first two characters, so
+    // it waits until the field is left (showShort) or was already flagged.
+    function checkHandleNameLength(showShort) {
+      const status = document.getElementById('step4-status');
+      const flagged = shownHandleLengthError !== null && status.textContent === shownHandleLengthError;
+      const typed = typedHandle();
+      const editable = !newHandleInput.readOnly && newHandleSection.style.display !== 'none';
+      // An empty or dotted name gets its own message on Continue
+      const error = editable && typed.name && !typed.name.includes('.')
+        ? handleNameLengthError(typed.name, typed.domain)
+        : null;
+
+      if (error && (showShort || flagged || typed.name.length > HANDLE_NAME_MAX_LENGTH)) {
+        showStatus(status, error, 'error');
+        shownHandleLengthError = error;
+      } else if (flagged) {
+        status.style.display = 'none';
+        shownHandleLengthError = null;
+      }
+    }
+
+    newHandleInput.addEventListener('input', function() { checkHandleNameLength(false); });
+    newHandleInput.addEventListener('change', function() { checkHandleNameLength(true); });
+    newHandleDomain.addEventListener('change', function() { checkHandleNameLength(false); });
+
     function setupStep4() {
       // Existing account on target: show handle as read-only. The account comes
       // back with the handle the target has stored, so there is nothing to pick.
@@ -1016,6 +1075,8 @@
         newHandleInput.value = oldHandleParts.length > 0 ? oldHandleParts[0] : '';
         newHandleInput.focus();
       }
+      // The pre-filled name can already be one this server won't create
+      checkHandleNameLength(true);
     }
 
     preserveCheckbox.addEventListener('change', function(e) {
@@ -1027,6 +1088,7 @@
         newHandleInput.value = '';
         newHandleInput.focus();
       }
+      checkHandleNameLength(false);
     });
 
     document.getElementById('step4-back').addEventListener('click', function(e) {
@@ -1066,26 +1128,33 @@
         return;
       }
 
-      let handleUsername = newHandleInput.value.trim().toLowerCase().replace(/^@/, '').replace(/\.$/, '');
-      if (!handleUsername) {
+      // Someone typing the whole handle (alice.mu.social) means that domain
+      const typed = typedHandle();
+      if (!typed.name && !typed.typedDomain) {
         alert(i18n('enter_handle_short'));
         return;
       }
 
-      // Someone typing the whole handle (alice.mu.social) means that domain
-      let suffix = selectedHandleDomain();
-      const typedDomain = handleDomains().find(domain => handleUsername.endsWith(domain));
-      if (typedDomain) {
-        handleUsername = handleUsername.slice(0, -typedDomain.length);
-        suffix = typedDomain;
+      const handleUsername = typed.name;
+      const suffix = typed.domain;
+      if (typed.typedDomain) {
         newHandleInput.value = handleUsername;
-        if (newHandleDomain.style.display !== 'none') newHandleDomain.value = typedDomain;
+        if (newHandleDomain.style.display !== 'none') newHandleDomain.value = typed.typedDomain;
       }
 
       // Servers hand out one name per domain: alice.mu on .eurosky.social would
       // pass every check here and be refused when the account is created
       if (!handleUsername || handleUsername.includes('.')) {
         showStatus(status, i18n('handle_name_no_dots', {domain: suffix}), 'error');
+        newHandleInput.focus();
+        return;
+      }
+
+      // So would a name the server finds too short or too long
+      const lengthError = handleNameLengthError(handleUsername, suffix);
+      if (lengthError) {
+        showStatus(status, lengthError, 'error');
+        shownHandleLengthError = lengthError;
         newHandleInput.focus();
         return;
       }
