@@ -2261,10 +2261,39 @@ class GoatService
   # The reference PDS refuses a dot in the name part of a handle on its own
   # domains, so alice.mu.social.eurosky.social is not a handle it will create.
   def self.single_name_on_domains?(handle, domains)
-    domains.any? do |domain|
+    name_on_domains(handle, domains).present?
+  end
+
+  # The name and the domain of a handle that is one name on one of these
+  # domains (["alice", ".mu.social"]), nil for any other handle.
+  def self.name_on_domains(handle, domains)
+    domains.each do |domain|
       name = handle.delete_suffix(domain)
-      name != handle && name.present? && !name.include?('.')
+      return [name, domain] if name != handle && name.present? && !name.include?('.')
     end
+    nil
+  end
+
+  # How long the name part of a handle on a PDS's own domains may be. No PDS
+  # says so in describeServer: these are the limits the reference PDS has in
+  # its code (ensureHandleServiceConstraints in @atproto/pds, "Handle too
+  # short" and "Handle too long"), which the Eurosky PDS runs unchanged. A
+  # handle on a custom domain has no such limit.
+  HANDLE_NAME_MIN_LENGTH = 3
+  HANDLE_NAME_MAX_LENGTH = 18
+
+  # :too_short or :too_long when the handle is one name on one of these
+  # domains and createAccount would refuse that name for its length, with the
+  # domain it sits on. Nil for a name of an allowed length and for a handle
+  # that is not on these domains.
+  def self.handle_name_length_problem(handle, domains)
+    name, domain = name_on_domains(handle, domains || [])
+    return nil unless name
+
+    return [:too_short, domain] if name.length < HANDLE_NAME_MIN_LENGTH
+    return [:too_long, domain] if name.length > HANDLE_NAME_MAX_LENGTH
+
+    nil
   end
 
   # Whether a handle sits on a domain its PDS hands out (the checks
